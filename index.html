@@ -684,6 +684,87 @@
 
   .stage,.page-inner{ touch-action:pan-y; }
   .book img{ -webkit-user-drag:none; user-select:none; }
+
+  /* ==========================================================
+     Perbaikan animasi + HP muat satu layar:
+     - daun kertas TANPA filter drop-shadow (itu yang membuat
+       animasi kasar: seluruh daun digambar ulang tiap frame);
+       bayangan cukup dari .cast-shadow + gradasi cahaya yang
+       bergerak memakai transform (bukan background-position).
+     - di HP isi buku dipecah JS jadi lembar-lembar (.sheet)
+       yang masing-masing muat satu layar, tanpa scroll.
+     ========================================================== */
+  .leaf{ filter:none; }
+  .leaf .page-inner,.underlay .page-inner{ overflow:hidden !important; }
+  .leaf *,.underlay *{ transition:none !important; animation:none !important; }
+  .leaf-shade{
+    left:-70%; right:auto; width:240%; opacity:0;
+    will-change:transform,opacity;
+    background:linear-gradient(90deg,
+      transparent 16%, rgba(64,40,16,.34) 38%,
+      rgba(255,250,235,.30) 50%, rgba(64,40,16,.42) 62%, transparent 84%);
+  }
+  .leaf-face.back .leaf-shade{
+    background:linear-gradient(90deg,
+      transparent 16%, rgba(64,40,16,.42) 38%,
+      rgba(255,250,235,.30) 50%, rgba(64,40,16,.34) 62%, transparent 84%);
+  }
+  .book.flipping .spread,.book.flipping .sheet{ pointer-events:none; }
+
+  /* lembar hasil pemecahan untuk HP */
+  .sheet{ position:absolute; inset:0; z-index:3; display:none; }
+  .sheet.active{ display:block; }
+  .sheet-staging{ visibility:hidden; display:block; z-index:1; }
+  .page-inner.title-inner{ display:flex; flex-direction:column; }
+  /* lembar yang isinya padat: gambar & jarak dikecilkan supaya tetap muat */
+  .sheet-compact .page-inner{ font-size:15px; }
+  .sheet-compact .thumb img{ height:104px; }
+  .sheet-compact .thumb.small img{ height:88px; }
+  .sheet-compact .duo img{ height:96px; }
+  .sheet-compact .trio img{ height:82px; }
+  .sheet-compact .inset img{ max-height:128px; }
+  .sheet-compact .entry{ padding:12px 13px; margin-bottom:11px; }
+  .sheet-compact .toc-list button{ min-height:41px; padding:7px 6px; font-size:15px; }
+  .sheet-compact .tl li{ padding-bottom:12px; }
+  .sheet-compact .legend-row{ margin-bottom:9px; }
+  .sheet-compact .lede{ margin-bottom:11px; }
+  .sheet-compact2 .page-inner{ font-size:14.5px; }
+  .sheet-compact2 .thumb img{ height:78px; }
+  .sheet-compact2 .thumb.small img{ height:66px; }
+  .sheet-compact2 .duo img{ height:74px; }
+  .sheet-compact2 .trio img{ height:64px; }
+  .sheet-compact2 .inset img{ max-height:100px; }
+  .sheet-compact2 .entry{ padding:11px 12px; margin-bottom:10px; }
+
+  @media (max-width:860px){
+    /* chrome lebih ramping supaya lembarnya lebih tinggi */
+    .app{ padding:6px 10px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .topbar{ padding-bottom:7px; }
+    .bottombar{ padding-top:8px; }
+    .bottombar .bar-btn{ min-height:52px; }
+    .page-inner{ padding:20px 21px 42px 30px; }
+    .page-left .page-inner,.page-right .page-inner{ padding-left:30px; padding-right:21px; }
+    .thumb img{ height:138px; }
+    .thumb.small img{ height:114px; }
+    .duo img{ height:122px; }
+    .trio img{ height:102px; }
+    .inset img{ max-height:164px; }
+    .plate{ inset:20px 20px auto; height:min(60%,460px); }
+    .plate-note{ top:calc(min(60%,460px) + 92px); }
+    .title-frame{ padding:20px 17px; }
+    .title-frame h1{ font-size:35px; }
+  }
+  @media (max-width:860px) and (max-height:680px){
+    .title-frame{ padding:16px 15px; }
+    .title-frame h1{ font-size:30px; }
+    .title-frame .subtitle{ font-size:14.5px; margin-top:9px; }
+    .title-meta{ margin-top:12px; gap:5px; font-size:13.5px; }
+    .title-actions{ margin-top:14px; gap:8px; }
+    .paper-btn{ min-height:48px; }
+    .swipe-hint{ margin-top:9px; font-size:20px; }
+    .plate{ height:min(54%,400px); }
+    .plate-note{ top:calc(min(54%,400px) + 88px); font-size:14.5px; }
+  }
 </style>
 </head>
 <body>
@@ -762,7 +843,7 @@
           <div class="page-inner">
             <div class="running-head"><span>Cara Membaca</span><span>HSR 4.7</span></div>
             <h2>Sebelum Membaca</h2>
-            <p class="lede dropcap">Di layar lebar buku ini terbuka dua lembar berdampingan; di HP satu lembar penuh selebar layar supaya tulisannya lega. Balik lembarnya dengan menariknya pakai jari, mengetuk tombol Berikutnya, atau memakai tombol panah di keyboard.</p>
+            <p class="lede dropcap">Di layar lebar buku ini terbuka dua lembar berdampingan; di HP satu lembar penuh selebar layar dan isinya dipecah jadi lembar-lembar yang muat satu layar, jadi tidak perlu scroll untuk membaca. Balik lembarnya dengan menariknya pakai jari, mengetuk tombol Berikutnya, atau memakai tombol panah di keyboard.</p>
             <p class="lede">Setiap kabar diberi tanda warna supaya kamu tahu mana yang sedang berjalan dan mana yang hampir berakhir:</p>
             <div class="legend-row"><span class="badge b-new">Baru Rilis</span><p>Baru saja tiba di versi ini.</p></div>
             <div class="legend-row"><span class="badge b-live">Sedang Berjalan</span><p>Masih bisa dikerjakan sekarang.</p></div>
@@ -1535,7 +1616,7 @@
   </div>
 
   <div class="bottombar">
-    <button type="button" class="bar-btn" id="btn-prev">
+    <button type="button" class="bar-btn" id="btn-prev" aria-label="Sebelumnya">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       <span class="nav-label">Sebelumnya</span>
     </button>
@@ -1543,7 +1624,7 @@
       <div class="txt" id="indicator" aria-live="polite">Lembar <b>1–2</b></div>
       <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
     </div>
-    <button type="button" class="bar-btn primary" id="btn-next">
+    <button type="button" class="bar-btn primary" id="btn-next" aria-label="Berikutnya">
       <span class="nav-label">Berikutnya</span>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </button>
@@ -1569,29 +1650,38 @@
   /* ==========================================================
      BUKU CERITA
      - Layar lebar: terbuka dua lembar berdampingan.
-     - HP / potret: satu lembar penuh selebar layar.
-     Membalik lembar: daun kertas terangkat dari punggung buku,
-     melengkung (gradasi cahaya bergerak + bayangan jatuh yang
-     menyapu lembar tujuan), lalu mendarat lembut. Murni
-     transform + opacity lewat requestAnimationFrame, dan
-     mengikuti geseran jari/mouse saat ditarik.
+     - HP / potret: SATU lembar penuh selebar layar, dan isi
+       tiap lembar asli dipecah otomatis jadi lembar-lembar
+       kecil yang masing-masing MUAT satu layar — membaca
+       tidak perlu scroll, cukup membalik lembar.
+     Animasi balik lembar murni transform + opacity (tanpa
+     filter / background-position yang memaksa gambar ulang
+     tiap frame). Indikator, hash, dan halaman tujuan baru
+     berganti tepat saat daun mendarat, jadi tidak ada teks
+     lama yang tertinggal sesudah halaman berganti.
      ========================================================== */
   var book = document.getElementById("book");
   if (!book) return;
   var spreads = Array.prototype.slice.call(book.querySelectorAll(".spread"));
-  var pages = [];
+  var authoredPages = [];
   spreads.forEach(function (spread) {
-    Array.prototype.forEach.call(spread.querySelectorAll(".page"), function (p) { pages.push(p); });
+    Array.prototype.forEach.call(spread.querySelectorAll(".page"), function (p) { authoredPages.push(p); });
   });
   var TOTAL_SPREADS = spreads.length;
-  var TOTAL_PAGES = pages.length;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var singleMQ = window.matchMedia("(max-width: 860px)");
+  var mode = singleMQ.matches ? "single" : "spread";
+  function isSingle() { return mode === "single"; }
 
-  var posPage = 0;          /* lembar pertama yang terlihat (desktop: selalu genap) */
+  var sheets = [];        /* lembar hasil pemecahan untuk HP */
+  var packed = false;
+  var packRecord = [];    /* cara mengembalikan isi ke lembar asli */
+  var posPage = 0;        /* indeks lembar yang terlihat (desktop: selalu genap) */
   var flipping = false;
   var queuedPage = null;
   var activeFlip = null;
+  var drag = null;
+  var tocPgSpans = [];
 
   var indicator = document.getElementById("indicator");
   var progressFill = document.getElementById("progress-fill");
@@ -1600,18 +1690,34 @@
   var sidePrev = document.getElementById("side-prev");
   var sideNext = document.getElementById("side-next");
   var searchInput = document.getElementById("page-search");
+  var filterSel = document.getElementById("status-filter");
 
-  function isSingle() { return singleMQ.matches; }
+  function viewPages() { return isSingle() ? sheets : authoredPages; }
+  function totalPages() { return viewPages().length; }
   function step() { return isSingle() ? 1 : 2; }
-  function spreadOfPage(p) { return Math.floor(p / 2); }
   function clampPage(p) {
-    p = Math.max(0, Math.min(TOTAL_PAGES - 1, p));
-    if (!isSingle()) p = spreadOfPage(p) * 2;
+    p = Math.max(0, Math.min(totalPages() - 1, p));
+    if (!isSingle()) p = Math.floor(p / 2) * 2;
     return p;
   }
+  function spreadIdxOf(p) {
+    if (isSingle()) return sheets[p] ? (parseInt(sheets[p].getAttribute("data-spread"), 10) || 0) : 0;
+    return Math.floor(p / 2);
+  }
+  function firstPageOfSpread(i) {
+    if (!isSingle() || !sheets.length) return i * 2;
+    for (var k = 0; k < sheets.length; k++) {
+      if (parseInt(sheets[k].getAttribute("data-spread"), 10) === i) return k;
+    }
+    return 0;
+  }
+  function searchActive() {
+    return (searchInput && searchInput.value.trim() !== "") ||
+           (filterSel && filterSel.value !== "all");
+  }
 
-  /* nomor lembar di pojok bawah tiap halaman */
-  pages.forEach(function (page, i) {
+  /* nomor lembar di pojok bawah halaman asli (desktop) */
+  authoredPages.forEach(function (page, i) {
     var folio = page.querySelector(".folio");
     if (folio) folio.textContent = String(i + 1);
   });
@@ -1622,59 +1728,366 @@
     }
     return "Sampul";
   }
+
+  /* ==========================================================
+     PEMECAHAN LEMBAR UNTUK HP
+     Blok isi tiap lembar asli diukur sekali di lembar staging
+     (satu layout per lembar), lalu dibagikan ke lembar-lembar
+     kecil yang tingginya muat satu layar. Node DOM dipindah,
+     bukan dikloning, jadi tombol detail / salin kode / tautan
+     tetap bekerja. Di layar lebar isi dikembalikan utuh.
+     ========================================================== */
+  function directInner(page) {
+    for (var i = 0; i < page.children.length; i++) {
+      if (page.children[i].classList.contains("page-inner")) return page.children[i];
+    }
+    return null;
+  }
+  function isIntroEl(el) {
+    return el.classList.contains("running-head") || el.classList.contains("chapter-no") ||
+           el.classList.contains("lede") || el.tagName === "H2";
+  }
+  function isOutroEl(el) {
+    return el.classList.contains("hand") || el.classList.contains("ornament");
+  }
+  function makeSheet(spreadIdx, srcPage) {
+    var sheet = document.createElement("article");
+    sheet.className = "page page-right sheet";
+    sheet.setAttribute("data-spread", String(spreadIdx));
+    sheet.setAttribute("data-src-page", String(srcPage));
+    sheet.setAttribute("aria-hidden", "true");
+    sheet.setAttribute("inert", "");
+    var folio = document.createElement("span");
+    folio.className = "folio";
+    sheet.appendChild(folio);
+    sheet._units = [];
+    sheet._used = 0;
+    return sheet;
+  }
+  function sheetInner(sheet) { return sheet.querySelector(".page-inner"); }
+  function appendUnit(inner, unit, before) {
+    if (unit.wrapTag) {
+      var cand = before || inner.lastChild;
+      var wrap = null;
+      if (cand && cand._wrapId === unit.wrapId) wrap = cand;
+      else {
+        wrap = document.createElement(unit.wrapTag);
+        wrap.className = unit.wrapClass;
+        wrap._wrapId = unit.wrapId;
+        inner.insertBefore(wrap, before || null);
+      }
+      wrap.appendChild(unit.el);
+      unit._wrapper = wrap;
+    } else {
+      inner.insertBefore(unit.el, before || null);
+      unit._wrapper = null;
+    }
+  }
+  function removeSheetAt(i) {
+    var s = sheets[i];
+    if (s.parentNode) s.parentNode.removeChild(s);
+    sheets.splice(i, 1);
+  }
+  /* lembar yang isinya cuma judul / cuma catatan penutup
+     digabung ke lembar tetangganya (dengan mode ringkas)
+     supaya tidak ada lembar yang hampir kosong */
+  function mergeLonelySheets(avail) {
+    var changed = true, guard = 0;
+    while (changed && guard++ < 80) {
+      changed = false;
+      for (var i = 0; i < sheets.length; i++) {
+        var sheet = sheets[i];
+        if (!sheet._units.length) continue;
+        var src = sheet.getAttribute("data-src-page");
+        var allIntro = sheet._units.every(function (u) { return isIntroEl(u.el); });
+        var allOutro = sheet._units.every(function (u) { return isOutroEl(u.el); });
+        if (allIntro && i + 1 < sheets.length &&
+            sheets[i + 1].getAttribute("data-src-page") === src &&
+            (sheet._used + sheets[i + 1]._used) * 0.88 <= avail) {
+          var next = sheets[i + 1];
+          var nInner = sheetInner(next);
+          var ref = nInner.firstChild;
+          sheet._units.forEach(function (u) { appendUnit(nInner, u, ref); });
+          next._units = sheet._units.concat(next._units);
+          next._used += sheet._used;
+          next.classList.add("sheet-compact");
+          removeSheetAt(i);
+          changed = true;
+          break;
+        }
+        if (allOutro && i > 0 &&
+            sheets[i - 1].getAttribute("data-src-page") === src &&
+            (sheets[i - 1]._used + sheet._used) * 0.88 <= avail) {
+          var prev = sheets[i - 1];
+          var pInner = sheetInner(prev);
+          sheet._units.forEach(function (u) { appendUnit(pInner, u); });
+          prev._units = prev._units.concat(sheet._units);
+          prev._used += sheet._used;
+          prev.classList.add("sheet-compact");
+          removeSheetAt(i);
+          changed = true;
+          break;
+        }
+        /* lembar yang isinya jauh di bawah setengah layar digabung
+           ke lembar sebelumnya dari halaman asli yang sama */
+        if (sheet._used < avail * 0.42 && i > 0 &&
+            sheets[i - 1].getAttribute("data-src-page") === src &&
+            sheets[i - 1]._units.length &&
+            (sheets[i - 1]._used + sheet._used) * 0.88 <= avail) {
+          var host = sheets[i - 1];
+          var hInner = sheetInner(host);
+          sheet._units.forEach(function (u) { appendUnit(hInner, u); });
+          host._units = host._units.concat(sheet._units);
+          host._used += sheet._used;
+          host.classList.add("sheet-compact");
+          removeSheetAt(i);
+          changed = true;
+          break;
+        }
+      }
+    }
+  }
+
+  function buildSheets() {
+    if (packed) return;
+    sheets = [];
+    packRecord = [];
+    var staging = makeSheet(0, -1);
+    staging.classList.add("sheet-staging");
+    var stInner = document.createElement("div");
+    stInner.className = "page-inner";
+    staging.insertBefore(stInner, staging.lastChild);
+    book.appendChild(staging);
+    var cs = window.getComputedStyle(stInner);
+    var avail = stInner.clientHeight -
+      (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 8;
+    var wrapSeq = 0;
+
+    authoredPages.forEach(function (page, pageIdx) {
+      var spreadIdx = Math.floor(pageIdx / 2);
+      var inner = directInner(page);
+
+      /* lembar lukisan: utuh satu lembar */
+      if (!inner) {
+        var plateSheet = makeSheet(spreadIdx, pageIdx);
+        var moved = Array.prototype.slice.call(page.children).filter(function (c) {
+          return !c.classList.contains("folio");
+        });
+        moved.forEach(function (c) { plateSheet.insertBefore(c, plateSheet.lastChild); });
+        packRecord.push({ page: page, inner: null, moved: moved });
+        book.appendChild(plateSheet);
+        sheets.push(plateSheet);
+        return;
+      }
+
+      var blocks = Array.prototype.slice.call(inner.children);
+      var units = [];
+      var splittables = [];
+      blocks.forEach(function (block) {
+        if ((block.classList.contains("toc-list") || block.classList.contains("tl")) &&
+            block.children.length > 1) {
+          var items = Array.prototype.slice.call(block.children);
+          splittables.push({ container: block, items: items });
+          var wid = ++wrapSeq;
+          items.forEach(function (li) {
+            units.push({ el: li, wrapTag: block.tagName, wrapClass: block.className, wrapId: wid, h: 0 });
+          });
+        } else {
+          units.push({ el: block, h: 0 });
+        }
+      });
+      packRecord.push({ page: page, inner: inner, blocks: blocks, splittables: splittables });
+
+      /* halaman judul: utuh satu lembar */
+      if (page.classList.contains("title-page")) {
+        var tSheet = makeSheet(spreadIdx, pageIdx);
+        var tInner = document.createElement("div");
+        tInner.className = "page-inner title-inner";
+        tSheet.insertBefore(tInner, tSheet.lastChild);
+        units.forEach(function (u) { appendUnit(tInner, u); tSheet._units.push(u); });
+        book.appendChild(tSheet);
+        sheets.push(tSheet);
+        return;
+      }
+
+      /* ukur tinggi tiap blok sekali di staging */
+      units.forEach(function (u) { appendUnit(stInner, u); });
+      var visUnits = units.filter(function (u) { return u.el.offsetHeight > 0; });
+      var tops = visUnits.map(function (u) { return u.el.offsetTop; });
+      visUnits.forEach(function (u, i) {
+        if (i + 1 < visUnits.length) u.h = Math.max(0, tops[i + 1] - tops[i]);
+        else {
+          var mb = parseFloat(window.getComputedStyle(u.el).marginBottom) || 0;
+          u.h = u.el.offsetHeight + mb;
+        }
+      });
+
+      /* bagikan ke lembar-lembar yang muat */
+      var sheet = null, sInner = null;
+      function newSheet() {
+        sheet = makeSheet(spreadIdx, pageIdx);
+        sInner = document.createElement("div");
+        sInner.className = "page-inner";
+        sheet.insertBefore(sInner, sheet.lastChild);
+        book.appendChild(sheet);
+        sheets.push(sheet);
+      }
+      newSheet();
+      units.forEach(function (u) {
+        if (sheet._units.length && sheet._used + u.h > avail) {
+          if (isOutroEl(u.el) && (sheet._used + u.h) * 0.86 <= avail) {
+            sheet.classList.add("sheet-compact");
+          } else {
+            newSheet();
+          }
+        }
+        appendUnit(sInner, u);
+        sheet._units.push(u);
+        sheet._used += u.h;
+        if (sheet._units.length === 1 && u.h > avail) {
+          sheet.classList.add("sheet-compact");
+          if (u.h > avail * 1.16) sheet.classList.add("sheet-compact2");
+        }
+      });
+      stInner.innerHTML = "";
+    });
+
+    book.removeChild(staging);
+    mergeLonelySheets(avail);
+    sheets.forEach(function (sheet, i) {
+      var folio = sheet.querySelector(".folio");
+      if (folio) folio.textContent = String(i + 1);
+    });
+    packed = true;
+    updateTocNumbers();
+  }
+
+  function unpackSheets() {
+    if (!packed) return;
+    packRecord.forEach(function (rec) {
+      if (!rec.inner) {
+        var folio = rec.page.querySelector(".folio");
+        rec.moved.forEach(function (c) { rec.page.insertBefore(c, folio); });
+        return;
+      }
+      rec.splittables.forEach(function (sp) {
+        sp.items.forEach(function (li) { sp.container.appendChild(li); });
+      });
+      rec.blocks.forEach(function (b) { rec.inner.appendChild(b); });
+    });
+    sheets.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
+    sheets = [];
+    packRecord = [];
+    packed = false;
+    updateTocNumbers();
+  }
+
+  /* pecah ulang (font selesai dimuat / layar berubah besar),
+     posisi membaca dipertahankan lewat blok pertama lembar ini */
+  function repackSheets() {
+    if (!packed || flipping || drag || searchActive()) return;
+    var cur = sheets[posPage];
+    var anchorEl = cur && cur._units.length ? cur._units[0].el : null;
+    var anchorSrc = cur ? parseInt(cur.getAttribute("data-src-page"), 10) : 0;
+    unpackSheets();
+    buildSheets();
+    var idx = -1;
+    if (anchorEl) {
+      var sh = anchorEl.closest(".sheet");
+      if (sh) idx = sheets.indexOf(sh);
+    }
+    if (idx < 0) {
+      for (var k = 0; k < sheets.length; k++) {
+        if (parseInt(sheets[k].getAttribute("data-src-page"), 10) >= anchorSrc) { idx = k; break; }
+      }
+    }
+    posPage = clampPage(idx < 0 ? 0 : idx);
+    render();
+  }
+
+  /* ---------- tampilkan lembar + bilah indikator ---------- */
+  function renderVisual(pageIdx) {
+    if (isSingle()) {
+      spreads.forEach(function (spread) {
+        spread.classList.remove("active");
+        spread.setAttribute("aria-hidden", "true");
+        spread.setAttribute("inert", "");
+      });
+      sheets.forEach(function (sheet, i) {
+        var show = i === pageIdx;
+        sheet.classList.toggle("active", show);
+        if (show) { sheet.removeAttribute("aria-hidden"); sheet.removeAttribute("inert"); }
+        else { sheet.setAttribute("aria-hidden", "true"); sheet.setAttribute("inert", ""); }
+      });
+    } else {
+      var si = Math.floor(pageIdx / 2);
+      spreads.forEach(function (spread, i) {
+        var show = i === si;
+        spread.classList.toggle("active", show);
+        if (show) { spread.removeAttribute("aria-hidden"); spread.removeAttribute("inert"); }
+        else { spread.setAttribute("aria-hidden", "true"); spread.setAttribute("inert", ""); }
+      });
+      sheets.forEach(function (sheet) {
+        sheet.classList.remove("active");
+        sheet.setAttribute("aria-hidden", "true");
+        sheet.setAttribute("inert", "");
+      });
+    }
+  }
+  function renderChrome() {
+    var si = spreadIdxOf(posPage);
+    var label = chapterName(si).replace(/^(Bab \d+) · .*/, "$1");
+    if (isSingle()) {
+      indicator.innerHTML = "Lembar <b>" + (posPage + 1) + "</b> dari " + totalPages() + " · " + label;
+      progressFill.style.width = ((posPage + 1) / totalPages() * 100) + "%";
+    } else {
+      indicator.innerHTML = "Lembar <b>" + (posPage + 1) + "–" + (posPage + 2) +
+        "</b> dari " + totalPages() + " · " + label;
+      progressFill.style.width = ((si + 1) / TOTAL_SPREADS * 100) + "%";
+    }
+    [btnPrev, sidePrev].forEach(function (b) { if (b) b.disabled = posPage <= 0; });
+    [btnNext, sideNext].forEach(function (b) { if (b) b.disabled = posPage >= totalPages() - step(); });
+    var id = spreads[si] && spreads[si].id;
+    try {
+      history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
+    } catch (e) {}
+  }
+  var preloadTimer = null;
   function preloadAround() {
-    var from = Math.max(0, spreadOfPage(posPage) - 1);
-    var to = Math.min(TOTAL_SPREADS - 1, spreadOfPage(posPage) + 2);
+    var vp = viewPages();
+    var from = Math.max(0, posPage - 2);
+    var to = Math.min(vp.length - 1, posPage + 3);
     for (var i = from; i <= to; i++) {
-      spreads[i].querySelectorAll("img").forEach(function (img) {
+      vp[i].querySelectorAll("img").forEach(function (img) {
         if (img.loading === "lazy") img.loading = "eager";
         if (img.decode) img.decode().catch(function () {});
       });
     }
   }
   function render() {
-    var spreadIdx = spreadOfPage(posPage);
-    spreads.forEach(function (spread, i) {
-      var show = i === spreadIdx;
-      spread.classList.toggle("active", show);
-      if (show) { spread.removeAttribute("aria-hidden"); spread.removeAttribute("inert"); }
-      else { spread.setAttribute("aria-hidden", "true"); spread.setAttribute("inert", ""); }
-    });
-    pages.forEach(function (page, i) {
-      page.classList.toggle("page-hidden", isSingle() && i !== posPage);
-    });
-    var chapterLabel = chapterName(spreadIdx).replace(/^(Bab \d+) · .*/, "$1");
-    if (isSingle()) {
-      indicator.innerHTML = "Lembar <b>" + (posPage + 1) + "</b> dari " + TOTAL_PAGES + " · " + chapterLabel;
-      progressFill.style.width = ((posPage + 1) / TOTAL_PAGES * 100) + "%";
-    } else {
-      indicator.innerHTML = "Lembar <b>" + (posPage + 1) + "–" + (posPage + 2) +
-        "</b> dari " + TOTAL_PAGES + " · " + chapterLabel;
-      progressFill.style.width = ((spreadIdx + 1) / TOTAL_SPREADS * 100) + "%";
-    }
-    [btnPrev, sidePrev].forEach(function (b) { if (b) b.disabled = posPage <= 0; });
-    [btnNext, sideNext].forEach(function (b) { if (b) b.disabled = posPage >= TOTAL_PAGES - step(); });
-    var id = spreads[spreadIdx].id;
-    try {
-      history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
-    } catch (e) {}
-    preloadAround();
+    renderVisual(posPage);
+    renderChrome();
+    clearTimeout(preloadTimer);
+    preloadTimer = setTimeout(preloadAround, 80);
   }
 
+  /* ---------- mesin balik lembar ---------- */
   function clonePage(pageIdx) {
-    var src = pages[pageIdx];
+    var src = viewPages()[pageIdx];
     var clone = src.cloneNode(true);
-    clone.classList.remove("page-hidden");
+    clone.classList.remove("active", "sheet", "page-hidden");
+    clone.removeAttribute("aria-hidden");
+    clone.removeAttribute("inert");
     clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
     clone.querySelectorAll("img").forEach(function (img) { img.loading = "eager"; });
     var inner = src.querySelector(".page-inner");
     return { el: clone, scrollTop: inner ? inner.scrollTop : 0 };
   }
+  /* posisi scroll klon disamakan SEBELUM frame pertama digambar,
+     supaya teksnya tidak melompat sesaat sesudah lembar berganti */
   function restoreScroll(cloneObj) {
-    requestAnimationFrame(function () {
-      var inner = cloneObj.el.querySelector(".page-inner");
-      if (inner) inner.scrollTop = cloneObj.scrollTop;
-    });
+    var inner = cloneObj.el.querySelector(".page-inner");
+    if (inner) inner.scrollTop = cloneObj.scrollTop;
   }
   function blankBack() {
     var el = document.createElement("article");
@@ -1684,7 +2097,6 @@
     return { el: el, scrollTop: 0 };
   }
 
-  /* ---------- mesin balik lembar ---------- */
   function setupFlip(dir, targetPage) {
     var fromPage = posPage;
     var single = isSingle();
@@ -1703,8 +2115,12 @@
       under = clonePage(fromPage + 1);          /* lembar kanan sekarang menutupi tujuan */
     }
 
-    posPage = targetPage;
-    render();
+    /* Di HP arah mundur: yang terlihat di bawah daun adalah lembar
+       SEKARANG; lembar tujuan datang bersama daunnya. (Dulu lembar
+       tujuan langsung ditampilkan di bawah, jadi teksnya muncul
+       duluan lalu tertutup lagi — itu yang terasa "masih tertinggal".) */
+    renderVisual(single && dir < 0 ? fromPage : targetPage);
+    book.classList.add("flipping");
 
     var underEl = null;
     if (under) {
@@ -1735,9 +2151,10 @@
       face.appendChild(shade);
       shades.push(shade);
       leaf.appendChild(face);
-      restoreScroll(f[1]);
     });
     book.appendChild(leaf);
+    restoreScroll(front);
+    restoreScroll(back);
 
     var ctx = {
       dir: dir, single: single, fromPage: fromPage, targetPage: targetPage,
@@ -1756,28 +2173,26 @@
     ctx.progress = v;
     var angle = ctx.startAngle + (ctx.endAngle - ctx.startAngle) * v;
     var lift = Math.sin(Math.PI * v);              /* 0 di awal/akhir, 1 di tengah */
-    var bend = lift * (ctx.dir > 0 ? -1 : 1);
     ctx.leaf.style.transform =
-      "translateZ(" + (lift * 26).toFixed(1) + "px)" +
+      "translateZ(" + (lift * 22).toFixed(1) + "px)" +
       " rotateY(" + angle.toFixed(2) + "deg)" +
-      " rotateX(" + (lift * -1.7).toFixed(2) + "deg)" +
-      " skewY(" + (bend * 0.55).toFixed(2) + "deg)";
-    /* gradasi cahaya menyapu mengikuti lengkungan kertas */
-    var sweep = ctx.dir > 0 ? (85 - v * 70) : (15 + v * 70);
-    ctx.shades.forEach(function (shade, i) {
-      shade.style.opacity = (0.25 + lift * 0.75).toFixed(3);
-      shade.style.backgroundPosition = (i === 0 ? sweep : 100 - sweep) + "% 0";
+      " rotateX(" + (lift * -1.4).toFixed(2) + "deg)";
+    /* gradasi cahaya menyapu mengikuti lengkungan kertas (transform saja) */
+    var shadeX = ((0.5 - v) * 34 * ctx.dir).toFixed(2);
+    ctx.shades.forEach(function (shade) {
+      shade.style.opacity = (lift * 0.92).toFixed(3);
+      shade.style.transform = "translateX(" + shadeX + "%)";
     });
     /* bayangan jatuh di lembar tujuan: tumbuh & menyapu */
-    ctx.shadow.style.opacity = (lift * 0.85).toFixed(3);
+    ctx.shadow.style.opacity = (lift * 0.8).toFixed(3);
     var shadowShift = (v - 0.5) * (ctx.single ? 46 : 90) * ctx.dir;
     ctx.shadow.style.transform =
       "translateX(" + shadowShift.toFixed(1) + "px) scaleX(" + (0.55 + lift * 0.75).toFixed(3) + ")";
     /* lembar tunggal memudar di ujung ayunan supaya tidak meloncat */
     if (ctx.single) {
       var fade = ctx.dir > 0
-        ? 1 - Math.max(0, (v - 0.86) / 0.14)
-        : Math.min(1, v / 0.14);
+        ? 1 - Math.max(0, (v - 0.92) / 0.08)
+        : Math.min(1, v / 0.08);
       ctx.leaf.style.opacity = fade.toFixed(3);
     }
   }
@@ -1787,11 +2202,12 @@
     if (ctx.leaf.parentNode) ctx.leaf.parentNode.removeChild(ctx.leaf);
     if (ctx.underEl && ctx.underEl.parentNode) ctx.underEl.parentNode.removeChild(ctx.underEl);
     if (ctx.shadow.parentNode) ctx.shadow.parentNode.removeChild(ctx.shadow);
-    if (!commit) posPage = ctx.fromPage;
+    book.classList.remove("flipping");
+    if (commit) posPage = ctx.targetPage;
     flipping = false;
     if (activeFlip === ctx) activeFlip = null;
     render();
-    if (commit && queuedPage != null && queuedPage !== posPage) {
+    if (queuedPage != null && queuedPage !== posPage) {
       var q = queuedPage; queuedPage = null;
       goToPage(q);
     } else {
@@ -1799,15 +2215,26 @@
     }
   }
 
-  function smootherstep(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  /* easing daun kertas: berangkat sigap, mendarat lembut,
+     tanpa ekor lambat yang membuat teks lama terasa tertinggal */
+  function easeFlip(t) {
+    var x1 = 0.32, y1 = 0.72, x2 = 0.24, y2 = 1, u = t, i, x, dx;
+    for (i = 0; i < 4; i++) {
+      x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u;
+      dx = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (!dx) break;
+      u -= (x - t) / dx;
+      u = Math.max(0, Math.min(1, u));
+    }
+    return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+  }
 
   function animateFlip(ctx, fromV, toV, duration, commit) {
     var start = null;
     function frame(now) {
       if (start == null) start = now;
       var t = duration <= 0 ? 1 : Math.min(1, (now - start) / duration);
-      var v = fromV + (toV - fromV) * smootherstep(t);
-      updateFlip(ctx, v);
+      updateFlip(ctx, fromV + (toV - fromV) * easeFlip(t));
       if (t < 1) ctx.raf = requestAnimationFrame(frame);
       else teardownFlip(ctx, commit);
     }
@@ -1816,14 +2243,14 @@
 
   function goToPage(targetPage) {
     targetPage = clampPage(targetPage);
-    if (targetPage === posPage) { render(); return; }
+    if (targetPage === posPage && !flipping) { render(); return; }
     if (flipping) { queuedPage = targetPage; return; }
+    if (targetPage === posPage) return;
     if (reduceMotion.matches) { posPage = targetPage; render(); return; }
     var dir = targetPage > posPage ? 1 : -1;
     var ctx = setupFlip(dir, targetPage);
-    animateFlip(ctx, 0, 1, isSingle() ? 640 : 780, true);
+    animateFlip(ctx, 0, 1, isSingle() ? 540 : 700, true);
   }
-  function goToSpread(spreadIdx) { goToPage(spreadIdx * 2); }
   function nextPage() { goToPage(posPage + step()); }
   function prevPage() { goToPage(posPage - step()); }
 
@@ -1832,9 +2259,9 @@
 
   /* ---------- tarik lembar mengikuti jari / mouse ---------- */
   var stage = document.getElementById("stage");
-  var drag = null;
   stage.addEventListener("pointerdown", function (e) {
     if (flipping || reduceMotion.matches) { drag = null; return; }
+    if (e.button !== undefined && e.button !== 0) { drag = null; return; }
     if (e.target.closest("button, a, input, select, textarea")) { drag = null; return; }
     drag = {
       x: e.clientX, y: e.clientY, lastX: e.clientX, lastT: Date.now(),
@@ -1851,19 +2278,20 @@
     drag.lastX = e.clientX; drag.lastT = now;
 
     if (!drag.ctx && !drag.invalid) {
-      if (Math.abs(dx) < 14 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
       var dir = dx < 0 ? 1 : -1;
       var target = posPage + dir * step();
-      if (target < 0 || target > TOTAL_PAGES - 1) { drag.invalid = true; return; }
+      if (target < 0 || target > totalPages() - 1) { drag.invalid = true; return; }
       drag.ctx = setupFlip(dir, target);
-      drag.leafWidth = Math.max(180, book.clientWidth * (isSingle() ? 0.92 : 0.5));
+      drag.leafWidth = Math.max(180, book.clientWidth * (isSingle() ? 0.9 : 0.5));
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     }
     if (drag.ctx) {
+      e.preventDefault();
       var v = Math.min(1, Math.max(0, Math.abs(dx) / drag.leafWidth));
       updateFlip(drag.ctx, v);
     }
-  }, { passive: true });
+  }, { passive: false });
 
   function endDrag(cancelled) {
     if (!drag) return;
@@ -1871,10 +2299,10 @@
     if (!d.ctx) return;
     var v = d.ctx.progress;
     var flick = Math.abs(d.vx) > 0.45 && Math.sign(d.vx) === -d.ctx.dir;
-    if (!cancelled && (v > 0.26 || flick)) {
-      animateFlip(d.ctx, v, 1, Math.max(160, 560 * (1 - v)), true);
+    if (!cancelled && (v > 0.24 || flick)) {
+      animateFlip(d.ctx, v, 1, Math.max(170, 500 * (1 - v)), true);
     } else {
-      animateFlip(d.ctx, v, 0, Math.max(140, 420 * v), false);
+      animateFlip(d.ctx, v, 0, Math.max(140, 380 * v), false);
     }
   }
   stage.addEventListener("pointerup", function () { endDrag(false); }, { passive: true });
@@ -1886,21 +2314,60 @@
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); nextPage(); }
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevPage(); }
     else if (e.key === "Home") { e.preventDefault(); goToPage(0); }
-    else if (e.key === "End") { e.preventDefault(); goToPage(TOTAL_PAGES - 1); }
+    else if (e.key === "End") { e.preventDefault(); goToPage(totalPages() - 1); }
     else if (e.key === "Escape") closeToc();
   });
 
   /* ganti mode satu/dua lembar saat layar berubah ukuran */
-  function onModeChange() {
-    if (activeFlip) teardownFlip(activeFlip, true);
-    posPage = clampPage(posPage);
+  function updatePlaceholder() {
     if (searchInput) {
       searchInput.placeholder = isSingle() ? "Cari karakter, event…" : "Cari banner, event, karakter…";
     }
+  }
+  function onModeChange() {
+    var want = singleMQ.matches ? "single" : "spread";
+    if (want === mode) return;
+    queuedPage = null;
+    if (activeFlip) teardownFlip(activeFlip, true);
+    drag = null;
+    if (want === "single") {
+      var authored = posPage;
+      mode = "single";
+      buildSheets();
+      var idx = sheets.length - 1;
+      for (var k = 0; k < sheets.length; k++) {
+        if (parseInt(sheets[k].getAttribute("data-src-page"), 10) >= authored) { idx = k; break; }
+      }
+      posPage = clampPage(idx);
+    } else {
+      var src = sheets[posPage] ? parseInt(sheets[posPage].getAttribute("data-src-page"), 10) : 0;
+      mode = "spread";
+      unpackSheets();
+      posPage = clampPage(Math.floor(src / 2) * 2);
+    }
+    updatePlaceholder();
     render();
   }
   if (singleMQ.addEventListener) singleMQ.addEventListener("change", onModeChange);
   else if (singleMQ.addListener) singleMQ.addListener(onModeChange);
+
+  /* layar berubah besar (putar HP / jendela diubah): pecah ulang
+     supaya lembar tetap muat; perubahan kecil dari bilah alamat
+     browser diabaikan supaya posisi membaca tidak melompat */
+  var lastW = window.innerWidth, lastH = window.innerHeight, resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var dw = Math.abs(window.innerWidth - lastW);
+      var dh = Math.abs(window.innerHeight - lastH);
+      lastW = window.innerWidth;
+      lastH = window.innerHeight;
+      if (isSingle() && packed && (dw > 24 || dh > 140)) repackSheets();
+    }, 180);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { if (isSingle()) repackSheets(); });
+  }
 
   /* ---------- daftar isi (lembar + panel) ---------- */
   function buildToc(listEl) {
@@ -1915,8 +2382,16 @@
       btn.innerHTML = "<span></span><span class=\"dots\"></span><span class=\"pg\"></span>";
       btn.children[0].textContent = title;
       btn.children[2].textContent = String(i * 2 + 1);
+      btn.children[2].setAttribute("data-spread", String(i));
+      tocPgSpans.push(btn.children[2]);
       li.appendChild(btn);
       listEl.appendChild(li);
+    });
+  }
+  function updateTocNumbers() {
+    tocPgSpans.forEach(function (span) {
+      var i = parseInt(span.getAttribute("data-spread"), 10) || 0;
+      span.textContent = String(firstPageOfSpread(i) + 1);
     });
   }
   buildToc(document.getElementById("toc-page-list"));
@@ -1943,7 +2418,7 @@
     var gotoBtn = e.target.closest("[data-goto]");
     if (gotoBtn) {
       closeToc();
-      goToSpread(parseInt(gotoBtn.getAttribute("data-goto"), 10));
+      goToPage(firstPageOfSpread(parseInt(gotoBtn.getAttribute("data-goto"), 10)));
       return;
     }
     var a = e.target.closest('a[href^="#"]');
@@ -1954,7 +2429,7 @@
     if (spread) {
       e.preventDefault();
       closeToc();
-      goToSpread(spreads.indexOf(spread));
+      goToPage(firstPageOfSpread(spreads.indexOf(spread)));
     }
   });
 
@@ -1971,13 +2446,14 @@
 
   /* ---------- cari + saring status ---------- */
   var input = searchInput;
-  var filterSel = document.getElementById("status-filter");
   var statusPill = document.getElementById("search-status");
   var items = Array.prototype.slice.call(book.querySelectorAll("[data-entry]"));
   var matchIdx = 0;
   function pageOf(el) {
     var page = el.closest(".page");
-    return page ? pages.indexOf(page) : 0;
+    if (!page) return posPage;
+    var idx = viewPages().indexOf(page);
+    return idx < 0 ? posPage : idx;
   }
   function statusOf(el) {
     var badge = el.querySelector(".badge");
@@ -2005,13 +2481,13 @@
     var target = clampPage(pageOf(el));
     var go = function () {
       var inner = el.closest(".page-inner");
-      if (!inner) return;
+      if (!inner || inner.scrollHeight <= inner.clientHeight + 4) return;
       var delta = el.getBoundingClientRect().top - inner.getBoundingClientRect().top;
       inner.scrollTo({ top: inner.scrollTop + delta - 56, behavior: reduceMotion.matches ? "auto" : "smooth" });
     };
     if (target !== posPage) {
       goToPage(target);
-      setTimeout(go, reduceMotion.matches ? 60 : 860);
+      setTimeout(go, reduceMotion.matches ? 60 : (isSingle() ? 600 : 760));
     } else go();
   }
   var searchTimer = null;
@@ -2050,10 +2526,11 @@
   filterSel.addEventListener("change", function () { applySearch(false); });
 
   /* lembar awal dari hash */
+  if (isSingle()) buildSheets();
   var startEl = location.hash ? document.getElementById(location.hash.slice(1)) : null;
   var startSpread = startEl ? startEl.closest(".spread") : null;
-  posPage = clampPage(startSpread ? spreads.indexOf(startSpread) * 2 : 0);
-  if (searchInput && isSingle()) searchInput.placeholder = "Cari karakter, event…";
+  posPage = clampPage(startSpread ? firstPageOfSpread(spreads.indexOf(startSpread)) : 0);
+  updatePlaceholder();
   render();
 })();
 
