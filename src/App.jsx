@@ -168,7 +168,7 @@ function parseEntry(el, pendingArt, pendingPortraits) {
     (p) => !p.classList.contains('dates') && p.textContent.trim().length > 30,
   );
   let teaser = teaserP ? teaserP.textContent.trim().replace(/\s+/g, ' ') : '';
-  if (teaser.length > 150) teaser = `${teaser.slice(0, 147)}…`;
+  teaser = cutText(teaser, 190);
 
   // Sisa isi = detail di balik tombol "Lihat detail".
   clone.querySelectorAll(
@@ -203,6 +203,18 @@ function parseEntry(el, pendingArt, pendingPortraits) {
     codes, reward, teaser,
     detailHtml: hasDetail ? detailHtml : '',
   };
+}
+
+// Potong teks di akhir kalimat/kata — tidak pernah di tengah kata,
+// supaya teks tidak terlihat "tidak complete" di HP.
+function cutText(text, max) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max);
+  const sentence = Math.max(head.lastIndexOf('. '), head.lastIndexOf('! '), head.lastIndexOf('? '));
+  if (sentence > max * 0.45) return head.slice(0, sentence + 1);
+  const word = head.lastIndexOf(' ');
+  return `${head.slice(0, word > 0 ? word : max).replace(/[,;:·—-]+$/, '')}…`;
 }
 
 function parseBlocks(sec) {
@@ -1060,7 +1072,7 @@ export default function App() {
                     <span className="result-cat">{item.pageLabel}</span>
                     <span className="result-title">{item.title}</span>
                     <span className="result-snippet">
-                      {item.snippet.slice(0, 140)}…
+                      {cutText(item.snippet, 170)}
                     </span>
                   </button>
                 ))}
