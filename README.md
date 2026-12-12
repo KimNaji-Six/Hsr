@@ -87,3 +87,5 @@ Setelah itu workflow jalan sendiri setiap push ke `main`, dan
 `docs/deploy-workflow.yml` boleh dihapus.
 
 > Deploy: GitHub Actions (`.github/workflows/deploy.yml`) build + publish ke GitHub Pages setiap push ke `main`.
+
+> Banner gacha: ketuk potret karakter untuk mengganti artwork banner; kartu Light Cone pendamping tampil di banner terkait. Tombol redeem membuka panel kode livestream terbaru. Artwork banner tersedia varian 800/1280px (srcset) supaya tidak buram.

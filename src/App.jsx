@@ -270,8 +270,142 @@ const RIBBON = {
   livestream: 'Livestream',
 };
 
+
+// Data karakter + Light Cone khasnya, nama-namanya persis dari
+// content.json. Artwork Light Cone resmi HoYoverse (lihat kredit
+// di footer); gambar disimpan di images-src/*.webp.b64.
+const LC = {
+  echo: { name: 'Upon the First Echo of Aha', path: 'Elation', img: 'images/light-cone-upon-the-first-echo-of-aha.webp' },
+  along: { name: 'Along the Passing Shore', path: 'Nihility', img: 'images/light-cone-along-the-passing-shore.webp' },
+  brighter: { name: 'Brighter Than the Sun', path: 'Destruction', img: 'images/light-cone-brighter-than-the-sun.webp' },
+  dawn: { name: 'Before Dawn', path: 'Erudition', img: 'images/light-cone-before-dawn.webp' },
+  noshifts: { name: 'No Shifts on Rainy Days', path: 'Destruction', img: 'images/light-cone-no-shifts-on-rainy-days.webp' },
+  shine: { name: 'Shine Bright Like Her', path: 'Harmony', img: 'images/light-cone-shine-bright-like-her.webp' },
+  rise: { name: 'Rise and Sing', path: 'Harmony', img: 'images/light-cone-rise-and-sing.webp' },
+  summer: { name: 'Summer Rides the Surf', path: 'Preservation', img: 'images/light-cone-summer-rides-the-surf.webp' },
+};
+const CHARACTERS = {
+  aha: { name: 'Aeon ★ Aha', star: '★★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Elation', art: 'images/artwork-resmi-aeon-aha-karakter.webp', pos: 'center 30%', lc: LC.echo },
+  asta: { name: 'Asta', star: '★★★★', elem: 'fire', elemLabel: 'Fire', pathLabel: 'Harmony', art: 'images/splash-art-asta-di-observatorium.webp', pos: 'center 22%' },
+  lynx: { name: 'Lynx', star: '★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Abundance', art: 'images/splash-art-lynx-berkemah-di.webp', pos: 'center 25%' },
+  yukong: { name: 'Yukong', star: '★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Harmony', art: 'images/splash-art-yukong-di-atas.webp', pos: 'center 20%' },
+  acheron: { name: 'Acheron', star: '★★★★★', elem: 'lightning', elemLabel: 'Lightning', pathLabel: 'Nihility', art: 'images/splash-art-acheron.webp', pos: 'center 20%', lc: LC.along },
+  'imbibitor lunae': { name: 'Dan Heng • Imbibitor Lunae', star: '★★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Destruction', art: 'images/splash-art-dan-heng-imbibitor.webp', pos: 'center 18%', lc: LC.brighter },
+  'jing yuan': { name: 'Jing Yuan', star: '★★★★★', elem: 'lightning', elemLabel: 'Lightning', pathLabel: 'Erudition', art: 'images/splash-art-jing-yuan-bersama.webp', pos: 'center 20%', lc: LC.dawn },
+  'ellen joe': { name: 'Ellen Joe', star: '★★★★★', elem: 'ice', elemLabel: 'Ice', pathLabel: 'Destruction', art: 'images/artwork-resmi-ellen-joe-dari.webp', pos: 'center 28%', lc: LC.noshifts },
+  'astra yao': { name: 'Astra Yao', star: '★★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Harmony', art: 'images/artwork-resmi-astra-yao-berbaring.webp', pos: 'center 30%', lc: LC.shine },
+  robin: { name: 'Robin • Summeretto', star: '★★★★★', elem: 'physical', elemLabel: 'Physical', pathLabel: 'Harmony', art: 'images/splash-art-robin-di-dalam.webp', pos: 'center 25%', lc: LC.rise },
+  aventurine: { name: 'Aventurine • Waveflair', star: '★★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Preservation', art: 'images/splash-art-aventurine-duduk-di.webp', pos: 'center 25%', lc: LC.summer },
+  'silver wolf': { name: 'Silver Wolf LV.999', star: '★★★★★', art: 'images/artwork-resmi-silver-wolf-lv.webp', pos: 'center 30%' },
+  sparxie: { name: 'Yao Guang & Sparxie', star: '★★★★★', art: 'images/artwork-yao-guang-dan-sparxie.webp', pos: 'center 30%' },
+};
+function charOf(text) {
+  const t = (text || '').toLowerCase();
+  for (const [key, ch] of Object.entries(CHARACTERS)) {
+    if (t.includes(key)) return ch;
+  }
+  return null;
+}
+
+// Gambar banner besar punya varian -lg (1440px) untuk desktop/DPR
+// tinggi; HP memakai varian dasar 800px. srcset mencegah buram
+// tanpa membebani muatan awal HP.
+const HIRES = new Set([
+  'artwork-resmi-aeon-aha-karakter','splash-art-acheron','splash-art-dan-heng-imbibitor',
+  'splash-art-jing-yuan-bersama','splash-art-asta-di-observatorium','splash-art-lynx-berkemah-di',
+  'splash-art-yukong-di-atas','artwork-resmi-ellen-joe-dari','artwork-resmi-astra-yao-berbaring',
+  'splash-art-robin-di-dalam','splash-art-aventurine-duduk-di','key-visual-kolaborasi-hsr-zenless',
+  'map-baru-starfroster-taman-hiburan','artwork-resmi-silver-wolf-lv',
+]);
+function srcSetFor(src) {
+  const m = (src || '').match(/^(images\/)(.+)\.webp$/);
+  if (!m || !HIRES.has(m[2])) return undefined;
+  return `${src} 800w, ${m[1]}${m[2]}-lg.webp 1280w`;
+}
+const ART_SIZES = '(max-width: 760px) calc(100vw - 32px), 1048px';
+function thumbFor(src) {
+  const m = (src || '').match(/^(images\/)(.+)\.webp$/);
+  return m && HIRES.has(m[2]) ? `${m[1]}${m[2]}-sm.webp` : src;
+}
+
+function preload(src) {
+  if (src) { const i = new Image(); i.src = src; }
+}
+// Barisan kartu Light Cone pendamping banner.
+function LightConeRow({ items }) {
+  if (!items.length) return null;
+  return (
+    <div className="lc-block">
+      <p className="lc-heading">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" /><circle cx="12" cy="12" r="3.2" /></svg>
+        Light Cone pendamping
+      </p>
+      <div className="lc-row">
+        {items.map(({ lc, owner }) => (
+          <figure key={lc.name} className="lc-card">
+            <img src={lc.img.includes('upon-the-first-echo') ? lc.img.replace('.webp', '-sm.webp') : lc.img} alt={`Artwork Light Cone ${lc.name}`} loading="lazy" decoding="async" />
+            <figcaption>
+              <span className="lc-stars" aria-label="Kelangkaan 5 bintang">★★★★★</span>
+              <span className="lc-name">{lc.name}</span>
+              <span className="lc-meta">{lc.path}{owner ? ` · khas ${owner}` : ''}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function GachaEntry({ entry, sectionId, variant }) {
+  const [sel, setSel] = useState(null);
   const now = Date.now();
+  // Karakter yang bisa diketuk: karakter utama banner + potret
+  // rate-up + gambar galeri yang dikenal. Ketuk mengganti artwork
+  // utama, nama, bintang, dan chip elemen/path banner.
+  const mainChar =
+    /comedy of stars|aeon ★ aha/i.test(entry.title) ? CHARACTERS.aha
+    : /indelible coterie · fase 2/i.test(entry.title) ? CHARACTERS.acheron
+    : charOf(entry.title);
+  const selectable = [];
+  const addChar = (ch, caption) => {
+    if (ch && !selectable.some((c) => c.name === ch.name)) {
+      selectable.push({ ...ch, caption: caption || ch.name });
+    }
+  };
+  if (mainChar && (entry.portraits.length || entry.gallery.length)) addChar(mainChar);
+  entry.portraits.forEach((p) => addChar(charOf(p.caption) || charOf(p.alt), p.caption));
+  entry.gallery.forEach((g) => addChar(charOf(g.caption) || charOf(g.alt), g.caption));
+  const active = sel && selectable.some((c) => c.name === sel.name) ? sel : null;
+  const artSrc = active ? active.art : entry.art?.src;
+  const artPos = active ? active.pos : entry.art?.pos;
+  const artAlt = active ? `Artwork ${active.name}` : entry.art?.alt;
+  // Light Cone yang ditampilkan: milik karakter terpilih/utama,
+  // atau semua khas banner ini (Fase 2, rerun 4.8, entri Light Cone).
+  let lcItems = [];
+  if (/light cone/i.test(entry.title)) {
+    lcItems = [
+      { lc: LC.along, owner: 'Acheron' },
+      { lc: LC.brighter, owner: 'Imbibitor Lunae' },
+      { lc: LC.dawn, owner: 'Jing Yuan' },
+      { lc: LC.echo, owner: 'Aha' },
+    ];
+  } else if (active?.lc) lcItems = [{ lc: active.lc, owner: active.name }];
+  else if (/indelible coterie · fase 2/i.test(entry.title)) {
+    lcItems = [
+      { lc: LC.along, owner: 'Acheron' },
+      { lc: LC.brighter, owner: 'Imbibitor Lunae' },
+      { lc: LC.dawn, owner: 'Jing Yuan' },
+    ];
+  } else if (/rerun/i.test(entry.title) && sectionId === 'next') {
+    lcItems = [
+      { lc: LC.rise, owner: 'Robin • Summeretto' },
+      { lc: LC.summer, owner: 'Aventurine • Waveflair' },
+    ];
+  } else if (mainChar?.lc) lcItems = [{ lc: mainChar.lc, owner: mainChar.name }];
+  const pick = (ch) => (e) => {
+    e.stopPropagation();
+    setSel((cur) => (cur && cur.name === ch.name ? null : ch));
+  };
   const prog = progressOf(entry.start, entry.end, now);
   const ribbon =
     (sectionId === 'banner' || sectionId === 'next') && entry.fiveStar
@@ -293,13 +427,17 @@ function GachaEntry({ entry, sectionId, variant }) {
       className={`entry gacha gacha-${variant}${entry.status === 'done' ? ' is-done' : ''}`}
     >
       <div className="gacha-art">
-        {entry.art ? (
+        {artSrc ? (
           <img
-            src={entry.art.src}
-            alt={entry.art.alt}
+            key={artSrc}
+            className="gacha-art-img"
+            src={artSrc}
+            srcSet={srcSetFor(artSrc)}
+            sizes={ART_SIZES}
+            alt={artAlt}
             loading="lazy"
             decoding="async"
-            style={entry.art.pos ? { objectPosition: entry.art.pos } : undefined}
+            style={artPos ? { objectPosition: artPos } : undefined}
           />
         ) : (
           <div className="gacha-art-fallback" aria-hidden="true" />
@@ -312,13 +450,21 @@ function GachaEntry({ entry, sectionId, variant }) {
           )}
         </div>
         <div className="gacha-head">
-          {entry.fiveStar && (
-            <div className="gacha-stars" aria-label="Kelangkaan 5 bintang">
-              ★★★★★
+          {(active ? active.star : entry.fiveStar) && (
+            <div className="gacha-stars" aria-label={`Kelangkaan ${active ? active.star.length : 5} bintang`}>
+              {active ? active.star : '★★★★★'}
             </div>
           )}
-          <h3 className="gacha-title">{entry.title}</h3>
-          {(entry.chips.length > 0 || entry.elemLabel) && (
+          <h3 className="gacha-title">{active ? active.name : entry.title}</h3>
+          {active && <p className="gacha-subtitle">{entry.title}</p>}
+          {active?.elemLabel ? (
+            <div className="gacha-chips">
+              <span className="gacha-chip" data-el={active.elem}>
+                {active.elemLabel} · {active.pathLabel}
+              </span>
+              {active.lc && <span className="gacha-chip">Light Cone: {active.lc.name}</span>}
+            </div>
+          ) : (entry.chips.length > 0 || entry.elemLabel) && (
             <div className="gacha-chips">
               {entry.elemLabel && (
                 <span className="gacha-chip" data-el={entry.elem || undefined}>
@@ -362,38 +508,28 @@ function GachaEntry({ entry, sectionId, variant }) {
       <div className="gacha-body">
         {entry.art?.note && <p className="gacha-note">{entry.art.note}</p>}
         {entry.teaser && <p className="gacha-teaser">{entry.teaser}</p>}
-        {entry.portraits.length > 0 && (
-          <div className="portrait-row" aria-label="Karakter rate-up">
-            {entry.portraits.map((p) => (
+        {selectable.length > 0 && (
+          <div className="portrait-row" aria-label="Karakter banner — ketuk untuk mengganti gambar">
+            {selectable.map((ch) => (
               <button
-                key={p.src + p.caption}
+                key={ch.name}
                 type="button"
-                className="portrait"
-                title={p.caption}
-                aria-label={`Lihat detail — ${p.caption}`}
+                className={`portrait${active?.name === ch.name ? ' active' : ''}`}
+                title={ch.caption}
+                aria-pressed={active?.name === ch.name}
+                aria-label={`Tampilkan ${ch.name} di banner`}
+                onClick={pick(ch)}
+                onMouseEnter={() => preload(ch.art)}
+                onFocus={() => preload(ch.art)}
+                onTouchStart={() => preload(ch.art)}
               >
-                <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
-                  decoding="async"
-                  style={p.pos ? { objectPosition: p.pos } : undefined}
-                />
-                <span>{p.caption}</span>
+                <img src={thumbFor(ch.art)} alt="" loading="lazy" decoding="async" style={ch.pos ? { objectPosition: ch.pos } : undefined} />
+                <span>{ch.caption}</span>
               </button>
             ))}
           </div>
         )}
-        {entry.gallery.length > 0 && (
-          <div className="portrait-row">
-            {entry.gallery.map((g) => (
-              <figure key={g.src} className="portrait static">
-                <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
-                <span>{g.caption}</span>
-              </figure>
-            ))}
-          </div>
-        )}
+        <LightConeRow items={lcItems} />
         {entry.codes && (
           <div dangerouslySetInnerHTML={{ __html: entry.codes }} />
         )}
@@ -442,6 +578,8 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [toast, setToast] = useState('');
+  const [redeemOpen, setRedeemOpen] = useState(false);
+  const [heroChar, setHeroChar] = useState(null);
   const mainRef = useRef(null);
   const toastTimer = useRef(null);
   const firstRoute = useRef(true);
@@ -610,6 +748,13 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(''), 2200);
   };
 
+  useEffect(() => {
+    if (!redeemOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setRedeemOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [redeemOpen]);
+
   // Routing hash: dengarkan perubahan (termasuk tombol kembali).
   useEffect(() => {
     const onHash = () => {
@@ -744,14 +889,6 @@ export default function App() {
         return;
       }
     }
-    const portrait = e.target.closest('.portrait:not(.static)');
-    if (portrait) {
-      const entry = portrait.closest('[data-entry]');
-      entry?.classList.add('open');
-      const btn = entry?.querySelector('.more-btn');
-      if (btn) btn.setAttribute('aria-expanded', 'true');
-      return;
-    }
     const moreBtn = e.target.closest('.more-btn');
     if (moreBtn) {
       const entry = moreBtn.closest('[data-entry]');
@@ -832,7 +969,7 @@ export default function App() {
       if (block.type === 'art') {
         out.push(
           <figure key={`${id}-${i}`} className="gacha-wide-art">
-            <img src={block.art.src} alt={block.art.alt} loading="lazy" decoding="async" />
+            <img src={block.art.src} srcSet={srcSetFor(block.art.src)} sizes={ART_SIZES} alt={block.art.alt} loading="lazy" decoding="async" />
             {(block.art.caption || block.art.note) && (
               <figcaption>{block.art.note || block.art.caption}</figcaption>
             )}
@@ -875,9 +1012,9 @@ export default function App() {
               aria-label="Cari informasi"
             />
           </div>
-          <a className="cta" href="#/livestream">
+          <button type="button" className="cta" onClick={() => setRedeemOpen(true)} aria-haspopup="dialog">
             Redeem 300 Jade
-          </a>
+          </button>
         </header>
         <nav className="tabs" aria-label="Halaman">
           <a
@@ -933,25 +1070,55 @@ export default function App() {
         ) : route.page === '' ? (
           <>
             <section className="hero-banner">
-              {heroImg && (
+              {(heroChar || heroImg) && (
                 <img
-                  className="hero-banner-art"
-                  src={heroImg.src}
-                  alt={heroImg.alt}
+                  key={heroChar ? heroChar.art : heroImg.src}
+                  className="hero-banner-art gacha-art-img"
+                  src={heroChar ? heroChar.art : heroImg.src}
+                  srcSet={srcSetFor(heroChar ? heroChar.art : heroImg.src)}
+                  sizes={ART_SIZES}
+                  alt={heroChar ? `Artwork ${heroChar.name}` : heroImg.alt}
+                  style={heroChar?.pos ? { objectPosition: heroChar.pos } : undefined}
                   fetchPriority="high"
                 />
               )}
               <div className="hero-banner-shade" aria-hidden="true" />
               <div className="hero-banner-content">
                 <p className="kicker">Honkai: Star Rail · Versi {meta.version} · Warp</p>
-                <div className="gacha-stars" aria-label="Kelangkaan 5 bintang">★★★★★</div>
-                <h1>“A Comedy of Stars”</h1>
+                <div className="gacha-stars" aria-label="Kelangkaan bintang">{heroChar ? heroChar.star : '★★★★★'}</div>
+                <h1>{heroChar ? heroChar.name : '“A Comedy of Stars”'}</h1>
                 <p className="hero-banner-sub">
-                  Aeon ★ Aha — Aeon pertama yang bisa dimainkan
+                  {heroChar
+                    ? `Rate-up banner “A Comedy of Stars”${heroChar.lc ? ` · Light Cone: ${heroChar.lc.name}` : ''}`
+                    : 'Aeon ★ Aha — Aeon pertama yang bisa dimainkan'}
                 </p>
                 <div className="gacha-chips">
-                  <span className="gacha-chip" data-el="quantum">Quantum · Elation</span>
-                  <span className="gacha-chip">Rate Up ★4: Asta · Lynx · Yukong</span>
+                  {heroChar ? (
+                    <span className="gacha-chip" data-el={heroChar.elem}>{heroChar.elemLabel} · {heroChar.pathLabel}</span>
+                  ) : (
+                    <>
+                      <span className="gacha-chip" data-el="quantum">Quantum · Elation</span>
+                      <span className="gacha-chip">Rate Up ★4: Asta · Lynx · Yukong</span>
+                    </>
+                  )}
+                </div>
+                <div className="portrait-row hero-portraits" aria-label="Karakter banner — ketuk untuk mengganti gambar">
+                  {[CHARACTERS.aha, CHARACTERS.asta, CHARACTERS.lynx, CHARACTERS.yukong].map((ch) => (
+                    <button
+                      key={ch.name}
+                      type="button"
+                      className={`portrait${(heroChar?.name || CHARACTERS.aha.name) === ch.name ? ' active' : ''}`}
+                      aria-pressed={(heroChar?.name || CHARACTERS.aha.name) === ch.name}
+                      aria-label={`Tampilkan ${ch.name} di banner`}
+                      onClick={() => setHeroChar(ch.name === CHARACTERS.aha.name ? null : ch)}
+                      onMouseEnter={() => preload(ch.art)}
+                      onFocus={() => preload(ch.art)}
+                      onTouchStart={() => preload(ch.art)}
+                    >
+                      <img src={thumbFor(ch.art)} alt="" loading="lazy" decoding="async" style={{ objectPosition: ch.pos }} />
+                      <span>{ch.name.replace('Aeon ★ ', '')} {ch.star.length === 5 ? '★5' : '★4'}</span>
+                    </button>
+                  ))}
                 </div>
                 <p className="lede">
                   Banner Aha berjalan sepanjang versi sampai{' '}
@@ -1003,12 +1170,13 @@ export default function App() {
                   <a className="cta big" href="#/banner">
                     Lihat banner
                   </a>
-                  <a className="ghost big" href="#/livestream">
-                    Semua kode redeem
-                  </a>
+                  <button type="button" className="ghost big" onClick={() => setRedeemOpen(true)} aria-haspopup="dialog">
+                    Kode redeem terbaru
+                  </button>
                 </div>
+                <LightConeRow items={[{ lc: LC.echo, owner: 'Aha' }]} />
                 <p className="hero-banner-credit">
-                  Artwork resmi HoYoverse · Light Cone ★5: Upon the First Echo of Aha
+                  Artwork resmi HoYoverse
                 </p>
               </div>
             </section>
@@ -1022,7 +1190,7 @@ export default function App() {
               ) : (
                 <div className="focus-list">
                   {codesAlive && (
-                    <a className="focus-item" href="#/livestream">
+                    <button type="button" className="focus-item" onClick={() => setRedeemOpen(true)} aria-haspopup="dialog">
                       <span className="focus-tag">Kode redeem</span>
                       <span className="focus-main">
                         <span className="focus-title">
@@ -1036,7 +1204,7 @@ export default function App() {
                           — ketuk untuk menyalin
                         </span>
                       </span>
-                    </a>
+                    </button>
                   )}
                   {focus.map((item) => (
                     <button
@@ -1157,10 +1325,68 @@ export default function App() {
           )}
           <p>
             Halaman penggemar, bukan resmi. Honkai: Star Rail dan seluruh artwork
-            adalah milik HoYoverse. Status dan hitung mundur mengikuti tanggal
+            (termasuk artwork Light Cone) adalah milik HoYoverse; gambar Light Cone
+            berasal dari materi resmi HoYoverse/HoYoLAB. Status dan hitung mundur mengikuti tanggal
             perangkatmu.
           </p>
         </footer>
+
+        {redeemOpen && (
+          <div className="sheet-overlay" onClick={() => setRedeemOpen(false)}>
+            <div
+              className="redeem-sheet"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Kode redeem terbaru dari livestream"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="sheet-head">
+                <div>
+                  <p className="kicker">Livestream 4.8</p>
+                  <h2>Kode Redeem Terbaru</h2>
+                </div>
+                <button type="button" className="sheet-close" aria-label="Tutup panel kode redeem" onClick={() => setRedeemOpen(false)}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                </button>
+              </div>
+              {codesAlive ? (
+                <>
+                  <p className="sheet-sub">
+                    Total 300 Stellar Jade. Berakhir dalam{' '}
+                    <b className="timer-inline" data-countdown={meta.codesExpire}>—</b>{' '}
+                    (14 Des 00:00 UTC+8). Ketuk kode untuk menyalin:
+                  </p>
+                  <div className="sheet-codes">
+                    {meta.codes.map((code) => (
+                      <button key={code} type="button" className="sheet-code" onClick={(e) => copyCode(code, e.currentTarget)}>
+                        <span>{code}</span>
+                        <small>100 Stellar Jade · ketuk untuk menyalin</small>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="sheet-sub">
+                    Kode livestream 4.8 sudah kedaluwarsa (berakhir 14 Des 00:00 UTC+8).
+                    Kode di bawah hanya arsip:
+                  </p>
+                  <div className="sheet-codes">
+                    {meta.codes.map((code) => (
+                      <span key={code} className="sheet-code expired">
+                        <span>{code}</span>
+                        <small>Sudah hangus</small>
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+              <a className="ghost sheet-link" href="#/livestream" onClick={() => setRedeemOpen(false)}>
+                Detail livestream &amp; kode →
+              </a>
+            </div>
+          </div>
+        )}
       </main>
 
       <div id="toast" className={toast ? 'show' : undefined} role="status" aria-live="polite">

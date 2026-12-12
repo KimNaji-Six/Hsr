@@ -6,18 +6,18 @@
    atau bayangan berlapis besar. */
 
 :root {
-  --bg: #0f0f23;
-  --fg: #e2e8f0;
-  --card: #1e1c35;
-  --card2: #27273b;
-  --muted: #a5b4c8;
-  --primary: #7c3aed;
-  --secondary: #a78bfa;
-  --accent: #f43f5e;
-  --border: #37335c;
-  --gold: #e8b93e;
+  --bg: #101623;
+  --fg: #e8edf5;
+  --card: #1a2233;
+  --card2: #232e42;
+  --muted: #aebacd;
+  --primary: #4f46e5;
+  --secondary: #a5b4fc;
+  --accent: #f59e0b;
+  --border: #2c3850;
+  --gold: #e3b341;
   --green: #34d399;
-  --radius: 14px;
+  --radius: 18px;
 }
 
 * { box-sizing: border-box; }
@@ -42,7 +42,7 @@ button { font: inherit; cursor: pointer; }
    berapa pun tinggi bilah atas (tidak ada offset tebakan). */
 .sticky-head {
   position: sticky; top: 0; z-index: 50;
-  background: #14122b;
+  background: #151c2b;
   border-bottom: 1px solid var(--border);
 }
 .topbar {
@@ -61,7 +61,7 @@ button { font: inherit; cursor: pointer; }
 .cta {
   display: inline-flex; align-items: center; justify-content: center;
   padding: 10px 16px; border-radius: 999px;
-  background: var(--accent); color: #fff; font-weight: 700;
+  background: var(--accent); color: #231a05; font-weight: 700;
   text-decoration: none; white-space: nowrap; min-height: 44px;
 }
 .cta:hover, .ghost:hover { filter: brightness(1.12); }
@@ -107,10 +107,10 @@ main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
 .code-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .code-btn {
   min-height: 48px; padding: 10px 16px; border-radius: 10px;
-  border: 1px dashed var(--gold); background: #2a2447; color: var(--gold);
+  border: 1px dashed var(--gold); background: #26314a; color: var(--gold);
   font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: 0.04em;
 }
-.code-btn:hover { background: #372e5c; }
+.code-btn:hover { background: #2f3c59; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-img { margin: 0; min-width: 0; }
 .hero-img img {
@@ -216,7 +216,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
 }
 .b-live { background: #064e3b; color: #6ee7b7; }
 .b-soon { background: #7f1d1d; color: #fca5a5; }
-.b-next { background: #312e81; color: #a5b4fc; }
+.b-next { background: #334155; color: #a5b4fc; }
 .b-done { background: #1f2937; color: #9ca3af; }
 .b-new { background: #713f12; color: #fde68a; }
 .b-est { background: #713f12; color: #fde68a; }
@@ -240,7 +240,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
 .prio { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--fg); min-height: 48px; }
 .prio .num {
   flex: none; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--accent); color: #fff; font-weight: 700;
+  background: var(--accent); color: #231a05; font-weight: 700;
   display: grid; place-items: center;
 }
 .prio .txt { min-width: 0; }
@@ -279,7 +279,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .codes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .code {
   min-height: 48px; padding: 10px 16px; border-radius: 10px;
-  border: 1px dashed var(--gold); background: #2a2447; color: var(--gold);
+  border: 1px dashed var(--gold); background: #26314a; color: var(--gold);
   font-family: ui-monospace, Consolas, monospace; font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -317,14 +317,14 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
   display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 999px;
   text-decoration: none; font-weight: 700; min-height: 44px;
 }
-.paper-btn.primary { background: var(--accent); color: #fff; }
+.paper-btn.primary { background: var(--accent); color: #231a05; }
 .paper-btn.ghost { border: 1px solid var(--secondary); color: var(--secondary); }
 
 .footer { border-top: 1px solid var(--border); margin-top: 36px; padding-top: 18px; color: var(--muted); font-size: 14px; }
 
 #toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px);
-  background: #2a2447; color: var(--fg); border: 1px solid var(--gold);
+  background: #26314a; color: var(--fg); border: 1px solid var(--gold);
   padding: 12px 20px; border-radius: 999px; z-index: 60;
   transition: transform 0.2s ease; pointer-events: none; max-width: 92vw; text-align: center;
 }
@@ -381,8 +381,8 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 
 /* chip karakter berwarna menurut elemen */
 .char-chip[data-el] { border-left: 4px solid var(--border); }
-.char-chip[data-el="quantum"] { border-left-color: #a78bfa; }
-.char-chip[data-el="quantum"] small { color: #c4b5fd; }
+.char-chip[data-el="quantum"] { border-left-color: #a5b4fc; }
+.char-chip[data-el="quantum"] small { color: #c7d2fe; }
 .char-chip[data-el="ice"] { border-left-color: #38bdf8; }
 .char-chip[data-el="ice"] small { color: #7dd3fc; }
 .char-chip[data-el="fire"] { border-left-color: #f87171; }
@@ -428,7 +428,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
   position: relative; overflow: hidden;
   border-radius: 18px; border: 1px solid var(--border);
   margin: 4px 0 8px; isolation: isolate;
-  background: #14122b;
+  background: #151c2b;
 }
 .hero-banner-art {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -437,8 +437,8 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .hero-banner-shade {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(0deg, rgba(10,8,28,0.94) 0%, rgba(10,8,28,0.35) 45%, rgba(10,8,28,0.05) 70%),
-    linear-gradient(90deg, rgba(10,8,28,0.92) 0%, rgba(10,8,28,0.62) 52%, rgba(10,8,28,0.12) 100%);
+    linear-gradient(0deg, rgba(8,12,22,0.94) 0%, rgba(8,12,22,0.35) 45%, rgba(8,12,22,0.05) 70%),
+    linear-gradient(90deg, rgba(8,12,22,0.92) 0%, rgba(8,12,22,0.62) 52%, rgba(8,12,22,0.12) 100%);
 }
 .hero-banner-content { padding: clamp(20px, 4vw, 40px); max-width: 660px; }
 .hero-banner h1 {
@@ -447,8 +447,8 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 }
 .hero-banner-sub { font-size: clamp(17px, 2.6vw, 21px); font-weight: 700; margin: 0 0 12px; }
 .hero-banner .lede { color: #cbd5e1; max-width: 540px; }
-.hero-banner .hero-codes { background: rgba(16,13,40,0.82); }
-.hero-banner .ghost { background: rgba(16,13,40,0.55); color: #e9d5ff; border-color: #c4b5fd; }
+.hero-banner .hero-codes { background: rgba(16,22,38,0.82); }
+.hero-banner .ghost { background: rgba(16,22,38,0.55); color: #e0e7ff; border-color: #c7d2fe; }
 .hero-banner-credit { color: #94a3b8; font-size: 12.5px; margin: 16px 0 0; }
 .hero-banner .gacha-chips { margin-bottom: 14px; }
 
@@ -463,11 +463,11 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .gacha-chip {
   display: inline-flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline;
   padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px;
-  background: rgba(10,8,28,0.78); border: 1px solid #6d639f; color: #f1f5f9;
+  background: rgba(8,12,22,0.78); border: 1px solid #5b6b8c; color: #f1f5f9;
 }
 .gacha-chip small { color: #cbd5e1; font-weight: 400; }
-.gacha-chip[data-el="quantum"] { border-color: #a78bfa; }
-.gacha-chip[data-el="quantum"] small { color: #c4b5fd; }
+.gacha-chip[data-el="quantum"] { border-color: #a5b4fc; }
+.gacha-chip[data-el="quantum"] small { color: #c7d2fe; }
 .gacha-chip[data-el="ice"] { border-color: #38bdf8; }
 .gacha-chip[data-el="ice"] small { color: #7dd3fc; }
 .gacha-chip[data-el="fire"] { border-color: #f87171; }
@@ -488,9 +488,9 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .gacha-intro .hand { color: var(--gold); font-style: italic; }
 .entry.gacha {
   padding: 0; overflow: hidden; margin: 0 0 18px;
-  border-radius: 18px; background: #17142f;
+  border-radius: 18px; background: #182032;
 }
-.gacha-art { position: relative; isolation: isolate; background: #241f47; }
+.gacha-art { position: relative; isolation: isolate; background: #222c40; }
 .gacha-banner .gacha-art { height: clamp(300px, 46vw, 440px); }
 .gacha-tile .gacha-art { height: clamp(210px, 34vw, 260px); }
 .gacha-art > img {
@@ -499,14 +499,14 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 }
 .gacha-art-fallback {
   position: absolute; inset: 0; z-index: -2;
-  background: linear-gradient(135deg, #312e81, #7c3aed 55%, #f43f5e);
+  background: linear-gradient(135deg, #334155, #4f46e5 55%, #f59e0b);
 }
 .entry.gacha.is-done .gacha-art > img { filter: grayscale(65%); opacity: 0.72; }
 .gacha-shade {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(0deg, rgba(9,7,26,0.96) 0%, rgba(9,7,26,0.55) 42%, rgba(9,7,26,0.04) 72%),
-    linear-gradient(90deg, rgba(9,7,26,0.55) 0%, rgba(9,7,26,0) 55%);
+    linear-gradient(0deg, rgba(8,12,22,0.96) 0%, rgba(8,12,22,0.55) 42%, rgba(8,12,22,0.04) 72%),
+    linear-gradient(90deg, rgba(8,12,22,0.55) 0%, rgba(8,12,22,0) 55%);
 }
 .gacha-top {
   position: absolute; top: 14px; left: 14px; right: 14px;
@@ -530,7 +530,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 }
 .gacha-tile .gacha-title { font-size: clamp(22px, 3.4vw, 28px); }
 .gacha-dates {
-  margin: 12px 0 0; color: #e2e8f0; font-size: 14.5px; font-weight: 600;
+  margin: 12px 0 0; color: #e8edf5; font-size: 14.5px; font-weight: 600;
   text-shadow: 0 1px 8px rgba(0,0,0,0.8);
 }
 .gacha-count { color: #fde68a; white-space: nowrap; }
@@ -543,7 +543,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .gacha-body .reward { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .gacha-body .reward .r {
   padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
-  background: rgba(232,185,62,0.14); border: 1px solid rgba(232,185,62,0.55); color: #fde68a;
+  background: rgba(227,179,65,0.14); border: 1px solid rgba(227,179,65,0.55); color: #fde68a;
 }
 .gacha-body .foot { margin-top: 12px; }
 .gacha .more-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; }
@@ -555,7 +555,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .portrait {
   position: relative; flex: none; width: 104px; padding: 0; margin: 0;
   border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
-  background: #241f47; color: #fff; text-align: left;
+  background: #222c40; color: #fff; text-align: left;
 }
 button.portrait { cursor: pointer; min-height: 44px; }
 button.portrait:hover { border-color: var(--gold); }
@@ -563,7 +563,7 @@ button.portrait:hover { border-color: var(--gold); }
 .portrait span {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 7px;
   font-size: 12.5px; font-weight: 700; line-height: 1.25;
-  background: linear-gradient(0deg, rgba(9,7,26,0.94), rgba(9,7,26,0));
+  background: linear-gradient(0deg, rgba(8,12,22,0.94), rgba(8,12,22,0));
 }
 
 /* tile event/endgame */
@@ -584,18 +584,18 @@ button.portrait:hover { border-color: var(--gold); }
 
 /* kartu pintasan kategori ber-artwork */
 .cat-card { padding: 0; overflow: hidden; gap: 0; }
-.cat-art { position: relative; display: block; height: 118px; background: #241f47; }
+.cat-art { position: relative; display: block; height: 118px; background: #222c40; }
 .cat-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .cat-art .cat-name {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 10px;
-  background: linear-gradient(0deg, rgba(9,7,26,0.94), rgba(9,7,26,0));
+  background: linear-gradient(0deg, rgba(8,12,22,0.94), rgba(8,12,22,0));
   text-shadow: 0 1px 8px rgba(0,0,0,0.8);
 }
 .cat-desc { padding: 12px 16px 0; }
 .cat-count { padding: 8px 16px 16px; }
 
 /* panel fokus selaras gaya banner */
-.focus-item { background: linear-gradient(90deg, #221c47, var(--card) 65%); }
+.focus-item { background: linear-gradient(90deg, #1e2a44, var(--card) 65%); }
 
 @media (max-width: 760px) {
   .gacha-banner .gacha-art { height: clamp(320px, 88vw, 400px); }
@@ -603,11 +603,146 @@ button.portrait:hover { border-color: var(--gold); }
   .hero-banner-art { object-position: 68% 22%; }
   .hero-banner-content { padding-top: 150px; }
   .hero-banner-shade {
-    background: linear-gradient(0deg, rgba(10,8,28,0.97) 0%, rgba(10,8,28,0.72) 52%, rgba(10,8,28,0.08) 82%);
+    background: linear-gradient(0deg, rgba(8,12,22,0.97) 0%, rgba(8,12,22,0.72) 52%, rgba(8,12,22,0.08) 82%);
   }
   .portrait { width: 92px; }
   .gacha-count { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gacha .more-btn svg { transition: none; }
+}
+
+/* ---------- modern & nyaman (palet slate lembut) ----------
+   Generator skill memberi neon ungu+rose yang sama; Jax minta lebih
+   nyaman, jadi dipakai slate biru-abu lembut + indigo tenang +
+   amber hangat. Kontras teks utama 15,4:1, muted 9,2:1 di latar. */
+body { background: radial-gradient(1200px 600px at 50% -120px, #1b2740 0%, var(--bg) 55%); }
+.sticky-head {
+  background: rgba(17,23,38,0.88);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148,170,210,0.16);
+}
+.entry, .cat-card, .focus-item, .result-item {
+  box-shadow: 0 10px 28px rgba(2,6,16,0.32), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.entry.gacha, .hero-banner { border-radius: 22px; box-shadow: 0 18px 44px rgba(2,6,16,0.45), inset 0 1px 0 rgba(255,255,255,0.06); }
+.tabs a, .filters .chip, .ghost, .cta { transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, filter 0.18s ease; }
+.cta:active, .ghost:active, .tabs a:active { transform: scale(0.97); }
+.search input { background: rgba(26,34,51,0.9); }
+.search input:focus { border-color: var(--secondary); outline: none; box-shadow: 0 0 0 3px rgba(165,180,252,0.28); }
+
+/* pergantian artwork karakter: crossfade + geser halus */
+@keyframes art-swap {
+  from { opacity: 0; transform: scale(1.045); }
+  to { opacity: 1; transform: scale(1); }
+}
+.gacha-art-img { animation: art-swap 0.45s ease both; }
+.gacha-subtitle { margin: 0 0 10px; color: #cbd5e1; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,0.8); }
+.portrait { transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+button.portrait:hover { transform: translateY(-2px); }
+.portrait.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold), 0 10px 24px rgba(2,6,16,0.5);
+}
+.portrait.active span { background: linear-gradient(0deg, rgba(60,42,4,0.96), rgba(60,42,4,0)); }
+.hero-portraits { margin: 4px 0 16px; }
+.hero-portraits .portrait { width: 84px; background: rgba(16,22,38,0.85); }
+
+/* kartu Light Cone pendamping */
+.lc-block { margin: 16px 0 4px; }
+.hero-banner .lc-block { margin: 14px 0 6px; max-width: 340px; }
+.lc-heading {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 10px;
+  font-family: "Russo One", sans-serif; font-size: 15px; letter-spacing: 0.04em; color: var(--gold);
+}
+.lc-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.lc-card {
+  display: flex; gap: 12px; align-items: center; margin: 0; flex: 1 1 250px; max-width: 380px;
+  padding: 10px; border-radius: 16px;
+  background: linear-gradient(120deg, rgba(38,49,74,0.92), rgba(24,32,50,0.92));
+  border: 1px solid rgba(227,179,65,0.4);
+  box-shadow: 0 10px 26px rgba(2,6,16,0.38), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.lc-card img {
+  flex: none; width: 74px; aspect-ratio: 3 / 4.2; object-fit: cover; object-position: center 18%;
+  border-radius: 10px; border: 1px solid rgba(227,179,65,0.55);
+}
+.lc-card figcaption { display: grid; gap: 2px; min-width: 0; }
+.lc-stars { color: var(--gold); letter-spacing: 0.18em; font-size: 13px; line-height: 1; }
+.lc-name { font-weight: 700; font-size: 16px; line-height: 1.25; overflow-wrap: break-word; }
+.lc-meta { color: var(--muted); font-size: 13px; }
+
+/* panel kode redeem (bottom sheet / dialog) */
+.sheet-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(4,8,18,0.66);
+  display: grid; align-items: end; justify-items: center;
+  animation: sheet-fade 0.2s ease both;
+}
+@keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+.redeem-sheet {
+  width: min(560px, 100%); max-height: 88dvh; overflow-y: auto;
+  background: linear-gradient(180deg, #1d2942, #141d2f);
+  border: 1px solid rgba(148,170,210,0.28); border-bottom: none;
+  border-radius: 24px 24px 0 0; padding: 22px 22px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -18px 50px rgba(2,6,16,0.6);
+  animation: sheet-up 0.26s ease both;
+}
+@media (min-width: 720px) {
+  .sheet-overlay { align-items: center; padding: 20px; }
+  .redeem-sheet { border-radius: 24px; border-bottom: 1px solid rgba(148,170,210,0.28); }
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.sheet-head h2 { margin: 0; font-size: 26px; line-height: 1.15; }
+.sheet-close {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border); background: rgba(26,34,51,0.9); color: var(--fg);
+  display: grid; place-items: center;
+}
+.sheet-close:hover { border-color: var(--secondary); }
+.sheet-sub { color: var(--muted); margin: 12px 0 16px; }
+.sheet-codes { display: grid; gap: 10px; }
+.sheet-code {
+  display: grid; gap: 2px; text-align: left; width: 100%; min-height: 60px;
+  padding: 13px 18px; border-radius: 16px;
+  border: 1px dashed rgba(227,179,65,0.75);
+  background: rgba(227,179,65,0.09); color: var(--gold);
+  font-family: ui-monospace, Consolas, monospace; font-weight: 700;
+  font-size: clamp(17px, 5vw, 21px); letter-spacing: 0.05em; overflow-wrap: anywhere;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+button.sheet-code:hover { background: rgba(227,179,65,0.17); }
+button.sheet-code:active { transform: scale(0.985); }
+.sheet-code small { font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0; color: var(--muted); }
+.sheet-code.expired { opacity: 0.55; border-style: solid; border-color: var(--border); background: transparent; color: var(--muted); }
+.sheet-code.expired span { text-decoration: line-through; }
+.sheet-link { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .hero-portraits .portrait { width: 72px; }
+  .lc-card { flex-basis: 100%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gacha-art-img, .sheet-overlay, .redeem-sheet { animation: none; }
+  .portrait, .cta, .ghost, .tabs a, .sheet-code { transition: none; }
+  button.portrait:hover, .cta:active, .ghost:active { transform: none; }
+}
+
+/* Hero HP: artwork pita atas (tidak dipaksa menutup panel tinggi
+   yang membuat gambar landscape ter-zoom dan terlihat buram). */
+@media (max-width: 760px) {
+  .hero-banner { background: linear-gradient(180deg, #1a2438, #131b2c); }
+  .hero-banner-art { height: 430px; object-position: 62% 18%; }
+  .hero-banner-shade {
+    background: linear-gradient(0deg, #131b2c 8%, rgba(19,27,44,0.82) 34%, rgba(19,27,44,0.18) 62%, rgba(19,27,44,0.02) 80%);
+  }
+  .hero-banner-content { padding-top: 238px; }
+}
+@media (max-width: 760px) {
+  .hero-banner-shade {
+    background: linear-gradient(0deg, #131b2c 10%, rgba(19,27,44,0.9) 38%, rgba(19,27,44,0.35) 64%, rgba(19,27,44,0.04) 84%);
+  }
+  .hero-banner-content { padding-top: 252px; }
+  .hero-banner-sub, .hero-banner h1 { text-shadow: 0 2px 14px rgba(0,0,0,0.85); }
 }
