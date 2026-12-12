@@ -1,9 +1,14 @@
-# Buku Cerita HSR 4.7
+# Info HSR 4.7 — Dashboard
 
-Halaman info Honkai: Star Rail 4.7 berbahasa Indonesia dalam bentuk buku
-cerita dua lembar terbuka: banner, event, endgame, livestream & kode
-redeem, versi 4.8, dan linimasa. Dibangun dengan Vite + React 18, daun
-halaman dibalik memakai render WebGL (GPU) dengan fallback CSS bersegmen.
+Halaman info Honkai: Star Rail 4.7 berbahasa Indonesia dalam bentuk
+dashboard ringan satu halaman: prioritas minggu ini, hitung mundur,
+tenggat terdekat, patch, banner, endgame, event, livestream & kode
+redeem, versi 4.8, dan linimasa. Dibangun dengan Vite + React 18.
+Desain memakai skill UI/UX Pro Max (pola Feature-Rich Showcase, gaya
+Minimalism & Swiss berperforma rendah, palet gaming gelap neon ungu +
+rose, tipografi Russo One + Chakra Petch). Konsep buku cerita
+sebelumnya dibuang atas perintah pemilik repo (12 Des 2026) karena
+berat di PC maupun HP.
 
 Situs: https://kimnaji-six.github.io/Hsr/
 
@@ -17,19 +22,19 @@ npm run build   # hasil akhir di folder dist/
 
 ## Struktur
 
-- `src/data/content.json` — **seluruh isi buku** (meta, daftar bab, dan
-  23 sebaran dua lembar). Refresh informasi cukup edit file ini.
+- `src/data/content.json` — **seluruh isi halaman** (meta, daftar bab,
+  dan potongan HTML per bab). Refresh informasi cukup edit file ini;
+  formatnya jangan diubah, dashboard membaca file yang sama.
   Atribut `data-countdown`, `data-start`/`data-end` (label status
   otomatis), `data-copy` (tombol salin kode), dan `data-expire`
   menggerakkan perilaku dinamis mengikuti tanggal perangkat pembaca.
-- `src/components/` — `Book` (mesin buku: balik halaman, tarik jari,
-  lompat bab), `Spread` (dua lembar), `PageLeaf` (daun WebGL + fallback),
-  `SearchBar` (pencarian + filter status), `TocPanel` (daftar isi),
-  `Countdown` (penyegar hitung mundur/status tiap detik).
-- `src/lib/` — `dynamic.js` (hitung mundur & status), `snapshot.js`
-  (potret lembar jadi tekstur daun WebGL).
-- `src/styles/book.css` — gaya buku cerita (kertas krem, sampul burgundy,
-  tipografi Playfair Display + Lora + Caveat); `app.css` pelengkapnya.
+- `src/App.jsx` — seluruh dashboard (hero, pencarian + filter status,
+  tab kategori, kartu per bab, salin kode).
+- `src/lib/dynamic.js` — hitung mundur & label status otomatis.
+- `src/styles/dashboard.css` — gaya dashboard.
+- File lama era buku (`src/components/*`, `src/lib/snapshot.js`,
+  `src/styles/book.css`, `src/styles/app.css`) tinggal stub kosong
+  karena jalur push tidak bisa menghapus file.
 - `images-src/*.webp.b64` — gambar resmi HoYoverse disimpan sebagai teks
   base64 karena jalur push yang tersedia hanya menerima file teks.
   `scripts/decode-images.mjs` mengubahnya menjadi `public/images/*.webp`

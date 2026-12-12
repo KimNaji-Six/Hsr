@@ -63,3 +63,27 @@ export function refreshDynamic(root) {
     }
   });
 }
+
+// Hanya teks angka hitung mundur (dipanggil tiap detik; murah,
+// tidak menyentuh label status atau struktur DOM lain).
+export function refreshCountdowns(root) {
+  if (!root) return;
+  const now = Date.now();
+  root.querySelectorAll('[data-countdown]').forEach((el) => {
+    const ms = Date.parse(el.getAttribute('data-countdown')) - now;
+    if (ms <= 0) {
+      if (el.textContent !== 'Sudah lewat') el.textContent = 'Sudah lewat';
+      return;
+    }
+    let s = Math.floor(ms / 1000);
+    const d = Math.floor(s / 86400);
+    s -= d * 86400;
+    const hh = Math.floor(s / 3600);
+    s -= hh * 3600;
+    const m = Math.floor(s / 60);
+    s -= m * 60;
+    const text =
+      d > 0 ? `${d} hari ${pad(hh)}:${pad(m)}:${pad(s)}` : `${pad(hh)}:${pad(m)}:${pad(s)}`;
+    if (el.textContent !== text) el.textContent = text;
+  });
+}

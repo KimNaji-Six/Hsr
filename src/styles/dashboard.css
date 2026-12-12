@@ -1,0 +1,248 @@
+/* Dashboard HSR — design system UI/UX Pro Max:
+   pola Feature-Rich Showcase, gaya Minimalism & Swiss (performa rendah)
+   dalam palet gaming gelap neon ungu + rose.
+   Russo One (judul) + Chakra Petch (isi). Tanpa efek mahal yang
+   berjalan terus: tidak ada backdrop-filter, animasi tak henti,
+   atau bayangan berlapis besar. */
+
+:root {
+  --bg: #0f0f23;
+  --fg: #e2e8f0;
+  --card: #1e1c35;
+  --card2: #27273b;
+  --muted: #a5b4c8;
+  --primary: #7c3aed;
+  --secondary: #a78bfa;
+  --accent: #f43f5e;
+  --border: #37335c;
+  --gold: #e8b93e;
+  --green: #34d399;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Chakra Petch", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+h1, h2, h3, .brand { font-family: "Russo One", "Chakra Petch", sans-serif; font-weight: 400; }
+a { color: var(--secondary); }
+img { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- bilah atas + tab kategori ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px;
+  background: #14122b;
+  border-bottom: 1px solid var(--border);
+}
+.brand { color: var(--fg); text-decoration: none; font-size: 20px; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.search { flex: 1; min-width: 0; }
+.search input {
+  width: 100%; min-height: 44px; padding: 10px 14px;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card); color: var(--fg); font: inherit;
+}
+.cta {
+  display: inline-block; padding: 10px 16px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 700;
+  text-decoration: none; white-space: nowrap; min-height: 44px;
+}
+.cta:hover, .ghost:hover { filter: brightness(1.12); }
+.cta.big, .ghost.big { padding: 12px 20px; }
+.ghost {
+  display: inline-block; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid var(--secondary); color: var(--secondary);
+  text-decoration: none; font-weight: 600; min-height: 44px;
+}
+.tabs {
+  position: sticky; top: 65px; z-index: 49;
+  display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px;
+  background: #14122b; border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none; padding: 8px 14px; border-radius: 999px;
+  background: var(--card); color: var(--fg); text-decoration: none;
+  font-size: 14px; font-weight: 600; min-height: 40px;
+  display: inline-flex; align-items: center;
+}
+.tabs a:hover { background: var(--primary); color: #fff; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px;
+  align-items: center; padding: 12px 0 28px;
+}
+.kicker { color: var(--gold); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; margin: 0 0 8px; }
+.hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 0 0 12px; }
+.hero .lede { color: var(--muted); font-size: 17px; margin: 0 0 18px; }
+.hero .lede b { color: var(--fg); }
+.hero-codes {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px;
+}
+.hero-codes p { margin: 0 0 10px; }
+.timer-inline { color: var(--gold); font-variant-numeric: tabular-nums; }
+.code-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.code-btn {
+  min-height: 48px; padding: 10px 16px; border-radius: 10px;
+  border: 1px dashed var(--gold); background: #2a2447; color: var(--gold);
+  font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: 0.04em;
+}
+.code-btn:hover { background: #372e5c; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-img { margin: 0; }
+.hero-img img { border-radius: var(--radius); border: 1px solid var(--border); width: 100%; height: auto; }
+.hero-img figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+/* ---------- filter ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.chip {
+  min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); color: var(--fg); font-weight: 600;
+}
+.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.no-result { color: var(--muted); padding: 24px 0; }
+
+/* ---------- seksi & kartu isi ---------- */
+.section { padding: 28px 0 8px; scroll-margin-top: 130px; }
+.section-title {
+  font-size: clamp(22px, 4vw, 30px); margin: 0 0 16px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary);
+}
+.section-body .page-inner { display: contents; }
+.section-body h2 { font-size: 22px; margin: 18px 0 10px; }
+.section-body h3 { font-size: 17px; margin: 0; }
+.section-body p { margin: 8px 0; }
+.section-body .lede { color: var(--muted); }
+.section-body .hand { color: var(--gold); font-style: italic; }
+.section-body .ornament { display: none; }
+.section-body .chapter-no { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+.hidden-entry, .hidden-section { display: none !important; }
+
+.entry {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin: 0 0 12px;
+}
+.entry .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.entry .dates, .entry .when, .entry .small { color: var(--muted); font-size: 14px; }
+.entry .reward { color: var(--gold); font-weight: 600; }
+.entry .note, .note {
+  background: var(--card2); border-left: 4px solid var(--gold);
+  border-radius: 8px; padding: 12px 14px; margin: 12px 0;
+}
+.entry .more { display: none; }
+.entry.open .more { display: block; }
+.more-btn {
+  min-height: 44px; padding: 8px 14px; margin-top: 10px;
+  border-radius: 999px; border: 1px solid var(--secondary);
+  background: transparent; color: var(--secondary); font-weight: 600;
+}
+
+/* badge status */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+  background: var(--card2); color: var(--muted);
+}
+.b-live { background: #064e3b; color: #6ee7b7; }
+.b-soon { background: #7f1d1d; color: #fca5a5; }
+.b-next { background: #312e81; color: #a5b4fc; }
+.b-done { background: #1f2937; color: #9ca3af; }
+.b-new { background: #713f12; color: #fde68a; }
+
+/* baris tenggat */
+.u-row { display: flex; gap: 14px; align-items: flex-start; }
+.u-when { flex: none; text-align: center; min-width: 76px; }
+.u-when .d { font-family: "Russo One", sans-serif; color: var(--gold); }
+.u-when .t { color: var(--muted); font-size: 12px; }
+.u-body { flex: 1; min-width: 0; }
+.u-body .t1 { font-weight: 700; }
+.u-body .t2 { color: var(--muted); font-size: 14px; }
+.u-row.is-expired { opacity: 0.55; }
+
+/* prioritas */
+.prio { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--fg); min-height: 48px; }
+.prio .num {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700;
+  display: grid; place-items: center;
+}
+.prio small { display: block; color: var(--muted); }
+.today { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; color: var(--muted); }
+.today .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--green); margin-top: 6px; }
+
+/* hitung mundur */
+.timer {
+  font-family: "Russo One", sans-serif; font-size: clamp(24px, 6vw, 36px);
+  color: var(--gold); font-variant-numeric: tabular-nums; margin-top: 6px;
+}
+
+/* gambar di isi */
+.plate { margin: 0 0 12px; }
+.plate img { border-radius: var(--radius); border: 1px solid var(--border); width: 100%; height: auto; }
+.plate figcaption, .plate-note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; float: left; margin: 0 14px 8px 0; }
+.entry::after { content: ""; display: block; clear: both; }
+
+/* kode redeem di isi */
+.codes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.code {
+  min-height: 48px; padding: 10px 16px; border-radius: 10px;
+  border: 1px dashed var(--gold); background: #2a2447; color: var(--gold);
+  font-family: ui-monospace, Consolas, monospace; font-weight: 700;
+}
+.code:not(.live) { opacity: 0.5; text-decoration: line-through; }
+
+/* linimasa */
+.tl-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tl-date { font-family: "Russo One", sans-serif; color: var(--secondary); }
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip-row, .trio, .duo { display: flex; flex-wrap: wrap; gap: 8px; }
+.elem, .path { color: var(--muted); font-size: 14px; }
+.star { color: var(--gold); }
+.foot, .small-note { color: var(--muted); font-size: 13px; }
+.paper-btn {
+  display: inline-block; padding: 10px 16px; border-radius: 999px;
+  text-decoration: none; font-weight: 700; min-height: 44px;
+}
+.paper-btn.primary { background: var(--accent); color: #fff; }
+.paper-btn.ghost { border: 1px solid var(--secondary); color: var(--secondary); }
+
+.footer { border-top: 1px solid var(--border); margin-top: 36px; padding-top: 18px; color: var(--muted); font-size: 14px; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px);
+  background: #2a2447; color: var(--fg); border: 1px solid var(--gold);
+  padding: 12px 20px; border-radius: 999px; z-index: 60;
+  transition: transform 0.2s ease; pointer-events: none; max-width: 92vw; text-align: center;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ---------- HP ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .topbar { flex-wrap: wrap; }
+  .search { order: 3; flex-basis: 100%; }
+  .tabs { top: 118px; }
+  .section { scroll-margin-top: 180px; }
+  .u-row { flex-wrap: wrap; }
+  .thumb { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #toast { transition: none; }
+}

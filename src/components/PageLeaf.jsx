@@ -1,4 +1,3 @@
-// Daun buatan sendiri (WebGL potret DOM / CSS rotor) sudah diganti
-// react-pageflip (StPageFlip) di Book.jsx, mengikuti referensi Jax:
-// https://nodlik.github.io/react-pageflip/
-export {};
+// Dihapus pada desain ulang dashboard (konsep buku dibuang atas perintah Jax, 12 Des 2026).
+// File dipertahankan sebagai stub karena jalur push tidak bisa menghapus file.
+export default null;
