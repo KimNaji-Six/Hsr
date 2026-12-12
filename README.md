@@ -43,3 +43,17 @@ diatur ke **GitHub Actions** (bukan "Deploy from a branch").
 
 Gambar adalah artwork resmi HoYoverse untuk keperluan informasi penggemar
 (fan-made, bukan situs resmi).
+
+## Catatan: file workflow harus ditambahkan manual sekali
+
+GitHub App yang dipakai untuk push tidak punya izin *workflows*, jadi
+`.github/workflows/deploy.yml` tidak bisa ikut ter-push otomatis.
+Isinya sudah disiapkan di `docs/deploy-workflow.yml`. Sekali saja:
+
+1. Buka repo di GitHub → **Add file → Create new file**.
+2. Nama file: `.github/workflows/deploy.yml`
+3. Salin seluruh isi `docs/deploy-workflow.yml`, tempel, lalu **Commit**.
+4. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Setelah itu workflow jalan sendiri setiap push ke `main`, dan
+`docs/deploy-workflow.yml` boleh dihapus.
