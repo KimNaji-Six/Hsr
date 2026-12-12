@@ -586,7 +586,92 @@
         .card figure.media img,.cta-band .cta-actions a{ transition:none; }
         .card:hover{ transform:none; }
       }
+
+      /* Bar lengket sembunyi saat scroll ke bawah, muncul lagi saat
+         scroll ke atas — supaya tidak menutupi konten yang dibaca. */
+      .toc,.toolbar,.bottom-nav{
+        transition:transform .32s var(--ease), visibility 0s;
+        will-change:transform;
+      }
+      html.bars-hidden .toc{
+        transform:translateY(calc(-100% - 28px));
+        visibility:hidden; pointer-events:none;
+        transition:transform .32s var(--ease), visibility 0s linear .32s;
+      }
+      html.bars-hidden .toolbar{
+        transform:translateY(calc(-100% - 96px));
+        visibility:hidden; pointer-events:none;
+        transition:transform .32s var(--ease), visibility 0s linear .32s;
+      }
+      html.bars-hidden .bottom-nav{
+        transform:translateY(calc(100% + 40px));
+        visibility:hidden; pointer-events:none;
+        transition:transform .32s var(--ease), visibility 0s linear .32s;
+      }
+      @media (prefers-reduced-motion:reduce){
+        .toc,.toolbar,.bottom-nav,
+        html.bars-hidden .toc,html.bars-hidden .toolbar,html.bars-hidden .bottom-nav{
+          transition:none;
+        }
+      }
+
+      /* ---------- Interaktif: tab kategori + kartu buka-tutup ----------
+         Satu panel kategori tampil bergantian; detail kartu dibuka
+         saat diketuk. Saat mencari/menyaring, semua panel tampil
+         lagi supaya hasil dari semua kategori kelihatan. */
+      html.tabs-on main section[id]{ display:none; padding-top:30px; }
+      html.tabs-on main section[id].panel-active{ display:block; animation:panel-in .28s var(--ease); }
+      html.tabs-on:not(.search-mode) main:not(:has(> section.panel-active)) > section#mendesak{ display:block; }
+      html.tabs-on.search-mode main section[id]{ display:block; }
+      @keyframes panel-in{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+      html.tabs-on .sec-head h2::before{ display:none; }
+      .grid{ align-items:start; }
+
+      .card-more,.tl-more{ display:none; }
+      .card.open .card-more,.tl li.open .tl-more{ display:block; animation:panel-in .24s var(--ease); }
+      html.search-mode .card-more,html.search-mode .tl-more{ display:block; }
+      html.search-mode .card-toggle,html.search-mode .tl-toggle{ display:none; }
+      .card-toggle{
+        display:flex; align-items:center; justify-content:center; gap:8px;
+        width:100%; min-height:var(--tap); margin-top:16px; padding:11px 18px;
+        border-radius:14px; border:1.5px solid #453B82; background:var(--color-muted);
+        color:var(--ink); font:inherit; font-size:14.5px; font-weight:800; cursor:pointer;
+        transition:border-color .16s ease, background .16s ease;
+      }
+      .card-toggle:hover{ border-color:var(--color-secondary); background:rgba(124,58,237,.24); }
+      .card-toggle svg,.tl-toggle svg{ flex:none; transition:transform .2s var(--ease); }
+      .card.open .card-toggle svg,.tl li.open .tl-toggle svg{ transform:rotate(180deg); }
+      .tl-toggle{
+        display:inline-flex; align-items:center; gap:7px;
+        min-height:var(--tap); margin-top:6px; padding:10px 16px;
+        border-radius:999px; border:1.5px solid #453B82; background:var(--color-muted);
+        color:var(--ink); font:inherit; font-size:13.5px; font-weight:800; cursor:pointer;
+        transition:border-color .16s ease, background .16s ease;
+      }
+      .tl-toggle:hover{ border-color:var(--color-secondary); background:rgba(124,58,237,.24); }
+
+      /* Tab kategori di HP: kisi 4 kolom, tidak lengket (toolbar dan
+         menu bawah yang lengket), semua kategori tetap terjangkau. */
+      @media (max-width:760px){
+        .toc{ display:block; position:static; }
+        .toc .wrap{
+          display:grid; grid-template-columns:repeat(4,1fr); gap:4px;
+          width:auto; max-width:calc(100% - 24px); padding:6px; border-radius:22px;
+        }
+        .toc a{
+          justify-content:center; text-align:center; min-height:var(--tap);
+          padding:8px 4px; font-size:12.5px; line-height:1.15; border-radius:16px;
+        }
+        .toc a.toc-cta{ display:none; }
+        html.bars-hidden .toc{ transform:none; visibility:visible; pointer-events:auto; }
+      }
+      @media (prefers-reduced-motion:reduce){
+        html.tabs-on main section[id].panel-active,
+        .card.open .card-more,.tl li.open .tl-more{ animation:none; }
+        .card-toggle svg,.tl-toggle svg{ transition:none; }
+      }
     </style>
+    <script>document.documentElement.classList.add("tabs-on");</script>
   </head>
   <body>
     <a class="skip-link" href="#mendesak">Lewati ke tenggat terdekat</a>
@@ -652,9 +737,9 @@
       </div>
     </header>
 
-    <nav class="toc" aria-label="Isi halaman">
+    <nav class="toc" aria-label="Kategori informasi">
       <div class="wrap">
-        <a href="#mendesak">Segera Berakhir</a>
+        <a href="#mendesak">Tenggat</a>
         <a href="#patch">Patch 4.7</a>
         <a href="#banner">Banner</a>
         <a href="#endgame">Endgame</a>
@@ -1189,6 +1274,7 @@
           var spy = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
               if (!en.isIntersecting) return;
+              if (!document.documentElement.classList.contains("search-mode")) return;
               var target = navMap[en.target.id];
               navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === target); });
             });
@@ -1202,6 +1288,7 @@
           var tocSpy = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
               if (!en.isIntersecting) return;
+              if (!document.documentElement.classList.contains("search-mode")) return;
               tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
             });
           }, { rootMargin: "-30% 0px -55% 0px" });
@@ -1251,6 +1338,8 @@
           });
           noResult.classList.toggle("show", active && shown === 0);
           count.textContent = active ? shown + " dari " + items.length + " item ditampilkan" : "";
+          /* Mode cari/saring: semua panel kategori tampil lagi. */
+          document.documentElement.classList.toggle("search-mode", active);
         }
         input.addEventListener("input", apply);
         chips.forEach(function (chip) {
@@ -1260,11 +1349,14 @@
             apply();
           });
         });
-        document.getElementById("reset-filter").addEventListener("click", function () {
+        function resetFilter(focus) {
           input.value = ""; filter = "all";
           chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-filter") === "all" ? "true" : "false"); });
-          apply(); input.focus();
-        });
+          apply();
+          if (focus) input.focus();
+        }
+        window.__hsrResetFilter = resetFilter;
+        document.getElementById("reset-filter").addEventListener("click", function () { resetFilter(true); });
 
         /* Bilah progres baca + tombol kembali ke atas. */
         var bar = document.getElementById("scroll-progress");
@@ -1313,6 +1405,206 @@
           if (!ticking) { ticking = true; requestAnimationFrame(update); }
         }, { passive: true });
         update();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        /* Sembunyikan bar lengket (navigasi atas, toolbar cari/filter,
+           menu bawah HP) saat scroll ke bawah; tampilkan lagi saat
+           scroll ke atas, di dekat atas halaman, atau saat fokus
+           sedang di dalam bar (mis. mengetik pencarian). */
+        var root = document.documentElement;
+        var toolbar = document.querySelector(".toolbar");
+        if (!toolbar) return;
+        var stickY = Infinity; /* posisi scroll saat toolbar mulai lengket */
+
+        function measure() {
+          if (root.classList.contains("bars-hidden")) return;
+          var topOffset = parseFloat(window.getComputedStyle(toolbar).top) || 0;
+          var rectTop = toolbar.getBoundingClientRect().top;
+          /* Hanya ukur saat toolbar belum lengket, supaya posisinya
+             masih posisi aslinya di halaman. */
+          if (rectTop > topOffset + 2) stickY = rectTop + window.scrollY - topOffset;
+        }
+        function focusInsideBars() {
+          var el = document.activeElement;
+          return !!(el && el.closest && el.closest(".toc, .toolbar, .bottom-nav"));
+        }
+        function show() { root.classList.remove("bars-hidden"); }
+
+        var lastY = window.scrollY;
+        var accum = 0;
+        var ticking = false;
+        function onScroll() {
+          ticking = false;
+          var y = window.scrollY;
+          var dy = y - lastY;
+          lastY = y;
+          if (y < stickY) measure();
+          /* Belum lengket / dekat atas: bar selalu tampil. */
+          if (y <= stickY || y < 120) { accum = 0; show(); return; }
+          if ((dy > 0 && accum < 0) || (dy < 0 && accum > 0)) accum = 0;
+          accum += dy;
+          if (accum > 24) {
+            if (!focusInsideBars()) root.classList.add("bars-hidden");
+            accum = 0;
+          } else if (accum < -12) {
+            show();
+            accum = 0;
+          }
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+        }, { passive: true });
+        window.addEventListener("resize", measure);
+        document.addEventListener("focusin", function (e) {
+          if (e.target.closest && e.target.closest(".toc, .toolbar, .bottom-nav")) show();
+        });
+        measure();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        /* Tab kategori: satu panel tampil bergantian, tidak semua
+           informasi dijejerkan sekaligus. Tautan ke bagian mana pun
+           (hero, prioritas, menu bawah, CTA) membuka panelnya. */
+        var root = document.documentElement;
+        var panels = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+        var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a:not(.toc-cta)"));
+        var bottomLinks = Array.prototype.slice.call(document.querySelectorAll(".bottom-nav a[data-nav]"));
+        var toolbar = document.querySelector(".toolbar");
+        var navMap = { mendesak: "mendesak", patch: "mendesak", banner: "banner", endgame: "endgame", event: "event", livestream: "event", next: "next", linimasa: "next" };
+        var current = null;
+        if (!panels.length) return;
+
+        var tablist = document.querySelector(".toc .wrap");
+        if (tablist) tablist.setAttribute("role", "tablist");
+        tocLinks.forEach(function (a) {
+          var id = a.getAttribute("href").slice(1);
+          a.setAttribute("role", "tab");
+          a.id = "tab-" + id;
+          a.setAttribute("aria-controls", id);
+          a.setAttribute("aria-selected", "false");
+        });
+        panels.forEach(function (sec) {
+          sec.setAttribute("role", "tabpanel");
+          sec.setAttribute("aria-labelledby", "tab-" + sec.id);
+        });
+
+        function scrollToPanel(instant) {
+          if (!toolbar) return;
+          var sec = document.querySelector("main section.panel-active");
+          if (!sec) return;
+          var stickyTop = parseFloat(window.getComputedStyle(toolbar).top) || 0;
+          /* Kepala panel berhenti tepat di bawah bar lengket,
+             tidak tertutup olehnya. */
+          var barsBottom = stickyTop + toolbar.offsetHeight;
+          var y = sec.getBoundingClientRect().top + window.scrollY - barsBottom + 18;
+          if (Math.abs(window.scrollY - y) < 4) return;
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: y, behavior: instant || reduce ? "auto" : "smooth" });
+        }
+        function select(id, scroll, instant) {
+          var valid = panels.some(function (s) { return s.id === id; });
+          if (!valid) id = "mendesak";
+          if (root.classList.contains("search-mode") && window.__hsrResetFilter) {
+            window.__hsrResetFilter(false);
+          }
+          current = id;
+          panels.forEach(function (s) { s.classList.toggle("panel-active", s.id === id); });
+          tocLinks.forEach(function (a) {
+            var on = a.getAttribute("href") === "#" + id;
+            a.classList.toggle("active", on);
+            a.setAttribute("aria-selected", on ? "true" : "false");
+            a.tabIndex = on ? 0 : -1;
+          });
+          bottomLinks.forEach(function (a) {
+            var on = a.getAttribute("data-nav") === navMap[id];
+            a.classList.toggle("active", on);
+            if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+          });
+          try { history.replaceState(null, "", "#" + id); } catch (e) {}
+          if (scroll) scrollToPanel(instant);
+        }
+
+        /* Semua tautan internal ke panel membuka tab-nya. */
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          var id = a.getAttribute("href").slice(1);
+          if (!panels.some(function (s) { return s.id === id; })) return;
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            select(id, true, false);
+          });
+        });
+        /* Panah kiri/kanan berpindah tab. */
+        if (tablist) tablist.addEventListener("keydown", function (e) {
+          var idx = tocLinks.indexOf(document.activeElement);
+          if (idx === -1) return;
+          var next = null;
+          if (e.key === "ArrowRight") next = tocLinks[(idx + 1) % tocLinks.length];
+          else if (e.key === "ArrowLeft") next = tocLinks[(idx - 1 + tocLinks.length) % tocLinks.length];
+          else if (e.key === "Home") next = tocLinks[0];
+          else if (e.key === "End") next = tocLinks[tocLinks.length - 1];
+          if (!next) return;
+          e.preventDefault();
+          select(next.getAttribute("href").slice(1), false, false);
+          next.focus();
+        });
+        window.addEventListener("hashchange", function () {
+          var id = location.hash.slice(1);
+          if (id && id !== current) select(id, true, false);
+        });
+
+        var startId = location.hash.slice(1);
+        var hasStart = panels.some(function (s) { return s.id === startId; });
+        select(hasStart ? startId : "mendesak", hasStart, true);
+
+        /* Kartu buka-tutup: judul, label, tanggal, dan gambar selalu
+           kelihatan; detailnya dibuka saat tombolnya diketuk.
+           Kartu berisi kode redeem tidak dilipat. */
+        var chevron = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        function addToggle(container, more, cls, label) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = cls;
+          btn.setAttribute("aria-expanded", "false");
+          btn.innerHTML = "<span>" + label + "</span>" + chevron;
+          btn.addEventListener("click", function () {
+            var open = container.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.querySelector("span").textContent = open ? "Tutup detail" : label;
+          });
+          container.appendChild(btn);
+          return btn;
+        }
+        document.querySelectorAll("main .card").forEach(function (card) {
+          if (card.querySelector("[data-copy]")) return;
+          var keep = [];
+          var rest = [];
+          Array.prototype.slice.call(card.children).forEach(function (child) {
+            if (child.matches("figure.media, .top, h3, .dates")) keep.push(child);
+            else rest.push(child);
+          });
+          var restText = rest.map(function (el) { return el.textContent; }).join(" ").trim();
+          if (!rest.length || restText.length < 140) return;
+          var more = document.createElement("div");
+          more.className = "card-more";
+          rest.forEach(function (el) { more.appendChild(el); });
+          card.appendChild(more);
+          addToggle(card, more, "card-toggle", "Lihat detail");
+        });
+        /* Linimasa: judul + tanggal dulu, keterangan dibuka per item. */
+        document.querySelectorAll("main .tl li").forEach(function (li) {
+          var ps = Array.prototype.slice.call(li.querySelectorAll(":scope > p"));
+          if (!ps.length) return;
+          var more = document.createElement("div");
+          more.className = "tl-more";
+          ps.forEach(function (p) { more.appendChild(p); });
+          li.appendChild(more);
+          addToggle(li, more, "tl-toggle", "Detail");
+        });
       })();
     </script>
   </body>
