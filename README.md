@@ -57,3 +57,5 @@ Isinya sudah disiapkan di `docs/deploy-workflow.yml`. Sekali saja:
 
 Setelah itu workflow jalan sendiri setiap push ke `main`, dan
 `docs/deploy-workflow.yml` boleh dihapus.
+
+> Deploy: GitHub Actions (`.github/workflows/deploy.yml`) build + publish ke GitHub Pages setiap push ke `main`.
