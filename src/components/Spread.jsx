@@ -1,9 +1,12 @@
-import { forwardRef } from 'react';
+import { forwardRef, memo } from 'react';
 
 // Satu sebaran: dua lembar terbuka berdampingan (kiri + kanan).
 // Isi lembar berasal dari src/data/content.json (HTML per lembar).
+// Page di-memo supaya lembar di bawah daun yang dibalik tidak
+// render ulang selama animasi.
 
-export const Page = forwardRef(function Page({ page, folio, hidden }, ref) {
+export const Page = memo(
+  forwardRef(function Page({ page, folio, hidden }, ref) {
   return (
     <article
       ref={ref}
@@ -14,8 +17,9 @@ export const Page = forwardRef(function Page({ page, folio, hidden }, ref) {
       <div dangerouslySetInnerHTML={{ __html: page.html }} />
       <span className="folio folio-react">{folio}</span>
     </article>
-  );
-});
+    );
+  }),
+);
 
 export default function Spread({ spread, index, leftRef, rightRef, hideLeft, hideRight }) {
   return (

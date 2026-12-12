@@ -1,209 +1,100 @@
 import {
   forwardRef,
+  memo,
   useCallback,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState,
 } from 'react';
-import Spread, { Page } from './Spread.jsx';
-import PageLeaf, { CssLeaf, webglSupported } from './PageLeaf.jsx';
+import HTMLFlipBook from 'react-pageflip';
 import Countdown from './Countdown.jsx';
-import { snapshotPage } from '../lib/snapshot.js';
 
-// Mesin buku: sebaran dua lembar, balik halaman WebGL (fallback CSS
-// bersegmen), tarik jari mengikuti ujung daun, spring bermomentum,
-// lompat bab, sorot hasil pencarian, salin kode, dan buka-tutup entri.
+// Mesin buku: react-pageflip (StPageFlip), sama seperti demo
+// https://nodlik.github.io/react-pageflip/ — daun kertas menekuk
+// mengikuti sudut tarik jari, bayangan realistis, flip maju/mundur
+// seperti buku sungguhan. Selalu dua lembar terbuka berdampingan
+// (usePortrait mati), termasuk di HP; isi dari content.json.
+
+const FlipPage = memo(
+  forwardRef(function FlipPage({ page, folio }, ref) {
+    return (
+      <article ref={ref} className={`${page.class} flip-page`}>
+        <div dangerouslySetInnerHTML={{ __html: page.html }} />
+        <span className="folio folio-react">{folio}</span>
+      </article>
+    );
+  }),
+);
+
 const Book = forwardRef(function Book({ spreads, chapters, onIndexChange, onToast }, ref) {
+  const wrapRef = useRef(null);
+  const flipBookRef = useRef(null);
+  const pageRef = useRef(0);
   const [index, setIndex] = useState(0);
-  const [flip, setFlip] = useState(null); // {dir, t, front, back}
-  const [staging, setStaging] = useState(null); // {key, page, folio}
-  const bookRef = useRef(null);
-  const leftRef = useRef(null);
-  const rightRef = useRef(null);
-  const indexRef = useRef(0);
-  const flipRef = useRef(null);
-  const animRef = useRef(null);
-  const dragRef = useRef(null);
-  const snapCache = useRef(new Map());
-  const stagingWaiter = useRef(null);
-  const canWebgl = useRef(webglSupported());
+  const [dims, setDims] = useState(null);
 
-  const setIndexBoth = useCallback(
-    (i) => {
-      indexRef.current = i;
-      setIndex(i);
-      onIndexChange(i);
-      const ch = [...chapters].reverse().find((c) => c.spread <= i);
-      if (ch) history.replaceState(null, '', `#${ch.id}`);
-    },
-    [chapters, onIndexChange],
-  );
-
-  // ---- potret lembar untuk tekstur daun ----
-  const snapshotOf = useCallback(
-    async (spreadIdx, side) => {
-      const key = `${spreadIdx}:${side}`;
-      if (snapCache.current.has(key)) return snapCache.current.get(key);
-      const sp = spreads[spreadIdx];
-      if (!sp) return null;
-      let canvas = null;
-      if (spreadIdx === indexRef.current && !flipRef.current) {
-        canvas = await snapshotPage(side === 'left' ? leftRef.current : rightRef.current);
-      } else {
-        canvas = await new Promise((resolve) => {
-          stagingWaiter.current = { key, resolve };
-          setStaging({
-            key,
-            page: sp[side],
-            folio: spreadIdx * 2 + (side === 'left' ? 1 : 2),
-          });
-        });
-      }
-      if (canvas) snapCache.current.set(key, canvas);
-      return canvas;
-    },
+  const pages = useMemo(
+    () =>
+      spreads.flatMap((sp, i) => [
+        { page: sp.left, folio: i * 2 + 1, key: `${i}-left` },
+        { page: sp.right, folio: i * 2 + 2, key: `${i}-right` },
+      ]),
     [spreads],
   );
 
-  useEffect(() => {
-    if (!staging || !stagingWaiter.current) return;
-    const { key, resolve } = stagingWaiter.current;
-    if (staging.key !== key) return;
-    const raf = requestAnimationFrame(async () => {
-      const el = bookRef.current?.querySelector('.sheet-staging article');
-      const canvas = el ? await snapshotPage(el) : null;
-      stagingWaiter.current = null;
-      setStaging(null);
-      resolve(canvas);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [staging]);
-
-  // siapkan potret lembar tetangga saat idle supaya balik halaman instan
-  useEffect(() => {
-    if (flip) return undefined;
-    let cancelled = false;
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 350));
-    const id = idle(async () => {
-      for (const [si, side] of [
-        [index, 'right'],
-        [index, 'left'],
-        [index + 1, 'left'],
-        [index - 1, 'right'],
-      ]) {
-        if (cancelled || flipRef.current) return;
-        if (si >= 0 && si < spreads.length) await snapshotOf(si, side);
-      }
-    });
-    return () => {
-      cancelled = true;
-      if (window.cancelIdleCallback) cancelIdleCallback(id);
-    };
-  }, [index, flip, snapshotOf, spreads.length]);
-
-  useEffect(() => {
-    const onResize = () => snapCache.current.clear();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+  const startSpread = useMemo(() => {
+    const id = location.hash.replace('#', '');
+    const ch = chapters.find((c) => c.id === id);
+    return ch ? ch.spread : 0;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ---- animasi spring ----
-  const stopAnim = () => {
-    if (animRef.current) cancelAnimationFrame(animRef.current);
-    animRef.current = null;
-  };
+  // Ukur panggung: lebar lembar = setengah panggung, tinggi = penuh,
+  // persis geometri dua lembar sebelumnya di HP maupun desktop.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return undefined;
+    let timer = null;
+    const measure = () => {
+      const w = Math.floor(el.clientWidth / 2);
+      const h = Math.floor(el.clientHeight);
+      if (w < 80 || h < 200) return;
+      setDims((prev) =>
+        prev && Math.abs(prev.w - w) < 8 && Math.abs(prev.h - h) < 8
+          ? prev
+          : { w, h },
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(measure, 160);
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      clearTimeout(timer);
+    };
+  }, []);
 
-  const settleFlip = useCallback(
-    (completed) => {
-      const f = flipRef.current;
-      flipRef.current = null;
-      setFlip(null);
-      if (f && completed) setIndexBoth(indexRef.current + f.dir);
+  const syncIndex = useCallback(
+    (pageIndex) => {
+      pageRef.current = pageIndex;
+      const spread = Math.min(spreads.length - 1, Math.floor(pageIndex / 2));
+      setIndex(spread);
+      onIndexChange(spread);
+      const ch = [...chapters].reverse().find((c) => c.spread <= spread);
+      if (ch) history.replaceState(null, '', `#${ch.id}`);
     },
-    [setIndexBoth],
+    [chapters, onIndexChange, spreads.length],
   );
 
-  const animateTo = useCallback(
-    (target, velocity = 0) => {
-      stopAnim();
-      let t = flipRef.current ? flipRef.current.t : 0;
-      let v = velocity;
-      let last = performance.now();
-      const step = (now) => {
-        const dt = Math.min(0.032, (now - last) / 1000);
-        last = now;
-        const k = 90;
-        const c = 16;
-        v += (k * (target - t) - c * v) * dt;
-        t += v * dt;
-        if (Math.abs(target - t) < 0.001 && Math.abs(v) < 0.02) {
-          settleFlip(target === 1);
-          return;
-        }
-        t = Math.max(0, Math.min(1, t));
-        if (flipRef.current) {
-          flipRef.current = { ...flipRef.current, t };
-          setFlip(flipRef.current);
-        }
-        animRef.current = requestAnimationFrame(step);
-      };
-      animRef.current = requestAnimationFrame(step);
-    },
-    [settleFlip],
-  );
+  const pf = () => flipBookRef.current?.pageFlip();
 
-  const startFlip = useCallback(
-    async (dir, initialT = 0) => {
-      if (flipRef.current) return false;
-      const i = indexRef.current;
-      const target = i + dir;
-      if (target < 0 || target >= spreads.length) return false;
-      const frontKey = dir > 0 ? [i, 'right'] : [i, 'left'];
-      const backKey = dir > 0 ? [target, 'left'] : [target, 'right'];
-      let front = snapCache.current.get(frontKey.join(':')) || null;
-      let back = snapCache.current.get(backKey.join(':')) || null;
-      if (canWebgl.current && (!front || !back)) {
-        [front, back] = await Promise.all([snapshotOf(...frontKey), snapshotOf(...backKey)]);
-      }
-      const f = { dir, t: initialT, front, back };
-      flipRef.current = f;
-      setFlip(f);
-      return true;
-    },
-    [snapshotOf, spreads.length],
-  );
-
-  const turn = useCallback(
-    async (dir) => {
-      if (await startFlip(dir)) animateTo(1);
-    },
-    [startFlip, animateTo],
-  );
-
-  const goTo = useCallback(
-    async (target, highlight = '') => {
-      const i = indexRef.current;
-      if (target === i) {
-        highlightEntries(highlight);
-        return;
-      }
-      if (Math.abs(target - i) === 1 && !flipRef.current) {
-        await turn(target > i ? 1 : -1);
-        setTimeout(() => highlightEntries(highlight), 750);
-      } else {
-        stopAnim();
-        flipRef.current = null;
-        setFlip(null);
-        setIndexBoth(target);
-        setTimeout(() => highlightEntries(highlight), 80);
-      }
-    },
-    [turn, setIndexBoth],
-  );
-
-  function highlightEntries(query) {
-    const root = bookRef.current;
+  const highlightEntries = useCallback((query) => {
+    const root = wrapRef.current;
     if (!root) return;
     root.querySelectorAll('.search-hit').forEach((el) => el.classList.remove('search-hit'));
     if (!query) return;
@@ -214,80 +105,67 @@ const Book = forwardRef(function Book({ spreads, chapters, onIndexChange, onToas
         setTimeout(() => el.classList.remove('search-hit'), 3200);
       }
     });
-  }
-
-  useImperativeHandle(ref, () => ({
-    next: () => turn(1),
-    prev: () => turn(-1),
-    goTo,
-    index: () => indexRef.current,
-  }));
-
-  // hash awal -> bab
-  useEffect(() => {
-    const id = location.hash.replace('#', '');
-    const ch = chapters.find((c) => c.id === id);
-    if (ch && ch.spread !== 0) setIndexBoth(ch.spread);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // keyboard
+  const goTo = useCallback(
+    (target, highlight = '') => {
+      const book = pf();
+      if (!book) return;
+      const current = Math.floor(pageRef.current / 2);
+      if (target === current) {
+        highlightEntries(highlight);
+        return;
+      }
+      if (Math.abs(target - current) === 1) {
+        if (target > current) book.flipNext();
+        else book.flipPrev();
+        setTimeout(() => highlightEntries(highlight), 780);
+      } else {
+        book.turnToPage(target * 2);
+        syncIndex(target * 2);
+        setTimeout(() => highlightEntries(highlight), 120);
+      }
+    },
+    [highlightEntries, syncIndex],
+  );
+
+  useImperativeHandle(ref, () => ({
+    next: () => pf()?.flipNext(),
+    prev: () => pf()?.flipPrev(),
+    goTo,
+    index: () => Math.floor(pageRef.current / 2),
+  }));
+
+  // daftar isi di dalam buku (halaman Isi Buku Ini)
+  useEffect(() => {
+    if (!dims) return undefined;
+    const fill = () => {
+      const list = wrapRef.current?.querySelector('#toc-page-list');
+      if (!list || list.children.length) return;
+      list.innerHTML = chapters
+        .map(
+          (c) =>
+            `<li><a href="#${c.id}"><span>${c.title}</span><span class="toc-folio">${c.spread * 2 + 1}</span></a></li>`,
+        )
+        .join('');
+    };
+    fill();
+    const t = setTimeout(fill, 400);
+    return () => clearTimeout(t);
+  }, [dims, chapters]);
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.target.matches('input, textarea')) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') turn(1);
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') turn(-1);
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') pf()?.flipNext();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') pf()?.flipPrev();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [turn]);
+  }, []);
 
-  // ---- tarik jari / mouse ----
-  const onPointerDown = (e) => {
-    if (e.target.closest('button, a, input, .search-results')) return;
-    dragRef.current = {
-      x0: e.clientX,
-      t0: performance.now(),
-      lastX: e.clientX,
-      lastT: performance.now(),
-      vx: 0,
-      active: false,
-    };
-  };
-  const onPointerMove = (e) => {
-    const d = dragRef.current;
-    if (!d) return;
-    const dx = e.clientX - d.x0;
-    const now = performance.now();
-    if (now > d.lastT) d.vx = (e.clientX - d.lastX) / (now - d.lastT);
-    d.lastX = e.clientX;
-    d.lastT = now;
-    const half = (bookRef.current?.clientWidth || 600) / 2;
-    if (!d.active) {
-      if (Math.abs(dx) < 14) return;
-      const dir = dx < 0 ? 1 : -1;
-      d.active = true;
-      d.dir = dir;
-      stopAnim();
-      startFlip(dir, Math.min(1, Math.abs(dx) / half));
-      return;
-    }
-    if (flipRef.current && flipRef.current.dir === d.dir) {
-      const t = Math.max(0, Math.min(1, Math.abs(dx) / half));
-      flipRef.current = { ...flipRef.current, t };
-      setFlip(flipRef.current);
-    }
-  };
-  const onPointerUp = () => {
-    const d = dragRef.current;
-    dragRef.current = null;
-    if (!d || !d.active || !flipRef.current) return;
-    const t = flipRef.current.t;
-    const fling = d.dir > 0 ? -d.vx : d.vx; // px/ms searah balik halaman
-    animateTo(t > 0.35 || fling > 0.45 ? 1 : 0, fling * 2.2);
-  };
-
-  // ---- klik di dalam buku: salin kode, buka entri, tautan bab ----
+  // klik di dalam buku: salin kode, buka entri, tautan bab
+  // (clickEventForward meneruskan klik button/a dari library)
   const onBookClick = (e) => {
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
@@ -323,69 +201,47 @@ const Book = forwardRef(function Book({ spreads, chapters, onIndexChange, onToas
     }
   };
 
-  const spread = spreads[index];
-  const target = flip ? spreads[index + flip.dir] : null;
-  const underlay = flip
-    ? flip.dir > 0
-      ? { left: spread.left, right: target.right, li: index, ri: index + 1 }
-      : { left: target.left, right: spread.right, li: index - 1, ri: index }
-    : null;
-  const frontPage = flip ? (flip.dir > 0 ? spread.right : spread.left) : null;
-  const backPage = flip ? (flip.dir > 0 ? target.left : target.right) : null;
-
   return (
-    <div
-      className="book"
-      ref={bookRef}
-      onClick={onBookClick}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-    >
-      {underlay ? (
-        <>
-          <Page page={underlay.left} folio={underlay.li * 2 + 1} />
-          <Page page={underlay.right} folio={underlay.ri * 2 + 2} />
-        </>
-      ) : (
-        <Spread spread={spread} index={index} leftRef={leftRef} rightRef={rightRef} />
-      )}
-      <div className="spine" aria-hidden="true" />
-      {flip && (
-        <>
-          <div
-            className="cast-shadow"
-            aria-hidden="true"
-            style={{
-              opacity: Math.sin(flip.t * Math.PI) * 0.55,
-              transform: `translateX(${flip.dir > 0 ? flip.t * -38 : flip.t * 38}%)`,
-            }}
-          />
-          {flip.front && flip.back && canWebgl.current ? (
-            <PageLeaf frontCanvas={flip.front} backCanvas={flip.back} progress={flip.t} dir={flip.dir} />
-          ) : (
-            <CssLeaf
-              frontHtml={frontPage.html}
-              backHtml={backPage.html}
-              frontClass={frontPage.class}
-              backClass={backPage.class}
-              progress={flip.t}
-              dir={flip.dir}
-            />
-          )}
-        </>
-      )}
-      {staging && (
-        <div className="sheet-staging" aria-hidden="true">
-          <Page page={staging.page} folio={staging.folio} />
-        </div>
+    <div className="book flip-book-wrap" ref={wrapRef} onClick={onBookClick}>
+      {dims && (
+        <HTMLFlipBook
+          key={`${dims.w}x${dims.h}`}
+          ref={flipBookRef}
+          width={dims.w}
+          height={dims.h}
+          size="fixed"
+          minWidth={150}
+          maxWidth={700}
+          minHeight={300}
+          maxHeight={900}
+          drawShadow
+          flippingTime={700}
+          usePortrait={false}
+          startZIndex={0}
+          autoSize={false}
+          maxShadowOpacity={0.5}
+          showCover={false}
+          mobileScrollSupport={false}
+          swipeDistance={24}
+          clickEventForward
+          useMouseEvents
+          renderOnlyPageLengthChange
+          startPage={Math.max(startSpread * 2, pageRef.current)}
+          onFlip={(e) => syncIndex(e.data)}
+          onInit={(e) => syncIndex(e.data.page)}
+          className="flip-book"
+          style={{ width: dims.w * 2, height: dims.h }}
+        >
+          {pages.map(({ page, folio, key }) => (
+            <FlipPage key={key} page={page} folio={folio} />
+          ))}
+        </HTMLFlipBook>
       )}
       <button
         type="button"
         className="side-arrow prev"
         aria-label="Lembar sebelumnya"
-        onClick={() => turn(-1)}
+        onClick={() => pf()?.flipPrev()}
         disabled={index === 0}
       >
         ‹
@@ -394,12 +250,12 @@ const Book = forwardRef(function Book({ spreads, chapters, onIndexChange, onToas
         type="button"
         className="side-arrow next"
         aria-label="Lembar berikutnya"
-        onClick={() => turn(1)}
+        onClick={() => pf()?.flipNext()}
         disabled={index >= spreads.length - 1}
       >
         ›
       </button>
-      <Countdown rootRef={bookRef} deps={[index, flip === null]} />
+      <Countdown rootRef={wrapRef} deps={[index]} />
     </div>
   );
 });
