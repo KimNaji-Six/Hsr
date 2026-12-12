@@ -49,7 +49,7 @@ export function progressOf(startMs, endMs, now = Date.now()) {
 export function injectProgress(root) {
   if (!root) return;
   root.querySelectorAll('[data-entry]').forEach((entry) => {
-    if (entry.querySelector(':scope > .prog')) return;
+    if (entry.querySelector('.prog')) return;
     const badge = entry.querySelector('.badge[data-start][data-end]');
     if (!badge) return;
     const start = badge.getAttribute('data-start');

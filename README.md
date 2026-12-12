@@ -17,6 +17,15 @@ endgame, serta chip karakter berwarna menurut elemen. Situs ini juga
 + `public/sw.js`; HTML network-first supaya konten tidak terkunci,
 aset ber-hash cache-first).
 Dibangun dengan Vite + React 18.
+Penyajian gambar+teks bergaya **banner gacha** seperti layar Warp
+dalam game: artwork karakter besar dominan dengan teks di atas
+gradien gelap, bintang kelangkaan ★★★★★ emas, chip elemen/path
+berwarna elemen, pita Rate Up/Akan Datang, hitung mundur besar,
+barisan potret karakter rate-up yang bisa diketuk, dan tile event/
+endgame ber-artwork lebar; penjelasan panjang di balik tombol
+"Lihat detail" supaya permukaan bersih seperti UI game. Entri
+`content.json` diparsing jadi data terstruktur di `src/App.jsx`
+(`parseBlocks`/`GachaEntry`) — format file isi tidak berubah.
 Desain memakai skill UI/UX Pro Max (pola Feature-Rich Showcase, gaya
 Minimalism & Swiss berperforma rendah, palet gaming gelap neon ungu +
 rose, tipografi Russo One + Chakra Petch). Konsep buku cerita

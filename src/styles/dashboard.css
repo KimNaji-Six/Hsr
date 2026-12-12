@@ -417,3 +417,197 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
   .page-enter { animation: none; }
   .cat-card:hover { transform: none; }
 }
+
+/* ---------- gaya banner gacha ----------
+   Penyajian seperti layar Warp/event dalam game: artwork besar jadi
+   pusat, teks di atas gradien gelap, bintang kelangkaan emas, chip
+   elemen/path, pita Rate Up, potret karakter rate-up. Tetap ringan:
+   tanpa backdrop-filter, tanpa animasi per-frame. */
+
+.hero-banner {
+  position: relative; overflow: hidden;
+  border-radius: 18px; border: 1px solid var(--border);
+  margin: 4px 0 8px; isolation: isolate;
+  background: #14122b;
+}
+.hero-banner-art {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 78% 28%; z-index: -2;
+}
+.hero-banner-shade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(10,8,28,0.94) 0%, rgba(10,8,28,0.35) 45%, rgba(10,8,28,0.05) 70%),
+    linear-gradient(90deg, rgba(10,8,28,0.92) 0%, rgba(10,8,28,0.62) 52%, rgba(10,8,28,0.12) 100%);
+}
+.hero-banner-content { padding: clamp(20px, 4vw, 40px); max-width: 660px; }
+.hero-banner h1 {
+  font-size: clamp(34px, 6.5vw, 56px); line-height: 1.05;
+  margin: 4px 0 6px; text-shadow: 0 2px 18px rgba(0,0,0,0.65);
+}
+.hero-banner-sub { font-size: clamp(17px, 2.6vw, 21px); font-weight: 700; margin: 0 0 12px; }
+.hero-banner .lede { color: #cbd5e1; max-width: 540px; }
+.hero-banner .hero-codes { background: rgba(16,13,40,0.82); }
+.hero-banner .ghost { background: rgba(16,13,40,0.55); color: #e9d5ff; border-color: #c4b5fd; }
+.hero-banner-credit { color: #94a3b8; font-size: 12.5px; margin: 16px 0 0; }
+.hero-banner .gacha-chips { margin-bottom: 14px; }
+
+/* bintang kelangkaan */
+.gacha-stars {
+  color: var(--gold); letter-spacing: 0.22em; font-size: 18px; line-height: 1;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.8);
+}
+
+/* chip elemen/path di atas artwork */
+.gacha-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gacha-chip {
+  display: inline-flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline;
+  padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  background: rgba(10,8,28,0.78); border: 1px solid #6d639f; color: #f1f5f9;
+}
+.gacha-chip small { color: #cbd5e1; font-weight: 400; }
+.gacha-chip[data-el="quantum"] { border-color: #a78bfa; }
+.gacha-chip[data-el="quantum"] small { color: #c4b5fd; }
+.gacha-chip[data-el="ice"] { border-color: #38bdf8; }
+.gacha-chip[data-el="ice"] small { color: #7dd3fc; }
+.gacha-chip[data-el="fire"] { border-color: #f87171; }
+.gacha-chip[data-el="fire"] small { color: #fca5a5; }
+.gacha-chip[data-el="lightning"] { border-color: #e879f9; }
+.gacha-chip[data-el="lightning"] small { color: #f0abfc; }
+.gacha-chip[data-el="wind"] { border-color: #2dd4bf; }
+.gacha-chip[data-el="wind"] small { color: #5eead4; }
+.gacha-chip[data-el="physical"] { border-color: #9ca3af; }
+.gacha-chip[data-el="physical"] small { color: #d1d5db; }
+.gacha-chip[data-el="imaginary"] { border-color: var(--gold); }
+.gacha-chip[data-el="imaginary"] small { color: #fde68a; }
+
+/* kartu banner/tile */
+.gacha-section { padding-top: 8px; }
+.gacha-intro h2 { font-size: clamp(22px, 4vw, 30px); margin: 26px 0 8px; }
+.gacha-intro .lede { max-width: 760px; }
+.gacha-intro .hand { color: var(--gold); font-style: italic; }
+.entry.gacha {
+  padding: 0; overflow: hidden; margin: 0 0 18px;
+  border-radius: 18px; background: #17142f;
+}
+.gacha-art { position: relative; isolation: isolate; background: #241f47; }
+.gacha-banner .gacha-art { height: clamp(300px, 46vw, 440px); }
+.gacha-tile .gacha-art { height: clamp(210px, 34vw, 260px); }
+.gacha-art > img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 28%; z-index: -2;
+}
+.gacha-art-fallback {
+  position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(135deg, #312e81, #7c3aed 55%, #f43f5e);
+}
+.entry.gacha.is-done .gacha-art > img { filter: grayscale(65%); opacity: 0.72; }
+.gacha-shade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(9,7,26,0.96) 0%, rgba(9,7,26,0.55) 42%, rgba(9,7,26,0.04) 72%),
+    linear-gradient(90deg, rgba(9,7,26,0.55) 0%, rgba(9,7,26,0) 55%);
+}
+.gacha-top {
+  position: absolute; top: 14px; left: 14px; right: 14px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  justify-content: space-between;
+}
+.gacha-ribbon {
+  padding: 6px 16px 6px 12px; font-family: "Russo One", sans-serif;
+  font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #1a1207; background: linear-gradient(90deg, #f6d365, var(--gold));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.gacha-top .badge { font-size: 13px; padding: 5px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+.gacha-head {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: clamp(16px, 3vw, 26px);
+}
+.gacha-title {
+  font-size: clamp(26px, 4.6vw, 40px); line-height: 1.12; margin: 6px 0 10px;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.75); overflow-wrap: break-word;
+}
+.gacha-tile .gacha-title { font-size: clamp(22px, 3.4vw, 28px); }
+.gacha-dates {
+  margin: 12px 0 0; color: #e2e8f0; font-size: 14.5px; font-weight: 600;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+}
+.gacha-count { color: #fde68a; white-space: nowrap; }
+.gacha-body { padding: 16px clamp(16px, 3vw, 26px) 20px; }
+.gacha-note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+.gacha-teaser { color: #cbd5e1; margin: 0; max-width: 780px; }
+.entry.gacha.open .gacha-teaser { display: none; }
+.gacha-detail { margin-top: 4px; max-width: 820px; }
+.gacha-detail p { margin: 8px 0; }
+.gacha-body .reward { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.gacha-body .reward .r {
+  padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  background: rgba(232,185,62,0.14); border: 1px solid rgba(232,185,62,0.55); color: #fde68a;
+}
+.gacha-body .foot { margin-top: 12px; }
+.gacha .more-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; }
+.gacha .more-btn svg { transition: transform 0.18s ease; }
+.entry.gacha.open .more-btn svg { transform: rotate(180deg); }
+
+/* barisan potret rate-up */
+.portrait-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+.portrait {
+  position: relative; flex: none; width: 104px; padding: 0; margin: 0;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  background: #241f47; color: #fff; text-align: left;
+}
+button.portrait { cursor: pointer; min-height: 44px; }
+button.portrait:hover { border-color: var(--gold); }
+.portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 22%; }
+.portrait span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 7px;
+  font-size: 12.5px; font-weight: 700; line-height: 1.25;
+  background: linear-gradient(0deg, rgba(9,7,26,0.94), rgba(9,7,26,0));
+}
+
+/* tile event/endgame */
+.tile-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 18px; }
+.tile-grid .entry.gacha { margin: 0; }
+@media (min-width: 820px) {
+  .tile-grid { grid-template-columns: 1fr 1fr; }
+  .gacha-tile .gacha-art { height: 240px; }
+}
+
+/* artwork lebar pembuka (key visual dsb.) */
+.gacha-wide-art { margin: 18px 0; }
+.gacha-wide-art img {
+  width: 100%; max-height: 420px; object-fit: cover; object-position: center 32%;
+  border-radius: 18px; border: 1px solid var(--border);
+}
+.gacha-wide-art figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+
+/* kartu pintasan kategori ber-artwork */
+.cat-card { padding: 0; overflow: hidden; gap: 0; }
+.cat-art { position: relative; display: block; height: 118px; background: #241f47; }
+.cat-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.cat-art .cat-name {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 10px;
+  background: linear-gradient(0deg, rgba(9,7,26,0.94), rgba(9,7,26,0));
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+}
+.cat-desc { padding: 12px 16px 0; }
+.cat-count { padding: 8px 16px 16px; }
+
+/* panel fokus selaras gaya banner */
+.focus-item { background: linear-gradient(90deg, #221c47, var(--card) 65%); }
+
+@media (max-width: 760px) {
+  .gacha-banner .gacha-art { height: clamp(320px, 88vw, 400px); }
+  .gacha-tile .gacha-art { height: clamp(220px, 62vw, 280px); }
+  .hero-banner-art { object-position: 68% 22%; }
+  .hero-banner-content { padding-top: 150px; }
+  .hero-banner-shade {
+    background: linear-gradient(0deg, rgba(10,8,28,0.97) 0%, rgba(10,8,28,0.72) 52%, rgba(10,8,28,0.08) 82%);
+  }
+  .portrait { width: 92px; }
+  .gacha-count { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gacha .more-btn svg { transition: none; }
+}
