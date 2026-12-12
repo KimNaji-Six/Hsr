@@ -1,9 +1,15 @@
 # Info HSR 4.7 — Dashboard
 
 Halaman info Honkai: Star Rail 4.7 berbahasa Indonesia dalam bentuk
-dashboard ringan satu halaman: prioritas minggu ini, hitung mundur,
-tenggat terdekat, patch, banner, endgame, event, livestream & kode
-redeem, versi 4.8, dan linimasa. Dibangun dengan Vite + React 18.
+dashboard ringan multi-halaman: Beranda hanya ringkasan (prioritas
+minggu ini, kode redeem + hitung mundur, tenggat terdekat, pintasan
+kategori), konten lengkap per kategori di halaman sendiri lewat
+routing hash — `#/patch`, `#/banner`, `#/endgame`, `#/event`,
+`#/livestream`, `#/versi-4-8`, `#/linimasa` — sehingga URL bisa
+dibagikan/di-refresh dan tombol kembali browser bekerja. Pencarian
+global menemukan entri di kategori mana pun lalu melompat ke halaman
++ entri itu; filter status bekerja di dalam tiap halaman kategori.
+Dibangun dengan Vite + React 18.
 Desain memakai skill UI/UX Pro Max (pola Feature-Rich Showcase, gaya
 Minimalism & Swiss berperforma rendah, palet gaming gelap neon ungu +
 rose, tipografi Russo One + Chakra Petch). Konsep buku cerita
@@ -28,8 +34,9 @@ npm run build   # hasil akhir di folder dist/
   Atribut `data-countdown`, `data-start`/`data-end` (label status
   otomatis), `data-copy` (tombol salin kode), dan `data-expire`
   menggerakkan perilaku dinamis mengikuti tanggal perangkat pembaca.
-- `src/App.jsx` — seluruh dashboard (hero, pencarian + filter status,
-  tab kategori, kartu per bab, salin kode).
+- `src/App.jsx` — seluruh dashboard multi-halaman (routing hash,
+  Beranda ringkasan, halaman per kategori, pencarian global + lompat
+  ke entri, filter status per halaman, salin kode).
 - `src/lib/dynamic.js` — hitung mundur & label status otomatis.
 - `src/styles/dashboard.css` — gaya dashboard.
 - File lama era buku (`src/components/*`, `src/lib/snapshot.js`,
