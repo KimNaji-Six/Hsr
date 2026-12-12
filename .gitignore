@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Gambar WebP hasil decode dari images-src/*.b64 (dibuat ulang saat build)
+public/images/*.webp
+.DS_Store

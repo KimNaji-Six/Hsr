@@ -1,0 +1,218 @@
+/* Pelengkap book.css: kerangka aplikasi React (merek, pencarian,
+   hasil pencarian, kepala daftar isi, staging potret, strip fallback)
+   dan penyesuaian layar kecil supaya dua lembar tetap muat tanpa
+   scroll di dalam lembar. */
+
+.brand {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  color: #f3ead8;
+}
+.brand-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+.brand-sub {
+  font-family: "Caveat", cursive;
+  font-size: 16px;
+  color: #d9c295;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-wrap .search {
+  flex: 1;
+  min-width: 0;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font: inherit;
+}
+.search-wrap .filter {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: min(56vh, 460px);
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(217, 194, 149, 0.45);
+  background: #2b1d3d;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.85);
+  padding: 6px;
+}
+.search-results button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: #f3ead8;
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.search-results button:hover,
+.search-results button:focus-visible {
+  background: rgba(217, 194, 149, 0.16);
+}
+.search-results b {
+  display: block;
+  font-family: "Playfair Display", serif;
+}
+.search-results span {
+  font-size: 12px;
+  color: #d9c295;
+}
+.search-results small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(243, 234, 216, 0.78);
+}
+.search-status {
+  margin: 0;
+  padding: 12px;
+  color: #f3ead8;
+}
+
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.toc-folio {
+  float: right;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+/* lembar staging untuk potret tekstur: ukuran sama dengan satu lembar */
+.sheet-staging {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  pointer-events: none;
+}
+.sheet-staging article {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+/* fallback daun bersegmen */
+.css-strip {
+  overflow: hidden;
+}
+.css-strip-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+}
+.css-strip-inner article {
+  overflow: hidden;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e8b93e;
+  outline-offset: 2px;
+}
+.bar-btn:disabled,
+.side-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Layar kecil: tetap dua lembar berdampingan, tipografi dan gambar
+   diperkecil supaya isi muat satu layar tanpa scroll di dalam lembar. */
+@media (max-width: 860px) {
+  .brand-sub {
+    display: none;
+  }
+  .search-wrap .filter {
+    display: none;
+  }
+  .page-inner {
+    padding: 14px 12px 40px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .page-inner h2 {
+    font-size: 19px;
+  }
+  .page-inner h3 {
+    font-size: 14.5px;
+  }
+  .plate {
+    max-height: 38%;
+  }
+  .thumb {
+    width: 64px;
+    height: 64px;
+  }
+}
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 14px;
+  }
+  .page-inner {
+    padding: 10px 9px 34px;
+    font-size: 11px;
+  }
+  .page-inner h2 {
+    font-size: 16px;
+  }
+  .page-inner h3 {
+    font-size: 13px;
+  }
+  .plate {
+    max-height: 32%;
+  }
+  .thumb {
+    width: 48px;
+    height: 48px;
+  }
+  .side-arrow {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-results,
+  .toc-panel {
+    animation: none;
+  }
+}
