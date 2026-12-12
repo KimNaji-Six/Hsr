@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import content from './data/content.json';
-import { refreshDynamic, refreshCountdowns, statusOf } from './lib/dynamic.js';
+import {
+  refreshDynamic,
+  refreshCountdowns,
+  statusOf,
+  injectProgress,
+  fmtRemaining,
+  progressOf,
+} from './lib/dynamic.js';
 
 // Dashboard info HSR multi-halaman — desain skill UI/UX Pro Max
 // (Feature-Rich Showcase, Minimalism & Swiss, palet gaming gelap
@@ -146,12 +153,13 @@ export default function App() {
         const key = `${id}:${i}`;
         const badge = el.querySelector('.badge');
         let status = null;
+        let start = NaN;
+        let end = NaN;
         if (badge) {
+          start = Date.parse(badge.getAttribute('data-start') || '');
+          end = Date.parse(badge.getAttribute('data-end') || '');
           if (badge.hasAttribute('data-auto-status')) {
-            status = statusOf(
-              Date.parse(badge.getAttribute('data-start') || ''),
-              Date.parse(badge.getAttribute('data-end') || ''),
-            );
+            status = statusOf(start, end);
           } else {
             const m = badge.className.match(/\bb-(live|soon|next|done)\b/);
             status = m ? m[1] : null;
@@ -183,6 +191,8 @@ export default function App() {
           text: `${title} ${text}`,
           snippet: text,
           status,
+          start,
+          end,
         };
         list.push(item);
         byKey[key] = item;
@@ -202,6 +212,63 @@ export default function App() {
     const q = query.trim().toLowerCase();
     return entryIndex.list.filter((e) => e.text.toLowerCase().includes(q));
   }, [query, searching, entryIndex]);
+
+  // Panel "Fokus hari ini" Beranda: diringkas murni dari tanggal
+  // entri di content.json — tenggat berakhir ≤7 hari ke depan dan
+  // double-drop yang sedang jalan. Tanpa fakta game baru.
+  const focus = useMemo(() => {
+    const now = Date.now();
+    const horizon = now + 7 * 86400 * 1000;
+    const codesEnd = Date.parse(meta.codesExpire);
+    const seen = new Set();
+    const items = [];
+    for (const e of entryIndex.list) {
+      if (e.section === 'prioritas' || e.section === 'hitung-mundur') continue;
+      // Baris kode di panel sudah mewakili tenggat kode livestream.
+      if (e.end === codesEnd) continue;
+      const ending = !Number.isNaN(e.end) && e.end > now && e.end <= horizon;
+      const starting =
+        !Number.isNaN(e.start) && e.start > now && e.start <= horizon;
+      if (!ending && !starting) continue;
+      const when = ending ? e.end : e.start;
+      const dedupe = `${e.title}|${when}|${ending ? 'end' : 'start'}`;
+      if (seen.has(dedupe)) continue;
+      seen.add(dedupe);
+      items.push({
+        ...e,
+        when,
+        kind: ending ? 'end' : 'start',
+        tag: /planar fissure|realm of the strange/i.test(e.title)
+          ? 'Double drop'
+          : starting
+            ? 'Mulai'
+            : e.pageLabel,
+        prog: progressOf(e.start, e.end, now),
+      });
+    }
+    items.sort((a, b) => a.when - b.when);
+    return items.slice(0, 5);
+  }, [entryIndex, meta.codesExpire]);
+
+  const codesAlive = Date.now() < Date.parse(meta.codesExpire);
+
+  // Progres versi berjalan: mulai rilis 4.7 sampai versi berakhir,
+  // tanggal yang sama dengan yang tertulis di isi content.json.
+  const versionProg = progressOf(
+    Date.parse('2026-11-11T11:00:00+08:00'),
+    Date.parse('2026-12-23T06:00:00+08:00'),
+  );
+
+  // Tombol pasang PWA: hanya muncul bila browser menawarkannya.
+  const [installEvt, setInstallEvt] = useState(null);
+  useEffect(() => {
+    const onPrompt = (e) => {
+      e.preventDefault();
+      setInstallEvt(e);
+    };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
+  }, []);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -245,6 +312,17 @@ export default function App() {
       });
     }
     refreshDynamic(root);
+    injectProgress(root);
+    // Chip karakter: warnai menurut elemen yang tertulis di isi
+    // (mis. "Quantum · Elation") — hanya pewarnaan, bukan fakta baru.
+    root.querySelectorAll('.char-chip').forEach((chip) => {
+      const small = chip.querySelector('small');
+      if (!small || chip.dataset.el) return;
+      const el = small.textContent.split('·')[0].trim().toLowerCase();
+      if (/^(quantum|ice|fire|lightning|wind|physical|imaginary)$/.test(el)) {
+        chip.dataset.el = el;
+      }
+    });
     if (route.entry) {
       const target = root.querySelector(`[data-key="${route.entry}"]`);
       if (target) {
@@ -374,6 +452,9 @@ export default function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#konten">
+        Lewati ke konten
+      </a>
       <div className="sticky-head">
         <header className="topbar">
           <a className="brand" href="#/">
@@ -393,7 +474,11 @@ export default function App() {
           </a>
         </header>
         <nav className="tabs" aria-label="Halaman">
-          <a href="#/" className={route.page === '' && !searching ? 'active' : undefined}>
+          <a
+            href="#/"
+            className={route.page === '' && !searching ? 'active' : undefined}
+            aria-current={route.page === '' && !searching ? 'page' : undefined}
+          >
             Beranda
           </a>
           {PAGES.map((p) => (
@@ -401,6 +486,7 @@ export default function App() {
               key={p.route}
               href={`#/${p.route}`}
               className={route.page === p.route && !searching ? 'active' : undefined}
+              aria-current={route.page === p.route && !searching ? 'page' : undefined}
             >
               {p.label}
             </a>
@@ -408,7 +494,8 @@ export default function App() {
         </nav>
       </div>
 
-      <main ref={mainRef} onClick={onMainClick}>
+      <main id="konten" ref={mainRef} onClick={onMainClick}>
+        <div key={searching ? 'search' : route.page || 'beranda'} className="page-enter">
         {searching ? (
           <section className="section search-results">
             <h2 className="section-title">
@@ -448,6 +535,26 @@ export default function App() {
                   karakter baru <b>Aeon ★ Aha</b> (Quantum · Elation), map baru{' '}
                   <b>Starfroster</b>, versi berakhir <b>23 Des 2026, 06:00 UTC+8</b>.
                 </p>
+                {versionProg && (
+                  <div className="version-prog">
+                    <div
+                      className="prog-track"
+                      role="progressbar"
+                      aria-label={`Progres versi ${meta.version}`}
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow={Math.round(versionProg.pct)}
+                    >
+                      <span
+                        className="prog-fill"
+                        style={{ width: `${versionProg.pct.toFixed(1)}%` }}
+                      />
+                    </div>
+                    <span className="prog-label">
+                      Versi {meta.version}: {versionProg.label}
+                    </span>
+                  </div>
+                )}
                 <div className="hero-codes">
                   <p>
                     Kode livestream 4.8 berakhir{' '}
@@ -483,6 +590,63 @@ export default function App() {
                   <img src={heroImg.src} alt={heroImg.alt} fetchPriority="high" />
                   <figcaption>Aeon ★ Aha · Quantum · Elation — artwork resmi HoYoverse</figcaption>
                 </figure>
+              )}
+            </section>
+
+            <section className="section focus-panel" aria-label="Fokus hari ini">
+              <h2 className="section-title">Fokus Hari Ini</h2>
+              {focus.length === 0 && !codesAlive ? (
+                <p className="no-result">
+                  Tidak ada tenggat yang berakhir dalam 7 hari ke depan.
+                </p>
+              ) : (
+                <div className="focus-list">
+                  {codesAlive && (
+                    <a className="focus-item" href="#/livestream">
+                      <span className="focus-tag">Kode redeem</span>
+                      <span className="focus-main">
+                        <span className="focus-title">
+                          3 kode livestream 4.8 belum hangus
+                        </span>
+                        <span className="focus-sub">
+                          Sisa{' '}
+                          <b className="timer-inline" data-countdown={meta.codesExpire}>
+                            —
+                          </b>{' '}
+                          — ketuk untuk menyalin
+                        </span>
+                      </span>
+                    </a>
+                  )}
+                  {focus.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className="focus-item"
+                      onClick={() => goResult(item)}
+                    >
+                      <span className="focus-tag">{item.tag}</span>
+                      <span className="focus-main">
+                        <span className="focus-title">{item.title}</span>
+                        <span className="focus-sub">
+                          {item.kind === 'start' ? 'Mulai dalam ' : 'Berakhir dalam '}
+                          {fmtRemaining(item.when - Date.now())}
+                          {item.kind === 'end' && item.prog
+                            ? ` · ${Math.round(item.prog.pct)}% periode berjalan`
+                            : ''}
+                        </span>
+                        {item.kind === 'end' && item.prog && (
+                          <span className="prog-track" aria-hidden="true">
+                            <span
+                              className="prog-fill"
+                              style={{ width: `${item.prog.pct.toFixed(1)}%` }}
+                            />
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               )}
             </section>
 
@@ -548,8 +712,24 @@ export default function App() {
             </nav>
           </>
         )}
+        </div>
 
         <footer className="footer">
+          {installEvt && (
+            <p>
+              <button
+                type="button"
+                className="ghost"
+                onClick={async () => {
+                  installEvt.prompt();
+                  await installEvt.userChoice;
+                  setInstallEvt(null);
+                }}
+              >
+                Pasang di layar utama
+              </button>
+            </p>
+          )}
           <p>
             Halaman penggemar, bukan resmi. Honkai: Star Rail dan seluruh artwork
             adalah milik HoYoverse. Status dan hitung mundur mengikuti tanggal

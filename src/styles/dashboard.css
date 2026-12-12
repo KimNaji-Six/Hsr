@@ -81,7 +81,7 @@ button { font: inherit; cursor: pointer; }
 .tabs a {
   flex: none; padding: 8px 14px; border-radius: 999px;
   background: var(--card); color: var(--fg); text-decoration: none;
-  font-size: 14px; font-weight: 600; min-height: 40px;
+  font-size: 14px; font-weight: 600; min-height: 44px;
   display: inline-flex; align-items: center;
 }
 .tabs a:hover { background: var(--primary); color: #fff; }
@@ -159,7 +159,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
   border-radius: var(--radius); padding: 16px; text-decoration: none; color: var(--fg);
   min-height: 48px;
 }
-.cat-card:hover { border-color: var(--primary); }
+.cat-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.cat-card { transition: transform 0.18s ease, border-color 0.18s ease; }
 .cat-name { font-family: "Russo One", sans-serif; font-size: 18px; }
 .cat-desc { color: var(--muted); font-size: 14px; }
 .cat-count { color: var(--secondary); font-weight: 700; font-size: 14px; }
@@ -329,6 +330,72 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 }
 #toast.show { transform: translateX(-50%) translateY(0); }
 
+/* ---------- skip link & transisi halaman ---------- */
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 70;
+  background: var(--primary); color: #fff; font-weight: 700;
+  padding: 10px 16px; border-radius: 999px; text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus-visible { top: 10px; }
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-enter 0.18s ease both; }
+
+/* ---------- bilah progres periode ---------- */
+.prog { display: grid; gap: 4px; margin: 8px 0 4px; }
+/* Di baris tenggat (grid), bilah progres membentang selebar kartu. */
+.u-row .prog { grid-column: 1 / -1; margin-top: 6px; }
+.prog-track {
+  display: block; height: 8px; border-radius: 999px;
+  background: var(--card2); overflow: hidden;
+}
+.prog-fill {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+.prog-label { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.version-prog { display: grid; gap: 4px; margin: 0 0 18px; max-width: 520px; }
+
+/* ---------- panel Fokus Hari Ini ---------- */
+.focus-list { display: grid; gap: 10px; }
+.focus-item {
+  display: flex; gap: 12px; align-items: flex-start; text-align: left;
+  width: 100%; min-height: 48px; padding: 14px 16px;
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: var(--radius);
+  color: var(--fg); text-decoration: none;
+}
+.focus-item:hover { border-color: var(--primary); border-left-color: var(--accent); }
+.focus-tag {
+  flex: none; margin-top: 2px; padding: 3px 10px; border-radius: 999px;
+  background: #7f1d1d; color: #fca5a5; font-size: 12px; font-weight: 700;
+  white-space: nowrap;
+}
+.focus-main { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.focus-title { font-weight: 700; overflow-wrap: break-word; }
+.focus-sub { color: var(--muted); font-size: 14px; }
+.focus-main .prog-track { margin-top: 4px; }
+
+/* chip karakter berwarna menurut elemen */
+.char-chip[data-el] { border-left: 4px solid var(--border); }
+.char-chip[data-el="quantum"] { border-left-color: #a78bfa; }
+.char-chip[data-el="quantum"] small { color: #c4b5fd; }
+.char-chip[data-el="ice"] { border-left-color: #38bdf8; }
+.char-chip[data-el="ice"] small { color: #7dd3fc; }
+.char-chip[data-el="fire"] { border-left-color: #f87171; }
+.char-chip[data-el="fire"] small { color: #fca5a5; }
+.char-chip[data-el="lightning"] { border-left-color: #e879f9; }
+.char-chip[data-el="lightning"] small { color: #f0abfc; }
+.char-chip[data-el="wind"] { border-left-color: #2dd4bf; }
+.char-chip[data-el="wind"] small { color: #5eead4; }
+.char-chip[data-el="physical"] { border-left-color: #9ca3af; }
+.char-chip[data-el="physical"] small { color: #d1d5db; }
+.char-chip[data-el="imaginary"] { border-left-color: var(--gold); }
+.char-chip[data-el="imaginary"] small { color: #fde68a; }
+
 /* ---------- HP ---------- */
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
@@ -346,5 +413,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #toast { transition: none; }
+  #toast, .cat-card, .skip-link { transition: none; }
+  .page-enter { animation: none; }
+  .cat-card:hover { transform: none; }
 }

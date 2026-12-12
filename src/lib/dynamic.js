@@ -20,6 +20,75 @@ export const STATUS_LABEL = {
   done: 'Sudah Berakhir',
 };
 
+// Sisa waktu ringkas bahasa Indonesia: "10 hari", "2 hari 5 jam",
+// "7 jam", "45 menit".
+export function fmtRemaining(ms) {
+  if (ms <= 0) return 'sudah lewat';
+  const m = Math.floor(ms / 60000);
+  const h = Math.floor(m / 60);
+  const d = Math.floor(h / 24);
+  if (d >= 2) return `${d} hari`;
+  if (d === 1) return h % 24 ? `1 hari ${h % 24} jam` : '1 hari';
+  if (h >= 1) return m % 60 && h < 6 ? `${h} jam ${m % 60} menit` : `${h} jam`;
+  return `${Math.max(m, 1)} menit`;
+}
+
+export function progressOf(startMs, endMs, now = Date.now()) {
+  if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs <= startMs) return null;
+  const pct = Math.min(100, Math.max(0, ((now - startMs) / (endMs - startMs)) * 100));
+  let label;
+  if (now < startMs) label = `Mulai dalam ${fmtRemaining(startMs - now)}`;
+  else if (now >= endMs) label = 'Periode selesai';
+  else label = `Sisa ${fmtRemaining(endMs - now)} · ${Math.round(pct)}% periode berjalan`;
+  return { pct, label };
+}
+
+// Sisipkan bilah progres periode ke tiap kartu entri yang punya
+// data-start + data-end pada lencananya. Idempoten; dipanggil setelah
+// halaman dirender. Pembaruan berkala lewat refreshDynamic (60 dtk).
+export function injectProgress(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-entry]').forEach((entry) => {
+    if (entry.querySelector(':scope > .prog')) return;
+    const badge = entry.querySelector('.badge[data-start][data-end]');
+    if (!badge) return;
+    const start = badge.getAttribute('data-start');
+    const end = badge.getAttribute('data-end');
+    const prog = progressOf(Date.parse(start), Date.parse(end));
+    if (!prog) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'prog';
+    wrap.setAttribute('data-start', start);
+    wrap.setAttribute('data-end', end);
+    wrap.innerHTML =
+      '<div class="prog-track" role="progressbar" aria-label="Progres periode" ' +
+      `aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(prog.pct)}">` +
+      `<span class="prog-fill" style="width:${prog.pct.toFixed(1)}%"></span></div>` +
+      `<span class="prog-label">${prog.label}</span>`;
+    const anchor = entry.querySelector(':scope > .dates, :scope > .when');
+    if (anchor) anchor.after(wrap);
+    else entry.appendChild(wrap);
+  });
+}
+
+function refreshProgress(root, now) {
+  root.querySelectorAll('.prog[data-start][data-end]').forEach((wrap) => {
+    const prog = progressOf(
+      Date.parse(wrap.getAttribute('data-start')),
+      Date.parse(wrap.getAttribute('data-end')),
+      now,
+    );
+    if (!prog) return;
+    const fill = wrap.querySelector('.prog-fill');
+    const label = wrap.querySelector('.prog-label');
+    const track = wrap.querySelector('.prog-track');
+    const width = `${prog.pct.toFixed(1)}%`;
+    if (fill && fill.style.width !== width) fill.style.width = width;
+    if (label && label.textContent !== prog.label) label.textContent = prog.label;
+    if (track) track.setAttribute('aria-valuenow', String(Math.round(prog.pct)));
+  });
+}
+
 export function refreshDynamic(root) {
   if (!root) return;
   const now = Date.now();
@@ -62,6 +131,8 @@ export function refreshDynamic(root) {
       box.querySelectorAll('.code.live').forEach((c) => c.classList.remove('live'));
     }
   });
+
+  refreshProgress(root, now);
 }
 
 // Hanya teks angka hitung mundur (dipanggil tiap detik; murah,

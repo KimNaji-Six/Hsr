@@ -9,6 +9,13 @@ routing hash — `#/patch`, `#/banner`, `#/endgame`, `#/event`,
 dibagikan/di-refresh dan tombol kembali browser bekerja. Pencarian
 global menemukan entri di kategori mana pun lalu melompat ke halaman
 + entri itu; filter status bekerja di dalam tiap halaman kategori.
+Beranda punya panel **Fokus Hari Ini** (tenggat berakhir/mulai ≤7 hari
+dan kode yang belum hangus, diringkas dari tanggal di `content.json`),
+bilah progres periode di hero versi dan tiap kartu banner/event/
+endgame, serta chip karakter berwarna menurut elemen. Situs ini juga
+**PWA ringan**: bisa dipasang di layar utama HP (`public/manifest.webmanifest`
++ `public/sw.js`; HTML network-first supaya konten tidak terkunci,
+aset ber-hash cache-first).
 Dibangun dengan Vite + React 18.
 Desain memakai skill UI/UX Pro Max (pola Feature-Rich Showcase, gaya
 Minimalism & Swiss berperforma rendah, palet gaming gelap neon ungu +
