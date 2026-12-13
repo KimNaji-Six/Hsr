@@ -1624,3 +1624,166 @@ main { position: relative; z-index: 1; }
   .sticker-mini-eous { right: -18px; }
   .sticker-mini-pom2 { left: -14px; width: 48px; opacity: 0.26; }
 }
+
+/* ---------- sisa kritik: cek ulang 13 Des 20:39 WIB ----------
+   10/15 sudah beres; bagian ini hanya membereskan #13, #14
+   (desktop), #6, #9, #10-sisa (HP), dan #15 (pengulangan +
+   kekosongan hasil pencarian). Yang sudah beres tidak disentuh. */
+
+/* #13 dekorasi samping tuntas di semua lebar desktop.
+   Terukur sebelum: 1024px semua stiker terpotong tepi layar dan
+   menimpa konten (konten selebar layar, margin 0); 1280-1440px
+   stiker menempel tepi layar (x=2..98) jauh dari konten sehingga
+   terbaca terpotong. Sekarang stiker hanya tampil bila margin
+   samping cukup untuk utuh di dalamnya, ukurannya mengikuti
+   lebar margin, dan posisinya menempel ke sisi konten (bukan
+   tepi layar). Di lebar tanpa margin, stiker + glif tepi hilang
+   dan background dihidupkan nebula/bintang/rel/peta yang aman. */
+.sticker figcaption { font-size: 8.5px; letter-spacing: 0.09em; }
+@media (max-width: 1239px) {
+  .sticker, .bg-glyph { display: none; }
+  .bg-decor::before { opacity: 0.5; }
+  .bg-decor::after { opacity: 1; }
+  .bg-map { opacity: 0.13; }
+  .bg-rail { opacity: 1; }
+}
+@media (min-width: 1240px) and (max-width: 1499px) {
+  .sticker {
+    width: min(96px, calc((100vw - 1136px) / 2));
+    opacity: 0.78;
+  }
+  .sticker-pompom {
+    left: max(12px, calc(50% - 560px - min(96px, calc((100vw - 1136px) / 2))));
+    top: 27%;
+  }
+  .sticker-bangboo {
+    right: max(12px, calc(50% - 560px - min(96px, calc((100vw - 1136px) / 2))));
+  }
+  .sticker-mini {
+    width: min(62px, calc((100vw - 1156px) / 2));
+    opacity: 0.6;
+  }
+  .sticker-mini-aha { right: max(10px, calc(50% - 622px)); top: 21%; }
+  .sticker-mini-pom { left: max(10px, calc(50% - 622px)); }
+  .sticker-mini-eous { right: max(10px, calc(50% - 622px)); }
+  .sticker-mini-pom2 {
+    left: max(10px, calc(50% - 622px));
+    width: min(54px, calc((100vw - 1156px) / 2));
+  }
+}
+@media (min-width: 1500px) {
+  .sticker { width: 152px; }
+  .sticker-pompom { left: max(16px, calc(50% - 724px)); }
+  .sticker-bangboo { right: max(16px, calc(50% - 724px)); }
+}
+
+/* #14 hero desktop: artwork jadi panel kanan, teks di zona gelap.
+   Sebelum: artwork menutup seluruh hero dan di-crop ke kanan
+   (84%), wajah karakter utama terpotong di belakang blok teks,
+   subtitle/tag duduk di atas artwork ramai. Sekarang artwork
+   hanya panel kanan 64% dengan wajah di kanan-tengah panel,
+   gradasi gelap pekat menutup seluruh blok teks di kiri, dan
+   lebar blok teks dibatasi supaya tidak masuk zona wajah. */
+@media (min-width: 761px) {
+  .hero-banner { background: #070d18; }
+  .hero-banner-art {
+    left: auto; right: 0; width: 64%;
+    object-position: 58% 20% !important;
+  }
+  .hero-banner-shade {
+    background:
+      linear-gradient(0deg, rgba(4,7,14,0.94) 0%, rgba(4,7,14,0.42) 42%, rgba(4,7,14,0.10) 72%),
+      linear-gradient(90deg, rgba(4,7,14,0.985) 0%, rgba(4,7,14,0.97) 36%, rgba(4,7,14,0.90) 52%, rgba(4,7,14,0.48) 68%, rgba(4,7,14,0.12) 86%, rgba(4,7,14,0.04) 100%);
+  }
+  .hero-banner-content { max-width: 604px; }
+  .hero-banner-sub { color: #ffffff; text-shadow: 0 2px 16px rgba(0,0,0,0.95); }
+  .hero-banner .lede { color: #e6f0fa; text-shadow: 0 1px 12px rgba(0,0,0,0.95); }
+  .hero-banner .gacha-chips .gacha-chip { background: rgba(4,7,14,0.92); }
+}
+
+/* #10 sisa: label potret satu baris utuh di HP ("Yukong ★4"
+   sebelumnya patah dua baris, label 56px vs 41px lainnya). */
+@media (max-width: 760px) {
+  .hero-portraits .portrait span,
+  .portrait-row:has(> .portrait:nth-child(4)) .portrait span {
+    white-space: nowrap;
+    font-size: clamp(9.5px, 2.75vw, 11.5px);
+    letter-spacing: -0.01em;
+    padding-left: 4px; padding-right: 4px;
+  }
+}
+
+/* #6 + #9 HP: header ringkas, tombol redeem utuh di dalam layar
+   saat header menyusut (sebelum: jarak tepi kanan hanya 5px di
+   360px dan sudutnya terbaca terpotong), dan kode redeem +
+   hitung mundur masuk layar pertama 390x844 (sebelum: bawah
+   kotak kode 895px; artwork dipendekkan, jarak hero dirapatkan,
+   tombol kode 2 per baris bukan 3 tumpuk). */
+@media (max-width: 760px) {
+  .topbar { padding-top: 6px; padding-bottom: 2px; gap: 6px; }
+  .tabs { padding-top: 2px; padding-bottom: 6px; }
+  .head-compact .topbar { gap: 6px; }
+  .head-compact .brand { font-size: clamp(15px, 4.3vw, 18px); }
+  .head-compact .cta {
+    flex: none; margin-left: 0;
+    padding: 8px 10px; font-size: 13px; gap: 5px;
+  }
+  .head-compact .cta .menu-spark { display: none; }
+  .head-compact .search-toggle { margin-left: auto; }
+
+  .hero-banner-art { aspect-ratio: 16 / 7.3; object-position: 58% 18%; }
+  .hero-banner-content { padding: 14px clamp(14px, 4vw, 20px) 16px; }
+  .hero-banner-content .kicker { margin-bottom: 5px; }
+  .hero-banner-content h1 { margin: 2px 0 4px; }
+  .hero-banner-content .hero-banner-sub { margin-bottom: 9px; }
+  .hero-banner-content .gacha-chips { margin-bottom: 10px; }
+  .hero-banner-content .hero-codes { padding: 11px 12px; margin-bottom: 10px; }
+  .hero-banner-content .hero-codes p { margin-bottom: 8px; font-size: 15px; }
+  .hero-banner-content .code-row { gap: 7px; }
+  .hero-banner-content .code-row .code-btn {
+    flex: 1 1 42%; min-height: 46px; padding: 8px 6px;
+    font-size: 14.5px; letter-spacing: 0.02em;
+  }
+  .hero-banner-content .hero-actions { margin-bottom: 10px; }
+  .hero-banner-content .hero-portraits { margin: 2px 0 10px; }
+  .hero-banner-content .lede { margin-bottom: 10px; font-size: 15.5px; }
+  .hero-banner-content .version-prog { margin-bottom: 10px; }
+  .hero-banner-content .lc-block { margin: 8px 0 2px; }
+  .hero-banner-content .hero-banner-credit { margin-top: 10px; }
+  .focus-panel { padding-top: 14px; }
+}
+
+/* #15: pengisi area hasil pencarian sedikit/kosong — tenggat
+   terdekat + kartu kategori, memakai gaya kartu yang sudah ada. */
+.search-extra { margin-top: 22px; display: grid; gap: 18px; }
+.search-extra h3 {
+  margin: 0 0 10px; font-size: 17px; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--secondary);
+}
+.search-extra .cat-grid { margin: 0; }
+@media (min-width: 761px) {
+  .search-extra .cat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.search-extra .cat-art { aspect-ratio: 21 / 9; }
+
+/* poles #13/#14: stiker mini tidak ikut membesar di layar lebar,
+   artwork hero desktop tidak di-zoom panel tinggi (wajah utuh di
+   kanan, memudar ke bawah), hero tidak memanjang. */
+@media (min-width: 1500px) {
+  .sticker-mini { width: 82px; }
+  .sticker-mini-pom2 { width: 68px; }
+}
+@media (min-width: 761px) {
+  .hero-banner-art {
+    height: min(60%, 660px);
+    object-position: 40% 22% !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+  }
+  .hero-banner-content { max-width: 640px; padding: clamp(24px, 3vw, 34px); }
+  .hero-banner h1 { font-size: clamp(34px, 4.6vw, 50px); }
+  .hero-portraits { grid-template-columns: repeat(4, 104px); }
+  .hero-banner .lede { margin-bottom: 12px; }
+  .version-prog { margin-bottom: 12px; }
+  .hero-banner .lc-block { margin-top: 10px; }
+}

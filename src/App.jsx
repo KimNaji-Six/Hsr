@@ -153,6 +153,12 @@ function cleanHtml(html) {
     .replace(/di Bab 6/g, 'di halaman Livestream & Kode')
     .replace(/\s*\(Bab \d+\)/g, '')
     .replace(/redeem di Bab 6/g, 'redeem di halaman Livestream & Kode')
+    // Baris tenggat kode di Beranda cukup menunjuk ke kode lengkap
+    // di hero/panel Redeem, tidak mengulang info kode (kritik #15).
+    .replace(
+      /Tiga kode senilai total 300 Stellar Jade dari livestream 11 Des — redeem di halaman Livestream & Kode sebelum hangus\./g,
+      'Total 300 Stellar Jade — kode lengkapnya ada di hero Beranda dan panel Redeem di atas.',
+    )
     // class "chip" di isi adalah label karakter, bukan tombol filter.
     .replace(/class="chip"/g, 'class="char-chip"')
     // Badge klaim ★5 gratis: tenggatnya 23 Des (masih berhari-hari),
@@ -1431,6 +1437,60 @@ export default function App() {
                 ))}
               </div>
             )}
+            {/* Hasil sedikit/kosong tidak menyisakan area kosong besar
+                (kritik #15): tenggat terdekat + kategori populer. */}
+            {results.length <= 3 && (
+              <div className="search-extra">
+                {focus.length > 0 && (
+                  <div>
+                    <h3>Tenggat terdekat</h3>
+                    <div className="focus-list">
+                      {focus.slice(0, 3).map((item) => (
+                        <button
+                          key={item.key}
+                          type="button"
+                          className="focus-item"
+                          onClick={() => goResult(item)}
+                        >
+                          <span className="focus-tag">{item.tag}</span>
+                          <span className="focus-main">
+                            <span className="focus-title">{item.title}</span>
+                            <span className="focus-sub">
+                              {item.kind === 'start' ? 'Mulai dalam ' : 'Berakhir dalam '}
+                              {fmtRemaining(item.when - Date.now())}
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div>
+                  <h3>Jelajahi kategori</h3>
+                  <div className="cat-grid">
+                    {PAGES.map((p) => (
+                      <a
+                        key={p.route}
+                        className="cat-card menu-pop"
+                        href={`#/${p.route}`}
+                        style={{ '--menu-accent': p.accent }}
+                        onClick={navClick(p)}
+                      >
+                        <span className="cat-art">
+                          <img src={p.art} alt="" loading="lazy" decoding="async" />
+                          <span className="cat-name">{p.label}</span>
+                        </span>
+                        <span className="cat-desc">{p.desc}</span>
+                        <span className="cat-count">
+                          <MenuIcon name={p.icon} />
+                          {entryIndex.list.filter((e) => e.page === p.route).length} entri →
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </section>
         ) : route.page === '' ? (
           <>
@@ -1574,14 +1634,14 @@ export default function App() {
                       <span className="focus-tag">Kode redeem</span>
                       <span className="focus-main">
                         <span className="focus-title">
-                          3 kode livestream 4.8 belum hangus
+                          Kode livestream 4.8 segera hangus
                         </span>
                         <span className="focus-sub">
                           Sisa{' '}
                           <b className="timer-inline" data-countdown={meta.codesExpire}>
                             —
                           </b>{' '}
-                          — ketuk untuk menyalin
+                          — kode lengkap di hero di atas, ketuk untuk panel salin
                         </span>
                       </span>
                     </button>
