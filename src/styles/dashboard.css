@@ -1136,3 +1136,60 @@ button.sheet-code:hover { background: rgba(252,238,10,0.17); box-shadow: 0 0 18p
   .hero-banner h1 { text-shadow: 2px 0 rgba(255,46,136,0.5), -2px 0 rgba(0,213,255,0.5); }
   .gacha-title { text-shadow: none; }
 }
+
+/* ---------- hiasan background HSR: rel bintang, rasi, stiker ----------
+   Lapisan tetap di belakang konten (z-index 0), tidak menerima klik.
+   Gerak melayang transform saja; mati saat prefers-reduced-motion. */
+.bg-decor {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  pointer-events: none;
+}
+main { position: relative; z-index: 1; }
+.bg-rail { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.9; }
+.bg-map {
+  position: absolute; top: -4%; right: -6%; width: min(560px, 62vw);
+  opacity: 0.10; border-radius: 18px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 78%);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 78%);
+}
+.sticker {
+  position: absolute; margin: 0; width: 148px;
+  background: rgba(10,16,28,0.88); border: 1px solid rgba(0,213,255,0.55);
+  clip-path: var(--chamfer-sm); padding: 6px 6px 4px;
+  box-shadow: 0 0 22px rgba(0,213,255,0.28), 0 14px 34px rgba(0,0,0,0.5);
+  opacity: 0.92;
+}
+.sticker img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 28%; display: block; }
+.sticker figcaption {
+  font-family: "Orbitron", "Chakra Petch", sans-serif; font-size: 9px;
+  letter-spacing: 0.14em; color: var(--secondary); text-align: center;
+  padding: 5px 0 3px; white-space: nowrap;
+}
+.sticker-pompom { left: max(10px, calc(50% - 720px)); top: 24%; transform: rotate(-6deg); animation: sticker-float 7s ease-in-out infinite; }
+.sticker-bangboo { right: max(10px, calc(50% - 720px)); bottom: 12%; transform: rotate(5deg); border-color: rgba(255,46,136,0.55); box-shadow: 0 0 22px rgba(255,46,136,0.28), 0 14px 34px rgba(0,0,0,0.5); animation: sticker-float 8.5s ease-in-out infinite reverse; }
+.sticker-bangboo img { object-position: center 42%; }
+.sticker-bangboo figcaption { color: var(--magenta-light); }
+@keyframes sticker-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+.bg-glyph { position: absolute; font-size: 26px; opacity: 0.35; text-shadow: 0 0 14px currentColor; }
+.glyph-quantum { left: 6%; top: 62%; color: #b388ff; }
+.glyph-ice { right: 8%; top: 20%; color: #7deeff; }
+.glyph-star { left: 12%; top: 12%; color: #fcee0a; font-size: 20px; }
+@media (max-width: 1240px) {
+  .sticker { width: 104px; opacity: 0.5; }
+  .sticker-pompom { left: -34px; }
+  .sticker-bangboo { right: -34px; }
+}
+@media (max-width: 760px) {
+  .sticker { width: 84px; opacity: 0.48; padding: 4px 4px 2px; }
+  .sticker figcaption { display: none; }
+  .sticker-pompom { left: -22px; top: 30%; }
+  .sticker-bangboo { right: -22px; bottom: 8%; }
+  .bg-map { width: 88vw; opacity: 0.07; }
+  .bg-glyph { font-size: 18px; opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker { animation: none; }
+}

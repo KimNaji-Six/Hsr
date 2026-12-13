@@ -1007,6 +1007,47 @@ export default function App() {
 
   return (
     <div className="app">
+      {/* Hiasan background HSR: rel bintang + rasi (SVG) dan stiker
+          Pom-Pom/Bangboo berbingkai HUD di margin. Di belakang konten,
+          tidak menerima klik, gerak melayang transform saja. */}
+      <div className="bg-decor" aria-hidden="true">
+        <svg className="bg-rail" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <g fill="none" strokeLinecap="round">
+            <path d="M-80 780 C 360 640, 760 700, 1520 420" stroke="rgba(0,213,255,0.20)" strokeWidth="3" />
+            <path d="M-80 812 C 360 672, 760 732, 1520 452" stroke="rgba(255,46,136,0.16)" strokeWidth="3" />
+            <path d="M-80 796 C 360 656, 760 716, 1520 436" stroke="rgba(252,238,10,0.20)" strokeWidth="10" strokeDasharray="4 46" />
+            <path d="M-60 180 C 420 260, 980 120, 1500 240" stroke="rgba(125,238,255,0.10)" strokeWidth="2" strokeDasharray="2 14" />
+            <polyline points="120,140 260,90 420,150 560,80" stroke="rgba(125,238,255,0.28)" strokeWidth="1.5" />
+            <polyline points="980,640 1120,560 1260,620 1380,540" stroke="rgba(255,122,184,0.26)" strokeWidth="1.5" />
+          </g>
+          <g fill="#bff3ff">
+            <circle cx="120" cy="140" r="3" /><circle cx="260" cy="90" r="2.4" />
+            <circle cx="420" cy="150" r="3" /><circle cx="560" cy="80" r="2.2" />
+            <circle cx="980" cy="640" r="2.6" /><circle cx="1120" cy="560" r="3" />
+            <circle cx="1260" cy="620" r="2.4" /><circle cx="1380" cy="540" r="3" />
+            <circle cx="180" cy="420" r="2" opacity="0.7" /><circle cx="700" cy="180" r="2" opacity="0.6" />
+            <circle cx="1180" cy="160" r="2.2" opacity="0.7" /><circle cx="80" cy="640" r="2" opacity="0.6" />
+            <circle cx="1320" cy="780" r="2.2" opacity="0.6" /><circle cx="860" cy="820" r="2" opacity="0.5" />
+          </g>
+          <g fill="#fcee0a" opacity="0.85">
+            <path d="M640 300 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 z" />
+            <path d="M220 560 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
+            <path d="M1240 300 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
+          </g>
+        </svg>
+        <img className="bg-map" src="images/map-baru-starfroster-taman-hiburan-sm.webp" alt="" loading="lazy" decoding="async" />
+        <figure className="sticker sticker-pompom">
+          <img src="images/pom-pom-kondektur-astral-express.webp" alt="" loading="lazy" decoding="async" />
+          <figcaption>POM-POM · KONDEKTUR</figcaption>
+        </figure>
+        <figure className="sticker sticker-bangboo">
+          <img src="images/bangboo-eous-dari-zenless-zone.webp" alt="" loading="lazy" decoding="async" />
+          <figcaption>EOUS · BANGBOO</figcaption>
+        </figure>
+        <span className="bg-glyph glyph-quantum">◆</span>
+        <span className="bg-glyph glyph-ice">✦</span>
+        <span className="bg-glyph glyph-star">★</span>
+      </div>
       <a className="skip-link" href="#konten">
         Lewati ke konten
       </a>
@@ -1337,7 +1378,7 @@ export default function App() {
           )}
           <p>
             Halaman penggemar, bukan resmi. Honkai: Star Rail dan seluruh artwork
-            (termasuk artwork Light Cone) adalah milik HoYoverse; gambar Light Cone
+            (termasuk artwork Light Cone dan stiker hiasan Pom-Pom/Bangboo) adalah milik HoYoverse; gambar Light Cone
             berasal dari materi resmi HoYoverse/HoYoLAB. Status dan hitung mundur mengikuti tanggal
             perangkatmu.
           </p>
