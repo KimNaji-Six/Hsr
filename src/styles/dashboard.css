@@ -874,3 +874,265 @@ figure.thumb img { width: clamp(56px, 17vw, 84px); height: auto; aspect-ratio: 1
 .gacha-chip { font-size: clamp(11.5px, 3.35vw, 13.5px); gap: 2px 7px; }
 .gacha-chip small { font-size: 0.94em; }
 .portrait span { font-size: clamp(10.5px, 3vw, 12px); padding: 20px 6px 6px; line-height: 1.3; }
+
+/* ---------- tema cyberpunk (13 Des 2026) ----------
+   Arahan Jax: tema cyberpunk; tampilan sebelumnya (slate lembut)
+   dibackup di ~/workspace/hsr-react-backup-2026-12-13/.
+   Dasar skill UI/UX Pro Max: gaya Cyberpunk UI + HUD/FUI —
+   neon cyan/magenta di latar gelap, sudut terpotong (chamfer),
+   chip HUD, Orbitron (judul) + Chakra Petch (isi).
+   Neon hanya aksen: permukaan tetap gelap pekat supaya nyaman,
+   teks HP tetap di atas latar solid, glow box-shadow statis
+   (tanpa animasi filter/per-frame). Kontras terukur di latar
+   #070a12: teks 17,9:1, muted 9,3:1, cyan 11,3:1, magenta 5,7:1. */
+:root {
+  --bg: #070a12;
+  --fg: #e6f6ff;
+  --card: #0d1420;
+  --card2: #14202f;
+  --muted: #9fb4c8;
+  --primary: #00d5ff;
+  --secondary: #7deeff;
+  --accent: #fcee0a;
+  --magenta: #ff2e88;
+  --magenta-light: #ff7ab8;
+  --border: #1e3a4a;
+  --gold: #fcee0a;
+  --green: #00ff9d;
+  --radius: 10px;
+  --chamfer: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  --chamfer-sm: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+body {
+  background:
+    radial-gradient(900px 480px at 12% -80px, rgba(0,213,255,0.13), transparent 60%),
+    radial-gradient(900px 520px at 92% -60px, rgba(255,46,136,0.11), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(125,238,255,0.025) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(125,238,255,0.025) 0 1px, transparent 1px 56px),
+    var(--bg);
+}
+h1, h2, h3, .brand, .cat-name, .timer, .tl-date, .u-when .d,
+.gacha-ribbon, .lc-heading, .sheet-head h2 {
+  font-family: "Orbitron", "Chakra Petch", sans-serif;
+  letter-spacing: 0.02em;
+}
+a { color: var(--secondary); }
+:focus-visible { outline-color: var(--accent); }
+::selection { background: var(--magenta); color: #fff; }
+
+/* kepala lengket HUD */
+.sticky-head {
+  background: rgba(7,10,18,0.9);
+  border-bottom: 1px solid rgba(0,213,255,0.45);
+  box-shadow: 0 1px 18px rgba(0,213,255,0.22);
+}
+.brand { text-transform: uppercase; }
+.brand span { color: var(--magenta); text-shadow: 0 0 12px rgba(255,46,136,0.8); }
+.search input {
+  background: rgba(13,20,32,0.95); border-color: var(--border);
+  border-radius: 4px; clip-path: var(--chamfer-sm);
+}
+.search input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,213,255,0.35), 0 0 16px rgba(0,213,255,0.35); }
+.cta {
+  background: var(--accent); color: #0a0a0a; border-radius: 4px;
+  clip-path: var(--chamfer-sm); text-transform: uppercase; letter-spacing: 0.04em;
+  box-shadow: 0 0 18px rgba(252,238,10,0.35);
+}
+.ghost {
+  border-color: var(--primary); color: var(--secondary); border-radius: 4px;
+  clip-path: var(--chamfer-sm); background: rgba(0,213,255,0.06);
+}
+.tabs a {
+  background: rgba(13,20,32,0.92); border: 1px solid var(--border);
+  border-radius: 4px; clip-path: var(--chamfer-sm);
+  text-transform: uppercase; letter-spacing: 0.05em; font-size: 13px;
+}
+.tabs a:hover { background: rgba(0,213,255,0.16); color: var(--secondary); }
+.tabs a.active {
+  background: var(--primary); color: #04121a; border-color: var(--primary);
+  box-shadow: 0 0 16px rgba(0,213,255,0.55);
+}
+.filters .chip {
+  background: rgba(13,20,32,0.92); border-radius: 4px; clip-path: var(--chamfer-sm);
+  text-transform: uppercase; letter-spacing: 0.04em; font-size: 13px;
+}
+.filters .chip.active {
+  background: var(--magenta); border-color: var(--magenta); color: #fff;
+  box-shadow: 0 0 16px rgba(255,46,136,0.55);
+}
+
+/* kartu & seksi: sudut terpotong + tepi neon tipis */
+.entry, .cat-card, .focus-item, .result-item {
+  border-radius: 6px; clip-path: var(--chamfer);
+  box-shadow: inset 0 0 0 1px rgba(0,213,255,0.14);
+}
+.entry:hover, .result-item:hover { border-color: rgba(0,213,255,0.6); }
+.cat-card:hover { border-color: var(--magenta); }
+.section-title {
+  text-transform: uppercase; border-bottom: none; position: relative;
+  padding-bottom: 12px;
+}
+.section-title::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: min(220px, 55%);
+  background: linear-gradient(90deg, var(--primary), var(--magenta), transparent);
+  box-shadow: 0 0 12px rgba(0,213,255,0.6);
+}
+.kicker { color: var(--primary); text-shadow: 0 0 10px rgba(0,213,255,0.55); }
+.kicker::before { content: "// "; color: var(--magenta); }
+.timer { color: var(--primary); text-shadow: 0 0 16px rgba(0,213,255,0.65); }
+.timer-inline { color: var(--accent); }
+.entry.flash { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgba(252,238,10,0.4); }
+.entry .note, .note { border-left-color: var(--magenta); border-radius: 4px; }
+.more-btn {
+  border-color: var(--primary); color: var(--secondary); border-radius: 4px;
+  clip-path: var(--chamfer-sm); text-transform: uppercase; letter-spacing: 0.04em; font-size: 13.5px;
+}
+.more-btn:hover { background: rgba(0,213,255,0.12); }
+
+/* badge & chip HUD */
+.badge { border-radius: 3px; clip-path: var(--chamfer-sm); text-transform: uppercase; letter-spacing: 0.05em; }
+.b-live { background: rgba(0,255,157,0.14); color: var(--green); box-shadow: inset 0 0 0 1px rgba(0,255,157,0.55); }
+.b-soon { background: rgba(255,46,136,0.16); color: var(--magenta-light); box-shadow: inset 0 0 0 1px rgba(255,46,136,0.6); }
+.b-next { background: rgba(0,213,255,0.13); color: var(--secondary); box-shadow: inset 0 0 0 1px rgba(0,213,255,0.5); }
+.b-done { background: rgba(159,180,200,0.12); color: #8fa3b8; }
+.b-new, .b-est { background: rgba(252,238,10,0.14); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(252,238,10,0.5); }
+.char-chip { border-radius: 4px; clip-path: var(--chamfer-sm); background: var(--card2); }
+.gacha-chip {
+  border-radius: 3px; clip-path: var(--chamfer-sm);
+  background: rgba(7,10,18,0.85);
+}
+.focus-tag {
+  background: rgba(255,46,136,0.16); color: var(--magenta-light);
+  border-radius: 3px; clip-path: var(--chamfer-sm);
+  box-shadow: inset 0 0 0 1px rgba(255,46,136,0.6);
+}
+.focus-item { border-left: 4px solid var(--magenta); background: linear-gradient(90deg, rgba(255,46,136,0.1), var(--card) 60%); }
+.focus-item:hover { border-color: rgba(255,46,136,0.65); border-left-color: var(--magenta); }
+.prio .num { background: var(--accent); color: #0a0a0a; border-radius: 4px; clip-path: var(--chamfer-sm); }
+.today .dot { background: var(--green); box-shadow: 0 0 10px rgba(0,255,157,0.8); border-radius: 2px; }
+.result-cat { color: var(--magenta-light); }
+.cat-count { color: var(--primary); }
+
+/* progres neon */
+.prog-track { background: rgba(0,213,255,0.14); border-radius: 2px; }
+.prog-fill {
+  background: linear-gradient(90deg, var(--primary), var(--magenta));
+  border-radius: 2px; box-shadow: 0 0 10px rgba(0,213,255,0.7);
+}
+
+/* kode redeem: hazard */
+.code-btn, .code {
+  border: 1px dashed rgba(252,238,10,0.8); background: rgba(252,238,10,0.07);
+  color: var(--accent); border-radius: 4px; clip-path: var(--chamfer-sm);
+}
+.code-btn:hover { background: rgba(252,238,10,0.16); }
+.hero-codes { border-radius: 6px; clip-path: var(--chamfer); background: rgba(13,20,32,0.92); }
+#toast {
+  background: #0d1420; border: 1px solid var(--primary); border-radius: 4px;
+  clip-path: var(--chamfer-sm); box-shadow: 0 0 22px rgba(0,213,255,0.45);
+}
+.skip-link { background: var(--accent); color: #0a0a0a; border-radius: 4px; }
+
+/* banner gacha cyberpunk */
+.hero-banner, .entry.gacha {
+  border-radius: 8px; clip-path: var(--chamfer);
+  border-color: rgba(0,213,255,0.4); background: #0b111d;
+  box-shadow: 0 0 0 1px rgba(0,213,255,0.18), 0 18px 44px rgba(0,0,0,0.55);
+}
+.hero-banner-shade {
+  background:
+    linear-gradient(0deg, rgba(4,7,14,0.95) 0%, rgba(4,7,14,0.4) 45%, rgba(4,7,14,0.06) 70%),
+    linear-gradient(90deg, rgba(4,7,14,0.93) 0%, rgba(4,7,14,0.62) 52%, rgba(4,7,14,0.12) 100%);
+}
+.hero-banner h1 { text-shadow: 2px 0 rgba(255,46,136,0.55), -2px 0 rgba(0,213,255,0.55), 0 2px 18px rgba(0,0,0,0.7); }
+.hero-banner .hero-codes { background: rgba(7,10,18,0.86); }
+.hero-banner .ghost { background: rgba(7,10,18,0.6); color: var(--secondary); border-color: var(--primary); }
+.hero-banner-credit { color: #8fa3b8; }
+.gacha-stars, .lc-stars { color: var(--accent); text-shadow: 0 0 12px rgba(252,238,10,0.75); }
+.gacha-shade {
+  background:
+    linear-gradient(0deg, rgba(4,7,14,0.96) 0%, rgba(4,7,14,0.55) 42%, rgba(4,7,14,0.04) 72%),
+    linear-gradient(90deg, rgba(4,7,14,0.55) 0%, rgba(4,7,14,0) 55%);
+}
+.gacha-art { background: #101a29; }
+.gacha-art-fallback { background: linear-gradient(135deg, #062a3a, var(--primary) 45%, var(--magenta)); }
+.gacha-ribbon {
+  color: #0a0a0a; background: linear-gradient(90deg, var(--accent), #ffd60a);
+  box-shadow: 0 0 18px rgba(252,238,10,0.5);
+}
+.gacha-title { text-shadow: 2px 0 rgba(255,46,136,0.45), -2px 0 rgba(0,213,255,0.45), 0 2px 16px rgba(0,0,0,0.75); }
+.gacha-count { color: var(--accent); }
+.gacha-body .reward .r {
+  background: rgba(252,238,10,0.1); border-color: rgba(252,238,10,0.55); color: var(--accent);
+  border-radius: 3px; clip-path: var(--chamfer-sm);
+}
+.portrait { border-radius: 5px; clip-path: var(--chamfer-sm); background: #101a29; }
+button.portrait:hover { border-color: var(--primary); }
+.portrait.active {
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 2px var(--magenta), 0 0 20px rgba(255,46,136,0.65);
+}
+.portrait.active span { background: linear-gradient(0deg, rgba(60,4,32,0.96), rgba(60,4,32,0)); }
+.portrait span { background: linear-gradient(0deg, rgba(4,7,14,0.95), rgba(4,7,14,0)); }
+.cat-art { background: #101a29; }
+.cat-art .cat-name { background: linear-gradient(0deg, rgba(4,7,14,0.95), rgba(4,7,14,0)); text-transform: uppercase; }
+.gacha-wide-art img { border-radius: 8px; clip-path: var(--chamfer); border-color: rgba(0,213,255,0.4); }
+.plate img, figure.thumb img, .hero-img img { border-radius: 6px; }
+
+/* Light Cone pendamping */
+.lc-heading { color: var(--accent); text-transform: uppercase; }
+.lc-card {
+  border-radius: 6px; clip-path: var(--chamfer-sm);
+  background: linear-gradient(120deg, rgba(0,213,255,0.12), rgba(13,20,32,0.95) 60%);
+  border-color: rgba(0,213,255,0.45);
+  box-shadow: inset 0 0 0 1px rgba(0,213,255,0.15);
+}
+.lc-card img { border-color: rgba(252,238,10,0.6); border-radius: 4px; }
+
+/* linimasa HUD */
+.tl { border-left-color: rgba(0,213,255,0.35); }
+.tl .dotp { background: var(--primary); border-color: var(--bg); border-radius: 2px; box-shadow: 0 0 10px rgba(0,213,255,0.8); }
+.tl li.soon .dotp { background: var(--magenta); box-shadow: 0 0 10px rgba(255,46,136,0.85); }
+.tl li.next .dotp { background: var(--accent); box-shadow: 0 0 10px rgba(252,238,10,0.85); }
+.tl-date { color: var(--primary); }
+.u-when .d { color: var(--accent); }
+
+/* panel redeem */
+.sheet-overlay { background: rgba(2,4,10,0.72); }
+.redeem-sheet {
+  background: linear-gradient(180deg, #101a29, #0a101c);
+  border-color: rgba(0,213,255,0.45); border-radius: 14px 14px 0 0;
+  box-shadow: 0 -6px 34px rgba(0,213,255,0.3);
+}
+@media (min-width: 720px) {
+  .redeem-sheet { border-radius: 14px; border-bottom-color: rgba(0,213,255,0.45); }
+}
+.sheet-close { border-radius: 4px; clip-path: var(--chamfer-sm); background: rgba(13,20,32,0.95); }
+.sheet-close:hover { border-color: var(--magenta); color: var(--magenta-light); }
+.sheet-code {
+  border: 1px dashed rgba(252,238,10,0.85); background: rgba(252,238,10,0.08);
+  color: var(--accent); border-radius: 5px; clip-path: var(--chamfer-sm);
+}
+button.sheet-code:hover { background: rgba(252,238,10,0.17); box-shadow: 0 0 18px rgba(252,238,10,0.35); }
+.paper-btn.primary { background: var(--accent); color: #0a0a0a; border-radius: 4px; clip-path: var(--chamfer-sm); }
+.paper-btn.ghost { border-color: var(--primary); color: var(--secondary); border-radius: 4px; clip-path: var(--chamfer-sm); }
+.footer { border-top-color: rgba(0,213,255,0.3); }
+
+/* scanline halus hanya di artwork hero desktop (statis, tanpa animasi) */
+@media (min-width: 761px) {
+  .hero-banner::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,213,255,0.05) 0 1px, transparent 1px 4px);
+  }
+  .hero-banner-content { position: relative; z-index: 1; }
+}
+
+/* HP: teks tetap di bawah artwork di atas latar solid cyberpunk */
+@media (max-width: 760px) {
+  .hero-banner { background: linear-gradient(180deg, #101a29, #0a101c); }
+  .gacha-head { background: #0b111d; }
+  .gacha-subtitle { color: var(--muted); }
+  .gacha-chip { background: var(--card2); }
+  .hero-banner h1 { text-shadow: 2px 0 rgba(255,46,136,0.5), -2px 0 rgba(0,213,255,0.5); }
+  .gacha-title { text-shadow: none; }
+}
