@@ -501,14 +501,26 @@ function srcSetFor(src) {
 }
 const ART_SIZES = '(max-width: 760px) calc(100vw - 32px), 1048px';
 const TILE_SIZES = '(max-width: 760px) calc(100vw - 32px), 520px';
+// Hanya gambar karakter ini yang punya varian -sm (360px) untuk
+// potret; tile Event/Endgame di HIRES hanya punya -lg. Memakai
+// HIRES di sini pernah membuat potret Yao Guang & Sparxie rusak
+// (404) karena varian -sm-nya belum dibuat.
+const HAS_SM = new Set([
+  'artwork-resmi-aeon-aha-karakter','splash-art-acheron','splash-art-dan-heng-imbibitor',
+  'splash-art-jing-yuan-bersama','splash-art-asta-di-observatorium','splash-art-lynx-berkemah-di',
+  'splash-art-yukong-di-atas','artwork-resmi-ellen-joe-dari','artwork-resmi-astra-yao-berbaring',
+  'splash-art-robin-di-dalam','splash-art-aventurine-duduk-di','key-visual-kolaborasi-hsr-zenless',
+  'map-baru-starfroster-taman-hiburan','artwork-resmi-silver-wolf-lv',
+  'artwork-yao-guang-dan-sparxie',
+]);
 function portraitSrcSet(src) {
   const m = (src || '').match(/^(images\/)(.+)\.webp$/);
-  if (!m || !HIRES.has(m[2])) return undefined;
+  if (!m || !HAS_SM.has(m[2])) return undefined;
   return `${m[1]}${m[2]}-sm.webp 360w, ${src} 800w`;
 }
 function thumbFor(src) {
   const m = (src || '').match(/^(images\/)(.+)\.webp$/);
-  return m && HIRES.has(m[2]) ? `${m[1]}${m[2]}-sm.webp` : src;
+  return m && HAS_SM.has(m[2]) ? `${m[1]}${m[2]}-sm.webp` : src;
 }
 
 function preload(src) {
