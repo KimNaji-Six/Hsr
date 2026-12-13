@@ -6,10 +6,16 @@ function pad(n) {
   return (n < 10 ? '0' : '') + n;
 }
 
+// Satu aturan label status untuk semua kartu (kritik 13 Des):
+// "Segera Berakhir" hanya bila tenggatnya ≤48 jam lagi, supaya kata
+// "segera" tetap berarti mendesak dan tidak kalah cepat dari kartu
+// lain yang masih "Sedang Berjalan".
+export const SOON_MS = 48 * 3600 * 1000;
+
 export function statusOf(startMs, endMs, now = Date.now()) {
   if (!Number.isNaN(endMs) && now >= endMs) return 'done';
   if (!Number.isNaN(startMs) && now < startMs) return 'next';
-  if (!Number.isNaN(endMs) && endMs - now <= 3 * 86400 * 1000) return 'soon';
+  if (!Number.isNaN(endMs) && endMs - now <= SOON_MS) return 'soon';
   return 'live';
 }
 
@@ -120,6 +126,21 @@ export function refreshDynamic(root) {
     el.className =
       el.className.replace(/\bb-(new|live|soon|next|est|done)\b/g, '').trim() + ` b-${st}`;
     el.textContent = label;
+  });
+
+  // Badge generik tanpa data-auto-status di kartu yang punya hitung
+  // mundur (mis. kartu "Empat Jam Pasir") mengikuti aturan yang sama
+  // dari jam akhir hitung mundurnya — tidak ada lagi label hardcoded
+  // "Segera Berakhir" untuk tenggat yang masih 9 hari.
+  root.querySelectorAll('[data-entry]').forEach((entry) => {
+    const badge = entry.querySelector('.badge:not([data-auto-status])');
+    const timer = entry.querySelector('[data-countdown]');
+    if (!badge || !timer) return;
+    if (!/^(Sedang Berjalan|Segera Berakhir|Akan Datang|Sudah Berakhir)$/.test(badge.textContent.trim())) return;
+    const st = statusOf(NaN, Date.parse(timer.getAttribute('data-countdown')), now);
+    badge.className =
+      badge.className.replace(/\bb-(new|live|soon|next|est|done)\b/g, '').trim() + ` b-${st}`;
+    badge.textContent = STATUS_LABEL[st];
   });
 
   root.querySelectorAll('.u-row[data-end]').forEach((r) => {

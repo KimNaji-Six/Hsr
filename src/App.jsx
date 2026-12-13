@@ -155,6 +155,13 @@ function cleanHtml(html) {
     .replace(/redeem di Bab 6/g, 'redeem di halaman Livestream & Kode')
     // class "chip" di isi adalah label karakter, bukan tombol filter.
     .replace(/class="chip"/g, 'class="char-chip"')
+    // Badge klaim ★5 gratis: tenggatnya 23 Des (masih berhari-hari),
+    // jadi warnanya bukan "segera berakhir" — aturan ≤48 jam berlaku
+    // sama di semua kartu; teks tenggatnya tetap persis.
+    .replace(
+      '<span class="badge b-soon">Klaim sebelum 23 Des 05:59 UTC+8</span>',
+      '<span class="badge b-live">Klaim sebelum 23 Des 05:59 UTC+8</span>',
+    )
     .replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" decoding="async" ');
 }
 
@@ -652,8 +659,14 @@ export default function App() {
   const [redeemOpen, setRedeemOpen] = useState(false);
   const [heroChar, setHeroChar] = useState(null);
   const [menuBurst, setMenuBurst] = useState(null);
+  // Header HP menyusut saat scroll ke bawah (kotak cari sembunyi,
+  // diganti tombol ikon cari) supaya tidak memakan seperlima layar.
+  const [headCompact, setHeadCompact] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const menuBurstTimer = useRef(null);
   const mainRef = useRef(null);
+  const tabsRef = useRef(null);
+  const searchInputRef = useRef(null);
   const toastTimer = useRef(null);
   const firstRoute = useRef(true);
 
@@ -677,11 +690,15 @@ export default function App() {
 
   // Indeks entri untuk pencarian global + filter status. Dibangun
   // sekali dari string HTML (DOMParser, tidak menempel ke halaman).
+  // Seksi prioritas + hitung-mundur tidak lagi dirender di Beranda
+  // (isinya duplikat Fokus Hari Ini + Tenggat Terdekat), jadi tidak
+  // diindeks supaya hasil pencarian tidak menunjuk entri yang hilang.
   const entryIndex = useMemo(() => {
     const parser = new DOMParser();
     const list = [];
     const byKey = {};
     for (const id of SECTION_IDS) {
+      if (id === 'prioritas' || id === 'hitung-mundur') continue;
       const sec = sections[id];
       if (!sec) continue;
       const doc = parser.parseFromString(sec.html, 'text/html');
@@ -833,6 +850,47 @@ export default function App() {
     menuBurstTimer.current = window.setTimeout(() => setMenuBurst(null), 720);
   };
 
+  // Klik menu apa pun = keluar dari mode pencarian (kritik #1):
+  // hasil pencarian tidak lagi menempel saat halaman sudah berpindah,
+  // termasuk klik menu halaman yang sama (hash tidak berubah).
+  const navClick = (menu) => (e) => {
+    spawnMenuBurst(e, menu);
+    setQuery('');
+    setSearchOpen(false);
+  };
+
+  // Header HP menyusut saat scroll ke bawah, kembali penuh di dekat
+  // atas. Listener pasif; state hanya berubah saat melewati ambang.
+  useEffect(() => {
+    let compact = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const next = compact ? y > 60 : y > 170;
+      if (next !== compact) {
+        compact = next;
+        setHeadCompact(next);
+        if (!next) setSearchOpen(false);
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Menu aktif otomatis digeser masuk layar di HP (kritik #7),
+  // tanpa menggeser halaman secara vertikal.
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    const active = tabs?.querySelector('a.active');
+    if (!tabs || !active) return;
+    const left = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
+    tabs.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
+    tabs.parentElement?.classList.toggle(
+      'at-end',
+      tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 4,
+    );
+  }, [route.page, searching]);
+
   const showToast = (msg) => {
     setToast(msg);
     clearTimeout(toastTimer.current);
@@ -855,6 +913,9 @@ export default function App() {
       }
       setRoute(r);
       setFilter('all');
+      // Navigasi apa pun (menu, tautan isi, tombol kembali) keluar
+      // dari mode pencarian.
+      setQuery('');
     };
     onHash();
     window.addEventListener('hashchange', onHash);
@@ -881,6 +942,20 @@ export default function App() {
         year: 'numeric',
       });
     }
+    // Baris tenggat Beranda diberi hitung mundur langsung (pengganti
+    // seksi "Empat Jam Pasir" yang digabung ke Tenggat Terdekat).
+    root.querySelectorAll('.u-row[data-end]').forEach((row) => {
+      if (row.querySelector('.u-count')) return;
+      const body = row.querySelector('.u-body');
+      if (!body) return;
+      const count = document.createElement('div');
+      count.className = 'u-count';
+      count.innerHTML =
+        'Berakhir dalam <b class="timer-inline" data-countdown="' +
+        row.getAttribute('data-end') +
+        '">—</b>';
+      body.appendChild(count);
+    });
     refreshDynamic(root);
     injectProgress(root);
     // Chip karakter: warnai menurut elemen yang tertulis di isi
@@ -919,7 +994,10 @@ export default function App() {
     };
   }, []);
 
-  // Filter status di dalam halaman kategori.
+  // Filter status di dalam halaman kategori. Judul bagian (dan
+  // artwork pembukanya) yang tidak punya kartu cocok ikut
+  // disembunyikan — tidak ada lagi judul yatim dengan area kosong
+  // besar (kritik #2).
   useEffect(() => {
     const root = mainRef.current;
     if (!root || searching) return;
@@ -927,6 +1005,46 @@ export default function App() {
       const item = entryIndex.byKey[el.getAttribute('data-key')];
       const show = filter === 'all' || (item && item.status === filter);
       el.classList.toggle('hidden-entry', !show);
+    });
+    const visible = (el) => !el.classList.contains('hidden-entry');
+    // Seksi gaya banner: kelompok = judul/artwork + entri sesudahnya
+    // sampai judul berikutnya.
+    root.querySelectorAll('.gacha-section').forEach((sec) => {
+      const sectionVisible = [...sec.querySelectorAll('[data-entry]')].some(visible);
+      let group = [];
+      const flush = () => {
+        const entries = group.flatMap((n) =>
+          n.matches('[data-entry]') ? [n] : [...n.querySelectorAll('[data-entry]')],
+        );
+        const hide =
+          (entries.length > 0 && !entries.some(visible)) ||
+          (filter !== 'all' && !sectionVisible);
+        group.forEach((n) => {
+          if (!n.matches('[data-entry]')) n.classList.toggle('hidden-entry', hide);
+          if (n.classList.contains('tile-grid')) n.classList.toggle('hidden-entry', hide);
+        });
+        group = [];
+      };
+      [...sec.children].forEach((node) => {
+        // Judul baru memulai kelompok hanya bila kelompok berjalan
+        // sudah punya entri (judul + catatan pembuka berurutan tetap
+        // satu kelompok dengan entri sesudahnya).
+        const groupHasEntry = group.some(
+          (n) => n.matches('[data-entry]') || n.querySelector('[data-entry]'),
+        );
+        if (node.classList.contains('gacha-intro') && groupHasEntry) flush();
+        group.push(node);
+      });
+      flush();
+    });
+    // Seksi isi biasa (linimasa): judul seksi disembunyikan bila
+    // seluruh entrinya tersaring; seksi tanpa entri (penutup) tetap.
+    root.querySelectorAll('.section:not(.gacha-section)').forEach((sec) => {
+      const entries = [...sec.querySelectorAll('[data-entry]')];
+      if (!entries.length) return;
+      const hide = !entries.some(visible);
+      sec.querySelector('.section-title')?.classList.toggle('hidden-entry', hide);
+      sec.classList.toggle('section-filtered-empty', hide);
     });
   }, [filter, route, searching, entryIndex]);
 
@@ -1177,23 +1295,37 @@ export default function App() {
       <a className="skip-link" href="#konten">
         Lewati ke konten
       </a>
-      <div className="sticky-head">
+      <div className={`sticky-head${headCompact && !searchOpen && !searching ? ' head-compact' : ''}`}>
         <header className="topbar">
           <a
             className="brand menu-pop"
             href="#/"
             style={{ '--menu-accent': HOME_MENU.accent }}
-            onClick={(e) => spawnMenuBurst(e, HOME_MENU)}
+            onClick={navClick(HOME_MENU)}
           >
             <MenuIcon name="home" />
             <span className="brand-text">HSR <span>{meta.version}</span></span>
           </a>
+          <button
+            type="button"
+            className="search-toggle menu-pop"
+            style={{ '--menu-accent': '#00d5ff' }}
+            aria-label="Buka pencarian"
+            onClick={() => {
+              setSearchOpen(true);
+              setTimeout(() => searchInputRef.current?.focus(), 60);
+            }}
+          >
+            <MenuIcon name="search" />
+          </button>
           <div className="search">
             <MenuIcon name="search" />
             <input
+              ref={searchInputRef}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onBlur={() => { if (!query) setSearchOpen(false); }}
               placeholder="Cari banner, event, karakter…"
               aria-label="Cari informasi"
             />
@@ -1210,13 +1342,25 @@ export default function App() {
             <span className="menu-spark" aria-hidden="true">✦</span>
           </button>
         </header>
-        <nav className="tabs" aria-label="Halaman">
+        <div className="scroll-row-wrap tabs-wrap">
+        <nav
+          className="tabs"
+          aria-label="Halaman"
+          ref={tabsRef}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            el.parentElement.classList.toggle(
+              'at-end',
+              el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+            );
+          }}
+        >
           <a
             href="#/"
             className={`menu-pop${route.page === '' && !searching ? ' active' : ''}`}
             style={{ '--menu-accent': HOME_MENU.accent }}
             aria-current={route.page === '' && !searching ? 'page' : undefined}
-            onClick={(e) => spawnMenuBurst(e, HOME_MENU)}
+            onClick={navClick(HOME_MENU)}
           >
             <MenuIcon name={HOME_MENU.icon} />
             <span>Beranda</span>
@@ -1229,7 +1373,7 @@ export default function App() {
               className={`menu-pop${route.page === p.route && !searching ? ' active' : ''}`}
               style={{ '--menu-accent': p.accent }}
               aria-current={route.page === p.route && !searching ? 'page' : undefined}
-              onClick={(e) => spawnMenuBurst(e, p)}
+              onClick={navClick(p)}
             >
               <MenuIcon name={p.icon} />
               <span>{p.label}</span>
@@ -1237,6 +1381,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        </div>
       </div>
 
       <main id="konten" ref={mainRef} onClick={onMainClick}>
@@ -1246,11 +1391,29 @@ export default function App() {
             <h2 className="section-title">
               Hasil pencarian “{query.trim()}” ({results.length})
             </h2>
-            {results.length === 0 ? (
+            {results.length === 0 && (
               <p className="no-result">
-                Tidak ada yang cocok. Coba kata kunci lain.
+                Tidak ada yang cocok untuk “{query.trim()}”. Coba salah satu
+                kata kunci ini:
               </p>
-            ) : (
+            )}
+            <div className="search-suggest" aria-label="Saran kata kunci">
+              {['Aha', 'Ellen', 'Kode redeem', 'Memory of Chaos', 'Event', 'Light Cone', 'Aventurine']
+                .filter((s) => s.toLowerCase() !== query.trim().toLowerCase())
+                .map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className="suggest-chip menu-pop"
+                    style={{ '--menu-accent': '#00d5ff' }}
+                    onClick={() => setQuery(s)}
+                  >
+                    <span className="menu-spark" aria-hidden="true">✦</span>
+                    <span>{s}</span>
+                  </button>
+                ))}
+            </div>
+            {results.length > 0 && (
               <div className="result-list">
                 {results.map((item) => (
                   <button
@@ -1373,7 +1536,7 @@ export default function App() {
                     className="cta big menu-pop"
                     href="#/banner"
                     style={{ '--menu-accent': '#ff2e88' }}
-                    onClick={(e) => spawnMenuBurst(e, PAGES.find((p) => p.route === 'banner'))}
+                    onClick={navClick(PAGES.find((p) => p.route === 'banner'))}
                   >
                     <MenuIcon name="ticket" />
                     <span>Lihat banner</span>
@@ -1455,9 +1618,11 @@ export default function App() {
               )}
             </section>
 
-            {renderSection('prioritas')}
-            {renderSection('hitung-mundur')}
-            {renderSection('mendesak')}
+            {/* Prioritas + Empat Jam Pasir digabung ke Fokus Hari Ini
+                dan Tenggat Terdekat di atas (kritik #15: Beranda
+                berulang). Baris tenggat kini membawa hitung mundur
+                langsung, jadi tidak ada info yang hilang. */}
+            {renderSection('mendesak', 'Tenggat Terdekat')}
 
             <section className="section">
               <h2 className="section-title">Jelajahi Kategori</h2>
@@ -1468,7 +1633,7 @@ export default function App() {
                     className="cat-card menu-pop"
                     href={`#/${p.route}`}
                     style={{ '--menu-accent': p.accent }}
-                    onClick={(e) => spawnMenuBurst(e, p)}
+                    onClick={navClick(p)}
                   >
                     <span className="cat-art">
                       <img src={p.art} alt="" loading="lazy" decoding="async" />
@@ -1487,29 +1652,65 @@ export default function App() {
         ) : (
           <>
             <div className="page-head">
-              <p className="kicker">Honkai: Star Rail · Versi {meta.version}</p>
+              <p className="kicker">
+                {route.page === 'versi-4-8'
+                  ? 'Honkai: Star Rail · Versi 4.8 · Kolaborasi ZZZ'
+                  : `Honkai: Star Rail · Versi ${meta.version}`}
+              </p>
               <h1 className="page-title">{currentPage.label}</h1>
               <p className="lede">{currentPage.desc}</p>
-              <div className="filters" role="group" aria-label="Filter status">
-                {FILTERS.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    className={filter === f.id ? 'chip active menu-pop' : 'chip menu-pop'}
-                    style={{ '--menu-accent': ['#00d5ff', '#00ff9d', '#ff2e88', '#fcee0a', '#9fb4c8'][FILTERS.findIndex((x) => x.id === f.id)] }}
-                    onClick={() => setFilter(f.id)}
+              {/* Halaman Versi 4.8 isinya semua akan datang, filter
+                  status di sana tidak berguna (kritik #5). */}
+              {route.page !== 'versi-4-8' && (
+                <div className="scroll-row-wrap filters-wrap">
+                  <div
+                    className="filters"
+                    role="group"
+                    aria-label="Filter status"
+                    onScroll={(e) => {
+                      const el = e.currentTarget;
+                      el.parentElement.classList.toggle(
+                        'at-end',
+                        el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+                      );
+                    }}
                   >
-                    <span className="menu-spark" aria-hidden="true">✦</span>
-                    <span>{f.label}</span>
-                  </button>
-                ))}
-              </div>
-              {visibleCount !== null && (
+                    {FILTERS.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        className={filter === f.id ? 'chip active menu-pop' : 'chip menu-pop'}
+                        style={{ '--menu-accent': ['#00d5ff', '#00ff9d', '#ff2e88', '#fcee0a', '#9fb4c8'][FILTERS.findIndex((x) => x.id === f.id)] }}
+                        onClick={() => setFilter(f.id)}
+                      >
+                        <span className="menu-spark" aria-hidden="true">✦</span>
+                        <span>{f.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {visibleCount !== null && visibleCount > 0 && (
                 <p className="filter-note">
-                  {visibleCount === 0
-                    ? 'Tidak ada entri dengan status itu di halaman ini.'
-                    : `Menampilkan ${visibleCount} entri berstatus itu.`}
+                  Menampilkan {visibleCount} entri berstatus itu.
                 </p>
+              )}
+              {visibleCount === 0 && (
+                <div className="filter-empty" role="status">
+                  <p>
+                    Tidak ada entri berstatus “
+                    {FILTERS.find((f) => f.id === filter)?.label}” di halaman
+                    ini.
+                  </p>
+                  <button
+                    type="button"
+                    className="cta menu-pop"
+                    style={{ '--menu-accent': '#fcee0a' }}
+                    onClick={() => setFilter('all')}
+                  >
+                    <span>Tampilkan semua</span>
+                  </button>
+                </div>
               )}
             </div>
             {currentPage.sections.map((id) =>
@@ -1522,7 +1723,7 @@ export default function App() {
                 className="ghost menu-pop"
                 href="#/"
                 style={{ '--menu-accent': HOME_MENU.accent }}
-                onClick={(e) => spawnMenuBurst(e, HOME_MENU)}
+                onClick={navClick(HOME_MENU)}
               >
                 <MenuIcon name="home" />
                 <span>← Beranda</span>
@@ -1535,7 +1736,7 @@ export default function App() {
                     className="ghost menu-pop"
                     href={`#/${p.route}`}
                     style={{ '--menu-accent': p.accent }}
-                    onClick={(e) => spawnMenuBurst(e, p)}
+                    onClick={navClick(p)}
                   >
                     <MenuIcon name={p.icon} />
                     <span>{p.label} →</span>

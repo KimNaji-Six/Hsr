@@ -1460,3 +1460,167 @@ main { position: relative; z-index: 1; }
 
 /* kredit hero dan teks kecil lain yang ikut redup */
 .hero-banner-credit { color: #b9cbdd; }
+
+/* ---------- perbaikan kritik 15 poin (13 Des 2026) ----------
+   Urutan: pencarian/filter/eyebrow, aturan status, HP (header,
+   petunjuk geser, target sentuh, info mendesak, potret, tanggal),
+   desktop/visual (label, dekorasi, hero, Beranda ringkas). */
+
+/* target sentuh minimal 44px di semua kontrol utama (kritik #8);
+   tab/filter/redeem/pencarian sudah 44px, brand yang belum. */
+.brand { min-height: 44px; }
+.tabs a, .filters .chip, .cta, .ghost, .search input { min-height: 44px; }
+.search-toggle { display: none; }
+
+/* petunjuk baris bisa digeser: pudar + panah di tepi kanan,
+   hilang saat sudah digeser sampai ujung (kritik #7) */
+.scroll-row-wrap { position: relative; }
+@media (max-width: 760px) {
+  .scroll-row-wrap::after {
+    content: "›"; position: absolute; right: 2px; top: 50%;
+    translate: 0 -54%; z-index: 2; pointer-events: none;
+    font-size: 22px; font-weight: 800; line-height: 1;
+    color: var(--accent); text-shadow: 0 0 10px rgba(252,238,10,0.8);
+    padding: 6px 2px 8px 22px;
+    background: linear-gradient(90deg, transparent, rgba(7,10,18,0.92) 62%);
+    transition: opacity 0.18s ease;
+  }
+  .scroll-row-wrap.at-end::after { opacity: 0; }
+  .filters-wrap { margin: 4px 0 8px; }
+  .filters-wrap .filters { margin: 0; }
+}
+
+/* header HP menyusut saat scroll ke bawah (kritik #6): kotak cari
+   sembunyi, diganti tombol ikon cari 44px di bilah atas */
+@media (max-width: 760px) {
+  .head-compact .search { display: none; }
+  .head-compact .search-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex: none; margin-left: auto;
+    background: rgba(13,20,32,0.95); border: 1px solid var(--border);
+    border-radius: 4px; clip-path: var(--chamfer-sm); color: var(--primary);
+  }
+  .head-compact .topbar { flex-wrap: nowrap; }
+}
+
+/* info mendesak naik ke layar pertama HP (kritik #9): artwork hero
+   lebih pendek, kode redeem tepat sesudah chip, sebelum potret */
+@media (max-width: 760px) {
+  .hero-banner-art { aspect-ratio: 16 / 8.6; object-position: 62% 16%; }
+  .hero-banner-content { display: flex; flex-direction: column; }
+  .hero-banner-content .kicker { order: 1; }
+  .hero-banner-content .gacha-stars { order: 2; }
+  .hero-banner-content h1 { order: 3; }
+  .hero-banner-content .hero-banner-sub { order: 4; }
+  .hero-banner-content .gacha-chips { order: 5; margin-bottom: 12px; }
+  .hero-banner-content .hero-codes { order: 6; margin-bottom: 12px; }
+  .hero-banner-content .hero-actions { order: 7; margin-bottom: 14px; }
+  .hero-banner-content .hero-portraits { order: 8; }
+  .hero-banner-content .lede { order: 9; }
+  .hero-banner-content .version-prog { order: 10; }
+  .hero-banner-content .lc-block { order: 11; }
+  .hero-banner-content .hero-banner-credit { order: 12; }
+}
+
+/* potret karakter HP tidak pernah 3+1 yatim (kritik #10): 4 potret
+   selalu sebaris rata, 3 potret sebaris rata — hero tidak memanjang
+   seperti grid 2x2, yang bertabrakan dengan kritik #9 */
+@media (max-width: 760px) {
+  .portrait-row:has(> .portrait:nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
+  .portrait-row:has(> .portrait:nth-child(3)):not(:has(> .portrait:nth-child(4))) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* tanggal tenggat satu baris + jam lebih besar (kritik #11) */
+.u-when .d { white-space: nowrap; }
+.u-when .t { font-size: 13px; color: #b9cbdd; }
+.u-count { margin-top: 5px; font-size: 14px; font-weight: 700; color: var(--secondary); }
+@media (max-width: 760px) {
+  .u-row { grid-template-columns: minmax(74px, 21%) minmax(0, 1fr); }
+  .u-when .d { font-size: clamp(13px, 3.8vw, 15.5px); }
+}
+/* kartu kategori Linimasa tidak yatim (kritik #11) */
+@media (min-width: 761px) {
+  .cat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .cat-card:last-child { grid-column: span 2; }
+}
+
+/* filter kosong: pesan jelas + tombol tampilkan semua (kritik #2) */
+.filter-empty {
+  display: grid; gap: 12px; justify-items: start;
+  padding: 18px; margin: 6px 0 4px;
+  background: rgba(13,20,32,0.92); border: 1px dashed rgba(0,213,255,0.55);
+  clip-path: var(--chamfer);
+}
+.filter-empty p { margin: 0; color: var(--fg); font-weight: 600; }
+.section-filtered-empty { padding-top: 0; padding-bottom: 0; }
+
+/* saran kata kunci pencarian (kritik #15) */
+.search-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+.suggest-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 8px 16px;
+  background: rgba(13,20,32,0.92); border: 1px solid var(--border);
+  border-radius: 4px; clip-path: var(--chamfer-sm);
+  color: var(--fg); font-weight: 700;
+}
+.suggest-chip:hover { border-color: var(--primary); color: var(--secondary); }
+
+/* teks kecil desktop lebih terang (kritik #12): footer dan
+   keterangan naik dari muted 9,3:1 ke 11,9:1 di latar */
+.footer { color: #b9cbdd; }
+.gacha-note, .plate figcaption, .plate-note, .hero-img figcaption { color: #b9cbdd; }
+
+/* hero desktop: lapisan gelap lebih kuat di belakang teks dan
+   wajah karakter digeser ke kanan, tidak tertutup blok teks
+   (kritik #14) */
+@media (min-width: 761px) {
+  .hero-banner-art { object-position: 84% 22%; }
+  .hero-banner-shade {
+    background:
+      linear-gradient(0deg, rgba(4,7,14,0.96) 0%, rgba(4,7,14,0.45) 48%, rgba(4,7,14,0.08) 74%),
+      linear-gradient(90deg, rgba(4,7,14,0.97) 0%, rgba(4,7,14,0.88) 42%, rgba(4,7,14,0.38) 68%, rgba(4,7,14,0.06) 100%);
+  }
+  .hero-banner-sub { text-shadow: 0 2px 14px rgba(0,0,0,0.9); }
+  .hero-banner .lede { color: #dbe7f3; text-shadow: 0 1px 10px rgba(0,0,0,0.85); }
+}
+
+/* dekorasi samping tidak terpotong / tidak menimpa menu dan konten
+   (kritik #13): stiker besar hanya utuh di margin lebar ≥1500px;
+   di bawah itu mengecil masuk margin, caption disembunyikan
+   supaya tidak ada label terpotong */
+.sticker-mini-aha { top: 22%; }
+@media (max-width: 1499px) {
+  .sticker { width: 88px; opacity: 0.62; }
+  .sticker figcaption { display: none; }
+  .sticker-pompom { left: 6px; top: 27%; }
+  .sticker-bangboo { right: 6px; }
+  .sticker-mini { width: 60px; opacity: 0.5; }
+  .sticker-mini-aha { right: 8px; }
+  .sticker-mini-pom { left: 8px; }
+  .sticker-mini-eous { right: 8px; }
+  .sticker-mini-pom2 { left: 8px; width: 52px; }
+}
+@media (max-width: 1099px) {
+  .sticker { width: 76px; opacity: 0.4; }
+  .sticker-pompom { left: -28px; }
+  .sticker-bangboo { right: -28px; }
+  .sticker-mini { width: 54px; opacity: 0.36; }
+  .sticker-mini-aha { right: -16px; }
+  .sticker-mini-pom { left: -16px; }
+  .sticker-mini-eous { right: -18px; }
+  .sticker-mini-pom2 { left: -14px; width: 46px; }
+}
+@media (max-width: 760px) {
+  .sticker { width: 84px; opacity: 0.36; }
+  .sticker-pompom { left: -22px; top: 30%; }
+  .sticker-bangboo { right: -22px; }
+  .sticker-mini { width: 56px; opacity: 0.3; }
+  .sticker-mini-aha { right: -16px; top: 24%; }
+  .sticker-mini-pom { left: -16px; }
+  .sticker-mini-eous { right: -18px; }
+  .sticker-mini-pom2 { left: -14px; width: 48px; opacity: 0.26; }
+}
