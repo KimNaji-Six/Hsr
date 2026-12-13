@@ -1787,3 +1787,63 @@ main { position: relative; z-index: 1; }
   .version-prog { margin-bottom: 12px; }
   .hero-banner .lc-block { margin-top: 10px; }
 }
+
+/* ---------- judul tidak menutupi pita/badge (13 Des, "semuanya") ----------
+   Akar masalah (tangkapan layar Jax, tile Endgame desktop):
+   .gacha-art tingginya tetap (tile 240px), baris pita+badge
+   absolut di atas, kepala judul absolut di bawah — judul 4 baris
+   (Apocalyptic Shadow, Memory of Chaos) tumbuh ke atas menutupi
+   pita ENDGAME dan badge status (gap terukur -9px di 1280-1920px).
+   Perbaikan akarnya, berlaku semua kartu banner/tile di semua
+   halaman: baris atas dan kepala judul mengalir (flex kolom) di
+   dalam artwork, artwork memanjang mengikuti isi (min-height,
+   bukan height tetap), gambar+gradasi tetap absolut menutup
+   seluruhnya. Judul sepanjang apa pun mendorong artwork lebih
+   tinggi, tidak pernah menabrak baris atas; jarak minimum
+   baris atas ke judul = padding kepala. Di HP tata letak lama
+   dipertahankan (artwork pita atas, teks di bawahnya latar
+   solid) karena di sana judul memang tidak bisa menutupi. */
+@media (min-width: 761px) {
+  .gacha-art { display: flex; flex-direction: column; }
+  .gacha-banner .gacha-art { height: auto; min-height: clamp(300px, 46vw, 440px); }
+  .gacha-tile .gacha-art { height: auto; min-height: clamp(210px, 34vw, 260px); }
+  .gacha-top {
+    position: relative; top: auto; left: auto; right: auto;
+    padding: 14px 14px 0;
+  }
+  .gacha-head {
+    position: relative; left: auto; right: auto; bottom: auto;
+    margin-top: auto;
+  }
+  /* teks kecil bawaan artwork di tepi atas (mis. nama mode
+     "Apocalyptic Shadow") diredupkan gradasi atas supaya tidak
+     bertabrakan dengan pita/badge di baris atas. */
+  .gacha-shade {
+    background:
+      linear-gradient(180deg, rgba(4,7,14,0.62) 0%, rgba(4,7,14,0) 96px),
+      linear-gradient(0deg, rgba(4,7,14,0.96) 0%, rgba(4,7,14,0.55) 42%, rgba(4,7,14,0.04) 72%),
+      linear-gradient(90deg, rgba(4,7,14,0.55) 0%, rgba(4,7,14,0) 55%);
+  }
+}
+@media (min-width: 820px) {
+  .gacha-tile .gacha-art { min-height: 240px; }
+}
+
+/* pola yang sama di kartu kategori dan potret karakter: nama/label
+   mengalir di bawah artwork (flex), bukan absolut menempel bawah,
+   jadi label panjang memanjangkan kartu, tidak meluber ke atas
+   menutupi judul bagian / keluar kartu. Terukur sebelum: nama
+   "Banner / Warp" di kartu kategori hasil pencarian HP menimpa
+   judul "Jelajahi kategori" 6-8px. */
+.cat-art { display: flex; align-items: flex-end; width: 100%; min-width: 0; }
+.cat-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cat-art .cat-name {
+  position: relative; left: auto; right: auto; bottom: auto; width: 100%;
+  min-width: 0; overflow-wrap: break-word;
+}
+.portrait { display: flex; align-items: flex-end; aspect-ratio: 3 / 4; width: 100%; min-width: 0; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait span {
+  position: relative; left: auto; right: auto; bottom: auto; width: 100%;
+  min-width: 0;
+}

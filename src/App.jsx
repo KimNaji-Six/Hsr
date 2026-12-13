@@ -7,6 +7,7 @@ import {
   injectProgress,
   fmtRemaining,
   progressOf,
+  WINDOW_MS,
 } from './lib/dynamic.js';
 
 // Dashboard info HSR multi-halaman — desain skill UI/UX Pro Max
@@ -161,12 +162,17 @@ function cleanHtml(html) {
     )
     // class "chip" di isi adalah label karakter, bukan tombol filter.
     .replace(/class="chip"/g, 'class="char-chip"')
-    // Badge klaim ★5 gratis: tenggatnya 23 Des (masih berhari-hari),
-    // jadi warnanya bukan "segera berakhir" — aturan ≤48 jam berlaku
-    // sama di semua kartu; teks tenggatnya tetap persis.
+    // Badge klaim ★5 gratis mengikuti aturan 7 hari yang sama:
+    // "segera berakhir" hanya mulai 7 hari sebelum 23 Des 05:59
+    // UTC+8; sebelum itu "sedang berjalan", sesudahnya berakhir.
+    // Teks tenggatnya tetap persis.
     .replace(
       '<span class="badge b-soon">Klaim sebelum 23 Des 05:59 UTC+8</span>',
-      '<span class="badge b-live">Klaim sebelum 23 Des 05:59 UTC+8</span>',
+      () => {
+        const end = Date.parse('2026-12-23T05:59:00+08:00');
+        const cls = Date.now() >= end ? 'b-done' : end - Date.now() <= WINDOW_MS ? 'b-soon' : 'b-live';
+        return `<span class="badge ${cls}">Klaim sebelum 23 Des 05:59 UTC+8</span>`;
+      },
     )
     .replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" decoding="async" ');
 }
@@ -786,7 +792,7 @@ export default function App() {
   // double-drop yang sedang jalan. Tanpa fakta game baru.
   const focus = useMemo(() => {
     const now = Date.now();
-    const horizon = now + 7 * 86400 * 1000;
+    const horizon = now + WINDOW_MS;
     const codesEnd = Date.parse(meta.codesExpire);
     const seen = new Set();
     const items = [];

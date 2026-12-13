@@ -6,11 +6,15 @@ function pad(n) {
   return (n < 10 ? '0' : '') + n;
 }
 
-// Satu aturan label status untuk semua kartu (kritik 13 Des):
-// "Segera Berakhir" hanya bila tenggatnya ≤48 jam lagi, supaya kata
-// "segera" tetap berarti mendesak dan tidak kalah cepat dari kartu
-// lain yang masih "Sedang Berjalan".
-export const SOON_MS = 48 * 3600 * 1000;
+// Satu aturan label status untuk semua kartu, chip filter menu, dan
+// panel Fokus/tenggat (arahan Jax 13 Des 2026, menggantikan ambang
+// ≤48 jam dari kritik kemarin): "Segera Berakhir" berlaku mulai
+// 7 hari sebelum berakhir, "Akan Datang" mulai 7 hari sebelum
+// mulai/ganti. Item yang berakhir >7 hari lagi tetap "Sedang
+// Berjalan"; item yang belum mulai tetap "Akan Datang" dan masuk
+// filter/panel begitu awalnya masuk jendela 7 hari ini.
+export const WINDOW_MS = 7 * 24 * 3600 * 1000;
+export const SOON_MS = WINDOW_MS;
 
 export function statusOf(startMs, endMs, now = Date.now()) {
   if (!Number.isNaN(endMs) && now >= endMs) return 'done';
