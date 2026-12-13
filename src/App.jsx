@@ -457,17 +457,20 @@ const LC = {
 const CHARACTERS = {
   aha: { name: 'Aeon ★ Aha', star: '★★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Elation', art: 'images/artwork-resmi-aeon-aha-karakter.webp', pos: 'center 30%', lc: LC.echo },
   asta: { name: 'Asta', star: '★★★★', elem: 'fire', elemLabel: 'Fire', pathLabel: 'Harmony', art: 'images/splash-art-asta-di-observatorium.webp', pos: 'center 22%' },
-  lynx: { name: 'Lynx', star: '★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Abundance', art: 'images/splash-art-lynx-berkemah-di.webp', pos: 'center 25%' },
+  lynx: { name: 'Lynx', star: '★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Abundance', art: 'images/splash-art-lynx-berkemah-di.webp', pos: '42% 25%' },
   yukong: { name: 'Yukong', star: '★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Harmony', art: 'images/splash-art-yukong-di-atas.webp', pos: 'center 20%' },
   acheron: { name: 'Acheron', star: '★★★★★', elem: 'lightning', elemLabel: 'Lightning', pathLabel: 'Nihility', art: 'images/splash-art-acheron.webp', pos: 'center 20%', lc: LC.along },
   'imbibitor lunae': { name: 'Dan Heng • Imbibitor Lunae', star: '★★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Destruction', art: 'images/splash-art-dan-heng-imbibitor.webp', pos: 'center 18%', lc: LC.brighter },
   'jing yuan': { name: 'Jing Yuan', star: '★★★★★', elem: 'lightning', elemLabel: 'Lightning', pathLabel: 'Erudition', art: 'images/splash-art-jing-yuan-bersama.webp', pos: 'center 20%', lc: LC.dawn },
-  'ellen joe': { name: 'Ellen Joe', star: '★★★★★', elem: 'ice', elemLabel: 'Ice', pathLabel: 'Destruction', art: 'images/artwork-resmi-ellen-joe-dari.webp', pos: 'center 28%', lc: LC.noshifts },
+  'ellen joe': { name: 'Ellen Joe', star: '★★★★★', elem: 'ice', elemLabel: 'Ice', pathLabel: 'Destruction', art: 'images/artwork-resmi-ellen-joe-dari.webp', pos: '68% 28%', lc: LC.noshifts },
   'astra yao': { name: 'Astra Yao', star: '★★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Harmony', art: 'images/artwork-resmi-astra-yao-berbaring.webp', pos: 'center 30%', lc: LC.shine },
   robin: { name: 'Robin • Summeretto', star: '★★★★★', elem: 'physical', elemLabel: 'Physical', pathLabel: 'Harmony', art: 'images/splash-art-robin-di-dalam.webp', pos: 'center 25%', lc: LC.rise },
-  aventurine: { name: 'Aventurine • Waveflair', star: '★★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Preservation', art: 'images/splash-art-aventurine-duduk-di.webp', pos: 'center 25%', lc: LC.summer },
+  aventurine: { name: 'Aventurine • Waveflair', star: '★★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Preservation', art: 'images/splash-art-aventurine-duduk-di.webp', pos: '62% 25%', lc: LC.summer },
   'silver wolf': { name: 'Silver Wolf LV.999', star: '★★★★★', art: 'images/artwork-resmi-silver-wolf-lv.webp', pos: 'center 30%' },
-  sparxie: { name: 'Yao Guang & Sparxie', star: '★★★★★', art: 'images/artwork-yao-guang-dan-sparxie.webp', pos: 'center 30%' },
+  // wide: artwork duo landscape dua panel — potretnya kotak lebar
+  // (lihat .portrait-wide), bukan kotak tegak 3/4 yang memotong
+  // kedua karakter kiri-kanan (keluhan Jax 13 Des 22:19).
+  sparxie: { name: 'Yao Guang & Sparxie', star: '★★★★★', art: 'images/artwork-yao-guang-dan-sparxie.webp', pos: 'center 30%', wide: true },
 };
 function charOf(text) {
   const t = (text || '').toLowerCase();
@@ -709,7 +712,7 @@ function GachaEntry({ entry, sectionId, variant }) {
               <button
                 key={ch.name}
                 type="button"
-                className={`portrait${active?.name === ch.name ? ' active' : ''}`}
+                className={`portrait${ch.wide ? ' portrait-wide' : ''}${active?.name === ch.name ? ' active' : ''}`}
                 title={ch.caption}
                 aria-pressed={active?.name === ch.name}
                 aria-label={`Tampilkan ${ch.name} di banner`}
@@ -718,7 +721,7 @@ function GachaEntry({ entry, sectionId, variant }) {
                 onFocus={() => preload(ch.art)}
                 onTouchStart={() => preload(ch.art)}
               >
-                <img src={thumbFor(ch.art)} srcSet={portraitSrcSet(ch.art)} sizes="360px" alt="" loading="lazy" decoding="async" style={ch.pos ? { objectPosition: ch.pos } : undefined} />
+                <img src={thumbFor(ch.art)} srcSet={portraitSrcSet(ch.art)} sizes={ch.wide ? '(max-width: 760px) calc(100vw - 68px), 360px' : '360px'} alt="" loading="lazy" decoding="async" style={ch.pos ? { objectPosition: ch.pos } : undefined} />
                 <span>{ch.caption}</span>
               </button>
             ))}

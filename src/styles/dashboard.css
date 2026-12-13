@@ -1973,3 +1973,37 @@ main { position: relative; z-index: 1; }
   .portrait:active { transform: none; }
 }
 .deco figcaption { font-size: 7.5px; letter-spacing: 0.08em; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- potret duo landscape tidak terpotong (13 Des 22:19) ----------
+   Keluhan Jax: potret "Yao Guang & Sparxie" masih terpotong.
+   Artwork-nya landscape 16:9 dua panel berdampingan, tapi kotak
+   potret tegak 3/4 + object-fit cover hanya menampilkan ~42%
+   lebarnya — kedua karakter kepotong kiri-kanan (desktop
+   168x224; di HP malah 322x429 memanjang karena sendirian di
+   barisnya). Perbaikan: potret duo (kelas .portrait-wide dari
+   penanda wide di CHARACTERS) memakai kotak lebar mengikuti
+   rasio artwork dan gambar ditampilkan contain UTUH di atas
+   latar gradasi cyberpunk, jadi tidak ada bagian yang terpotong.
+   Di HP kotaknya selebar baris (rasio 16/9 persis, tanpa
+   letterbox); di desktop selebar dua kolom potret (348px,
+   tinggi 224px sama dengan potret tegak di sebelahnya,
+   letterbox gradasi ~14px atas-bawah). */
+.portrait-row:has(> .portrait-wide) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.portrait-wide {
+  grid-column: span 3;
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(320px 160px at 22% 30%, rgba(0, 213, 255, 0.22), transparent 70%),
+    radial-gradient(320px 160px at 80% 70%, rgba(255, 46, 136, 0.20), transparent 70%),
+    linear-gradient(120deg, #0d1626, #1a0f24);
+}
+.portrait-wide img { object-fit: contain; object-position: center; }
+.portrait-wide span { white-space: nowrap; }
+@media (min-width: 761px) {
+  .portrait-row:has(> .portrait-wide) {
+    grid-template-columns: repeat(4, minmax(0, 168px));
+  }
+  .portrait-wide { grid-column: span 2; aspect-ratio: 14 / 9; }
+}
