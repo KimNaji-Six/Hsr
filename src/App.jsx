@@ -273,8 +273,9 @@ function parseRoute() {
 // ---------- penyajian gaya banner gacha ----------
 // Entri content.json diparsing jadi data terstruktur (artwork besar,
 // chip karakter, potret rate-up, detail) lalu dirender seperti layar
-// banner/warp dalam game. Format content.json tidak diubah; urutan
-// entri dipertahankan persis supaya pencarian/filter tetap cocok.
+// banner/warp dalam game. Format content.json tidak diubah; tiap
+// entri membawa indeks urutan aslinya supaya pencarian/filter tetap
+// cocok walau urutan tampil diubah (Endgame: paling baru di depan).
 
 const ELEM_RE = /^(quantum|ice|fire|lightning|wind|physical|imaginary)$/;
 
@@ -388,6 +389,10 @@ function parseBlocks(sec) {
   const blocks = [];
   let pendingArt = null;
   let pendingPortraits = [];
+  // Indeks entri menurut urutan asli content.json. Kunci ini yang
+  // dipakai pencarian/filter (entryIndex), jadi tetap dibawa walau
+  // urutan tampil diubah (mis. Endgame paling baru di depan).
+  let entrySeq = 0;
   const flushArt = () => {
     if (!pendingArt) return;
     blocks.push({ type: 'art', art: pendingArt });
@@ -402,7 +407,10 @@ function parseBlocks(sec) {
     } else if (node.matches('.duo, .trio')) {
       pendingPortraits = [...node.querySelectorAll('figure')].map(imgData).filter(Boolean);
     } else if (node.hasAttribute('data-entry')) {
-      blocks.push({ type: 'entry', entry: parseEntry(node, pendingArt, pendingPortraits) });
+      const entry = parseEntry(node, pendingArt, pendingPortraits);
+      entry.entryIndex = entrySeq;
+      entrySeq += 1;
+      blocks.push({ type: 'entry', entry });
       pendingArt = null;
       pendingPortraits = [];
     } else if (node.classList.contains('ornament')) {
@@ -554,7 +562,7 @@ function LightConeRow({ items }) {
   );
 }
 
-function GachaEntry({ entry, sectionId, variant }) {
+function GachaEntry({ entry, sectionId, variant, entryKey }) {
   const [sel, setSel] = useState(null);
   const now = Date.now();
   // Karakter yang bisa diketuk: karakter utama banner + potret
@@ -622,6 +630,7 @@ function GachaEntry({ entry, sectionId, variant }) {
   return (
     <article
       data-entry
+      data-key={entryKey}
       className={`entry gacha gacha-${variant}${entry.status === 'done' ? ' is-done' : ''}`}
     >
       <div className="gacha-art">
@@ -833,6 +842,10 @@ export default function App() {
           end = Date.parse(badge.getAttribute('data-end') || '');
           if (badge.hasAttribute('data-auto-status')) {
             status = statusOf(start, end);
+            // Endgame tidak pernah hilang, periodenya saja berganti:
+            // tidak ada status "Segera Berakhir" di sana (arahan Jax
+            // 14 Des 2026), kartunya tetap Sedang Berjalan.
+            if (id === 'endgame' && status === 'soon') status = 'live';
           } else {
             const m = badge.className.match(/\bb-(live|soon|next|done)\b/);
             status = m ? m[1] : null;
@@ -878,7 +891,40 @@ export default function App() {
   const sectionBlocks = useMemo(() => {
     const map = {};
     for (const id of ['patch', 'banner', 'endgame', 'event', 'livestream', 'next']) {
-      if (sections[id]) map[id] = parseBlocks(sections[id]);
+      if (!sections[id]) continue;
+      const blocks = parseBlocks(sections[id]);
+      if (id === 'endgame') {
+        // Arahan Jax 14 Des 2026: urutan Endgame yang paling baru
+        // di depan. Diurutkan otomatis dari tanggal mulai periode
+        // (data-start badge; kartu dua periode bersambung memakai
+        // mulai periode terbarunya) menurun, jadi periode baru
+        // berikutnya langsung naik ke depan tanpa ubah data.
+        // Blok non-entri (pembuka/penutup) tetap di tempatnya;
+        // entri terurut mengisi slot entri yang ada.
+        // Mode endgame tidak pernah hilang — periodenya saja yang
+        // berganti — jadi status "Segera Berakhir" tidak dipakai
+        // di sini: kartu tetap "Sedang Berjalan" dengan hitung
+        // mundur ganti periodenya (data-no-soon dibaca dynamic.js).
+        const sorted = blocks
+          .filter((b) => b.type === 'entry')
+          .map((b) => {
+            if (b.entry.status === 'soon') b.entry.status = 'live';
+            b.entry.badgeHtml = b.entry.badgeHtml.replace(
+              'data-auto-status',
+              'data-auto-status data-no-soon',
+            );
+            return b;
+          })
+          .sort((a, b) => {
+            const sa = Number.isNaN(a.entry.start) ? -Infinity : a.entry.start;
+            const sb = Number.isNaN(b.entry.start) ? -Infinity : b.entry.start;
+            return sb - sa || a.entry.entryIndex - b.entry.entryIndex;
+          });
+        let next = 0;
+        map[id] = blocks.map((b) => (b.type === 'entry' ? sorted[next++] : b));
+      } else {
+        map[id] = blocks;
+      }
     }
     return map;
   }, [sections]);
@@ -1050,7 +1096,13 @@ export default function App() {
     root.querySelectorAll('[data-section-id]').forEach((sec) => {
       const sid = sec.getAttribute('data-section-id');
       sec.querySelectorAll('[data-entry]').forEach((el, i) => {
-        el.setAttribute('data-key', `${sid}:${i}`);
+        // Kartu gacha sudah membawa kunci urutan aslinya (urutan
+        // tampil Endgame diurutkan dari yang paling baru); kunci
+        // itu jangan ditimpa urutan DOM supaya filter/pencarian
+        // tetap menunjuk entri yang benar.
+        if (!el.getAttribute('data-key')) {
+          el.setAttribute('data-key', `${sid}:${i}`);
+        }
       });
     });
     const todayEl = root.querySelector('#today-date');
@@ -1288,6 +1340,7 @@ export default function App() {
             entry={block.entry}
             sectionId={id}
             variant={variant}
+            entryKey={`${id}:${block.entry.entryIndex}`}
           />
         );
         if (variant === 'tile') tileRun.push(el);
@@ -1825,7 +1878,14 @@ export default function App() {
                       );
                     }}
                   >
-                    {FILTERS.map((f) => (
+                    {FILTERS.filter(
+                      // Mode endgame tidak pernah hilang, periodenya
+                      // saja yang berganti — filter "Segera Berakhir"
+                      // dihapus di halaman Endgame saja (arahan Jax
+                      // 14 Des 2026); halaman lain tetap, karena
+                      // banner/event memang berakhir.
+                      (f) => route.page !== 'endgame' || f.id !== 'soon',
+                    ).map((f) => (
                       <button
                         key={f.id}
                         type="button"

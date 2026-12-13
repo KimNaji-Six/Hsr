@@ -13,6 +13,9 @@ function pad(n) {
 // mulai/ganti. Item yang berakhir >7 hari lagi tetap "Sedang
 // Berjalan"; item yang belum mulai tetap "Akan Datang" dan masuk
 // filter/panel begitu awalnya masuk jendela 7 hari ini.
+// Pengecualian Endgame (arahan Jax 14 Des 2026): mode endgame tidak
+// pernah hilang, periodenya saja yang berganti, jadi badge/filter
+// "Segera Berakhir" tidak dipakai di halaman Endgame (data-no-soon).
 export const WINDOW_MS = 7 * 24 * 3600 * 1000;
 export const SOON_MS = WINDOW_MS;
 
@@ -123,7 +126,12 @@ export function refreshDynamic(root) {
   root.querySelectorAll('[data-auto-status]').forEach((el) => {
     const start = Date.parse(el.getAttribute('data-start') || '');
     const end = Date.parse(el.getAttribute('data-end') || '');
-    const st = statusOf(start, end, now);
+    let st = statusOf(start, end, now);
+    // data-no-soon (kartu Endgame): mode-nya tidak pernah hilang,
+    // periodenya saja yang berganti, jadi badge tidak pernah
+    // "Segera Berakhir" — tetap Sedang Berjalan, hitung mundur
+    // ganti periodenya yang menunjukkan tenggatnya.
+    if (st === 'soon' && el.hasAttribute('data-no-soon')) st = 'live';
     const label =
       el.getAttribute(`data-label-${st === 'done' ? 'done' : st === 'next' ? 'before' : st}`) ||
       STATUS_LABEL[st];
