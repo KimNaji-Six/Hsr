@@ -35,13 +35,13 @@ const SECTION_IDS = [
 
 // Halaman kategori: id rute -> seksi content.json yang ditampilkan.
 const PAGES = [
-  { route: 'patch', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Patch 4.7', sections: ['patch'], desc: 'Karakter baru Aha, map Starfroster, hadiah gratis versi ini.' },
-  { route: 'banner', art: 'images/artwork-resmi-aeon-aha-karakter.webp', label: 'Banner / Warp', sections: ['banner'], desc: 'Banner Aha sepanjang versi dan rerun Fase 2 pilih satu.' },
-  { route: 'endgame', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
-  { route: 'event', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
-  { route: 'livestream', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
-  { route: 'versi-4-8', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
-  { route: 'linimasa', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
+  { route: 'patch', icon: 'planet', accent: '#00ff9d', burst: 'pom', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Patch 4.7', sections: ['patch'], desc: 'Karakter baru Aha, map Starfroster, hadiah gratis versi ini.' },
+  { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'eous', art: 'images/artwork-resmi-aeon-aha-karakter.webp', label: 'Banner / Warp', sections: ['banner'], desc: 'Banner Aha sepanjang versi dan rerun Fase 2 pilih satu.' },
+  { route: 'endgame', icon: 'trophy', accent: '#b388ff', burst: 'pom', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
+  { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'eous', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
+  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'pom', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
+  { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
+  { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'pom', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
 ];
 
 const SECTION_PAGE = {
@@ -81,6 +81,65 @@ const FILTERS = [
   { id: 'next', label: 'Akan Datang' },
   { id: 'done', label: 'Sudah Berakhir' },
 ];
+
+// Menu berhias HSR/cyberpunk: ikon SVG inline ringan per kategori
+// (tanpa unduhan gambar baru) + aksen neon dan stiker burst khas.
+const HOME_MENU = { icon: 'home', accent: '#00d5ff', burst: 'pom' };
+const REDEEM_MENU = { icon: 'gem', accent: '#fcee0a', burst: 'eous' };
+const BURST_ART = {
+  pom: 'images/pom-pom-kondektur-astral-express.webp',
+  eous: 'images/bangboo-eous-dari-zenless-zone.webp',
+};
+
+function MenuIcon({ name }) {
+  const paths = {
+    home: <><path d="M4 11.2 12 4l8 7.2V20h-5.4v-5.2H9.4V20H4z" /><path d="m12 8.1.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.6.9.3-1.9-1.4-1.3 1.9-.3z" fill="currentColor" stroke="none" /></>,
+    planet: <><circle cx="12" cy="12" r="5.2" /><path d="M3.2 15.2c4.8 2.5 12.8 2.5 17.6 0" /><path d="M17.8 5.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none" /></>,
+    ticket: <><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.3 2.3 0 0 0 0 4.6V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.3 2.3 0 0 0 0-4.6z" /><path d="m12 8.7 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor" stroke="none" /></>,
+    trophy: <><path d="M7 4h10v5.2a5 5 0 0 1-10 0z" /><path d="M7 6H4.8a2.7 2.7 0 0 0 2.8 4.4M17 6h2.2a2.7 2.7 0 0 1-2.8 4.4M12 14.2V18M8.5 20h7M10 18h4" /></>,
+    gift: <><path d="M4.5 10h15v10h-15zM3.5 6.5h17V10h-17zM12 6.5V20" /><path d="M12 6.5C9.8 6.5 7.8 5.5 7.8 3.9c0-1.2 1-1.9 2-1.5 1.4.6 2.2 2.4 2.2 4.1zm0 0c2.2 0 4.2-1 4.2-2.6 0-1.2-1-1.9-2-1.5-1.4.6-2.2 2.4-2.2 4.1z" /></>,
+    play: <><rect x="3.5" y="6" width="17" height="13" rx="2.5" /><path d="m8 3 4 3 4-3M10.2 9.7l5 2.8-5 2.8z" fill="currentColor" stroke="none" /></>,
+    rocket: <><path d="M12 3c3.2 2.2 4.8 5.7 4.8 9.7l-4.8 4.8-4.8-4.8C7.2 8.7 8.8 5.2 12 3z" /><circle cx="12" cy="9" r="2" /><path d="M7.5 13.5 4.8 15l1.2 3.2M16.5 13.5l2.7 1.5-1.2 3.2M10 19.2c.5 1 .9 1.5 2 2 1.1-.5 1.5-1 2-2" /></>,
+    rail: <><path d="M7 3v18M17 3v18M4.5 7h15M4.5 12h15M4.5 17h15" /><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" /></>,
+    gem: <><path d="m7 4h10l3.5 5L12 20 3.5 9z" /><path d="M3.5 9h17M12 20 8.8 9 12 4l3.2 5z" /></>,
+    search: <><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.6 15.6 4.4 4.4" /><path d="m10.8 7.8.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="currentColor" stroke="none" /></>,
+  };
+  return (
+    <svg className="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {paths[name] || paths.home}
+    </svg>
+  );
+}
+
+// Animasi lucu saat menu dipencet: stiker Pom-Pom/Eous memantul
+// keluar dari tombol dengan percikan bintang. Overlay tetap di
+// tempat (fixed), tidak menerima klik dan tidak menghalangi
+// navigasi; ketukan cepat hanya mengganti burst, tidak menumpuk.
+function MenuBurst({ burst }) {
+  if (!burst) return null;
+  return (
+    <div
+      key={burst.id}
+      className="menu-burst"
+      style={{ left: burst.x, top: burst.y, '--burst-accent': burst.accent }}
+      aria-hidden="true"
+    >
+      <span className="menu-burst-ring" />
+      <span className="menu-burst-sticker">
+        <img src={BURST_ART[burst.kind]} alt="" decoding="async" />
+      </span>
+      {[-72, -38, -8, 24, 56, 88].map((angle, i) => (
+        <span
+          key={angle}
+          className="menu-burst-spark"
+          style={{ '--spark-angle': `${angle}deg`, '--spark-delay': `${i * 18}ms` }}
+        >
+          {i % 2 ? '◆' : '✦'}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function cleanHtml(html) {
   return html
@@ -592,6 +651,8 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [redeemOpen, setRedeemOpen] = useState(false);
   const [heroChar, setHeroChar] = useState(null);
+  const [menuBurst, setMenuBurst] = useState(null);
+  const menuBurstTimer = useRef(null);
   const mainRef = useRef(null);
   const toastTimer = useRef(null);
   const firstRoute = useRef(true);
@@ -753,6 +814,24 @@ export default function App() {
     window.addEventListener('beforeinstallprompt', onPrompt);
     return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
+
+  // Burst stiker menu: singkat, transform/opacity saja, dan mati
+  // total saat pengguna meminta reduced motion.
+  const spawnMenuBurst = (event, menu = HOME_MENU) => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.min(Math.max(rect.left + rect.width / 2, 44), window.innerWidth - 44);
+    const y = Math.min(Math.max(rect.top + rect.height / 2, 44), window.innerHeight - 44);
+    window.clearTimeout(menuBurstTimer.current);
+    setMenuBurst({
+      id: `${Date.now()}-${Math.random()}`,
+      x,
+      y,
+      kind: menu.burst || 'pom',
+      accent: menu.accent || '#00d5ff',
+    });
+    menuBurstTimer.current = window.setTimeout(() => setMenuBurst(null), 720);
+  };
 
   const showToast = (msg) => {
     setToast(msg);
@@ -1029,10 +1108,41 @@ export default function App() {
             <circle cx="1180" cy="160" r="2.2" opacity="0.7" /><circle cx="80" cy="640" r="2" opacity="0.6" />
             <circle cx="1320" cy="780" r="2.2" opacity="0.6" /><circle cx="860" cy="820" r="2" opacity="0.5" />
           </g>
-          <g fill="#fcee0a" opacity="0.85">
+          <g fill="#fcee0a" opacity="0.38">
             <path d="M640 300 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 z" />
             <path d="M220 560 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
             <path d="M1240 300 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
+          </g>
+          {/* lapisan rapat tambahan: rel silang, rasi, cincin HUD */}
+          <g fill="none" strokeLinecap="round">
+            <path d="M-60 520 C 300 430, 620 560, 980 470 S 1380 350, 1520 390" stroke="rgba(179,136,255,0.16)" strokeWidth="2.5" />
+            <path d="M-60 548 C 300 458, 620 588, 980 498 S 1380 378, 1520 418" stroke="rgba(0,255,157,0.10)" strokeWidth="2" strokeDasharray="3 18" />
+            <path d="M120 900 C 360 700, 520 760, 760 610 S 1180 430, 1460 500" stroke="rgba(0,213,255,0.12)" strokeWidth="2" strokeDasharray="10 16" />
+            <polyline points="80,300 190,250 300,315 430,255 540,320" stroke="rgba(255,122,184,0.22)" strokeWidth="1.4" />
+            <polyline points="900,180 1020,120 1140,190 1270,125 1390,185" stroke="rgba(125,238,255,0.22)" strokeWidth="1.4" />
+            <polyline points="240,760 370,690 500,750 640,675" stroke="rgba(252,238,10,0.18)" strokeWidth="1.4" />
+            <circle cx="1180" cy="430" r="86" stroke="rgba(0,213,255,0.13)" strokeWidth="1.5" strokeDasharray="8 12" />
+            <circle cx="1180" cy="430" r="58" stroke="rgba(255,46,136,0.13)" strokeWidth="1.5" />
+            <circle cx="250" cy="470" r="70" stroke="rgba(179,136,255,0.14)" strokeWidth="1.5" strokeDasharray="6 10" />
+            <circle cx="720" cy="760" r="96" stroke="rgba(0,255,157,0.10)" strokeWidth="1.5" strokeDasharray="4 14" />
+          </g>
+          <g fill="#dff8ff">
+            <circle cx="80" cy="300" r="2.6" /><circle cx="190" cy="250" r="2.2" />
+            <circle cx="300" cy="315" r="2.8" /><circle cx="430" cy="255" r="2.2" />
+            <circle cx="540" cy="320" r="2.6" /><circle cx="900" cy="180" r="2.4" />
+            <circle cx="1020" cy="120" r="2.8" /><circle cx="1140" cy="190" r="2.2" />
+            <circle cx="1270" cy="125" r="2.6" /><circle cx="1390" cy="185" r="2.2" />
+            <circle cx="240" cy="760" r="2.4" /><circle cx="370" cy="690" r="2.8" />
+            <circle cx="500" cy="750" r="2.2" /><circle cx="640" cy="675" r="2.6" />
+            <circle cx="60" cy="90" r="1.8" opacity="0.7" /><circle cx="360" cy="60" r="1.6" opacity="0.6" />
+            <circle cx="760" cy="90" r="1.8" opacity="0.7" /><circle cx="1080" cy="70" r="1.6" opacity="0.6" />
+            <circle cx="1360" cy="90" r="1.8" opacity="0.7" /><circle cx="140" cy="840" r="1.8" opacity="0.6" />
+            <circle cx="980" cy="850" r="1.8" opacity="0.6" /><circle cx="1280" cy="700" r="1.7" opacity="0.65" />
+          </g>
+          <g fill="#ff7ab8" opacity="0.35">
+            <path d="M470 470 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
+            <path d="M920 560 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
+            <path d="M1120 760 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5 -7.5 -7.5 -2.5 7.5 -2.5 z" />
           </g>
         </svg>
         <img className="bg-map" src="images/map-baru-starfroster-taman-hiburan-sm.webp" alt="" loading="lazy" decoding="async" />
@@ -1047,16 +1157,39 @@ export default function App() {
         <span className="bg-glyph glyph-quantum">◆</span>
         <span className="bg-glyph glyph-ice">✦</span>
         <span className="bg-glyph glyph-star">★</span>
+        <span className="bg-glyph glyph-fire">◆</span>
+        <span className="bg-glyph glyph-wind">✦</span>
+        <span className="bg-glyph glyph-lightning">★</span>
+        <span className="bg-glyph glyph-imaginary">◆</span>
+        <figure className="sticker sticker-mini sticker-mini-aha">
+          <img src="images/artwork-resmi-aeon-aha-karakter-sm.webp" alt="" loading="lazy" decoding="async" />
+        </figure>
+        <figure className="sticker sticker-mini sticker-mini-pom">
+          <img src="images/pom-pom-kondektur-astral-express.webp" alt="" loading="lazy" decoding="async" />
+        </figure>
+        <figure className="sticker sticker-mini sticker-mini-eous">
+          <img src="images/bangboo-eous-dari-zenless-zone.webp" alt="" loading="lazy" decoding="async" />
+        </figure>
+        <figure className="sticker sticker-mini sticker-mini-pom2">
+          <img src="images/pom-pom-kondektur-astral-express.webp" alt="" loading="lazy" decoding="async" />
+        </figure>
       </div>
       <a className="skip-link" href="#konten">
         Lewati ke konten
       </a>
       <div className="sticky-head">
         <header className="topbar">
-          <a className="brand" href="#/">
-            HSR <span>{meta.version}</span>
+          <a
+            className="brand menu-pop"
+            href="#/"
+            style={{ '--menu-accent': HOME_MENU.accent }}
+            onClick={(e) => spawnMenuBurst(e, HOME_MENU)}
+          >
+            <MenuIcon name="home" />
+            <span className="brand-text">HSR <span>{meta.version}</span></span>
           </a>
           <div className="search">
+            <MenuIcon name="search" />
             <input
               type="search"
               value={query}
@@ -1065,26 +1198,42 @@ export default function App() {
               aria-label="Cari informasi"
             />
           </div>
-          <button type="button" className="cta" onClick={() => setRedeemOpen(true)} aria-haspopup="dialog">
-            Redeem 300 Jade
+          <button
+            type="button"
+            className="cta menu-pop"
+            style={{ '--menu-accent': REDEEM_MENU.accent }}
+            onClick={(e) => { spawnMenuBurst(e, REDEEM_MENU); setRedeemOpen(true); }}
+            aria-haspopup="dialog"
+          >
+            <MenuIcon name="gem" />
+            <span>Redeem 300 Jade</span>
+            <span className="menu-spark" aria-hidden="true">✦</span>
           </button>
         </header>
         <nav className="tabs" aria-label="Halaman">
           <a
             href="#/"
-            className={route.page === '' && !searching ? 'active' : undefined}
+            className={`menu-pop${route.page === '' && !searching ? ' active' : ''}`}
+            style={{ '--menu-accent': HOME_MENU.accent }}
             aria-current={route.page === '' && !searching ? 'page' : undefined}
+            onClick={(e) => spawnMenuBurst(e, HOME_MENU)}
           >
-            Beranda
+            <MenuIcon name={HOME_MENU.icon} />
+            <span>Beranda</span>
+            <span className="menu-spark" aria-hidden="true">✦</span>
           </a>
           {PAGES.map((p) => (
             <a
               key={p.route}
               href={`#/${p.route}`}
-              className={route.page === p.route && !searching ? 'active' : undefined}
+              className={`menu-pop${route.page === p.route && !searching ? ' active' : ''}`}
+              style={{ '--menu-accent': p.accent }}
               aria-current={route.page === p.route && !searching ? 'page' : undefined}
+              onClick={(e) => spawnMenuBurst(e, p)}
             >
-              {p.label}
+              <MenuIcon name={p.icon} />
+              <span>{p.label}</span>
+              <span className="menu-spark" aria-hidden="true">✦</span>
             </a>
           ))}
         </nav>
@@ -1220,11 +1369,26 @@ export default function App() {
                   </div>
                 </div>
                 <div className="hero-actions">
-                  <a className="cta big" href="#/banner">
-                    Lihat banner
+                  <a
+                    className="cta big menu-pop"
+                    href="#/banner"
+                    style={{ '--menu-accent': '#ff2e88' }}
+                    onClick={(e) => spawnMenuBurst(e, PAGES.find((p) => p.route === 'banner'))}
+                  >
+                    <MenuIcon name="ticket" />
+                    <span>Lihat banner</span>
+                    <span className="menu-spark" aria-hidden="true">✦</span>
                   </a>
-                  <button type="button" className="ghost big" onClick={() => setRedeemOpen(true)} aria-haspopup="dialog">
-                    Kode redeem terbaru
+                  <button
+                    type="button"
+                    className="ghost big menu-pop"
+                    style={{ '--menu-accent': REDEEM_MENU.accent }}
+                    onClick={(e) => { spawnMenuBurst(e, REDEEM_MENU); setRedeemOpen(true); }}
+                    aria-haspopup="dialog"
+                  >
+                    <MenuIcon name="gem" />
+                    <span>Kode redeem terbaru</span>
+                    <span className="menu-spark" aria-hidden="true">✦</span>
                   </button>
                 </div>
                 <LightConeRow items={[{ lc: LC.echo, owner: 'Aha' }]} />
@@ -1243,7 +1407,7 @@ export default function App() {
               ) : (
                 <div className="focus-list">
                   {codesAlive && (
-                    <button type="button" className="focus-item" onClick={() => setRedeemOpen(true)} aria-haspopup="dialog">
+                    <button type="button" className="focus-item menu-pop" style={{ '--menu-accent': REDEEM_MENU.accent }} onClick={(e) => { spawnMenuBurst(e, REDEEM_MENU); setRedeemOpen(true); }} aria-haspopup="dialog">
                       <span className="focus-tag">Kode redeem</span>
                       <span className="focus-main">
                         <span className="focus-title">
@@ -1299,13 +1463,20 @@ export default function App() {
               <h2 className="section-title">Jelajahi Kategori</h2>
               <div className="cat-grid">
                 {PAGES.map((p) => (
-                  <a key={p.route} className="cat-card" href={`#/${p.route}`}>
+                  <a
+                    key={p.route}
+                    className="cat-card menu-pop"
+                    href={`#/${p.route}`}
+                    style={{ '--menu-accent': p.accent }}
+                    onClick={(e) => spawnMenuBurst(e, p)}
+                  >
                     <span className="cat-art">
                       <img src={p.art} alt="" loading="lazy" decoding="async" />
                       <span className="cat-name">{p.label}</span>
                     </span>
                     <span className="cat-desc">{p.desc}</span>
                     <span className="cat-count">
+                      <MenuIcon name={p.icon} />
                       {entryIndex.list.filter((e) => e.page === p.route).length} entri →
                     </span>
                   </a>
@@ -1324,10 +1495,12 @@ export default function App() {
                   <button
                     key={f.id}
                     type="button"
-                    className={filter === f.id ? 'chip active' : 'chip'}
+                    className={filter === f.id ? 'chip active menu-pop' : 'chip menu-pop'}
+                    style={{ '--menu-accent': ['#00d5ff', '#00ff9d', '#ff2e88', '#fcee0a', '#9fb4c8'][FILTERS.findIndex((x) => x.id === f.id)] }}
                     onClick={() => setFilter(f.id)}
                   >
-                    {f.label}
+                    <span className="menu-spark" aria-hidden="true">✦</span>
+                    <span>{f.label}</span>
                   </button>
                 ))}
               </div>
@@ -1345,14 +1518,27 @@ export default function App() {
                 : renderSection(id, id === 'penutup' ? 'Penutup & Catatan' : false),
             )}
             <nav className="page-nav" aria-label="Halaman lain">
-              <a className="ghost" href="#/">
-                ← Beranda
+              <a
+                className="ghost menu-pop"
+                href="#/"
+                style={{ '--menu-accent': HOME_MENU.accent }}
+                onClick={(e) => spawnMenuBurst(e, HOME_MENU)}
+              >
+                <MenuIcon name="home" />
+                <span>← Beranda</span>
               </a>
               {PAGES.filter((p) => p.route !== route.page)
                 .slice(0, 3)
                 .map((p) => (
-                  <a key={p.route} className="ghost" href={`#/${p.route}`}>
-                    {p.label} →
+                  <a
+                    key={p.route}
+                    className="ghost menu-pop"
+                    href={`#/${p.route}`}
+                    style={{ '--menu-accent': p.accent }}
+                    onClick={(e) => spawnMenuBurst(e, p)}
+                  >
+                    <MenuIcon name={p.icon} />
+                    <span>{p.label} →</span>
                   </a>
                 ))}
             </nav>
@@ -1442,6 +1628,7 @@ export default function App() {
         )}
       </main>
 
+      <MenuBurst burst={menuBurst} />
       <div id="toast" className={toast ? 'show' : undefined} role="status" aria-live="polite">
         {toast}
       </div>

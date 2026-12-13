@@ -1193,3 +1193,203 @@ main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .sticker { animation: none; }
 }
+
+/* ---------- menu berhias + animasi lucu saat dipencet ----------
+   Ikon SVG inline per kategori dengan aksen neon sendiri; stiker
+   Pom-Pom/Eous memantul keluar dari tombol (overlay fixed,
+   pointer-events none, 650 ms, transform/opacity saja). */
+.menu-icon {
+  width: 18px; height: 18px; flex: none;
+  color: var(--menu-accent, currentColor);
+  filter: drop-shadow(0 0 6px var(--menu-accent, transparent));
+}
+.menu-spark {
+  font-size: 10px; line-height: 1; color: var(--menu-accent, var(--accent));
+  opacity: 0.85; text-shadow: 0 0 8px currentColor;
+}
+.brand { display: inline-flex; align-items: center; gap: 7px; }
+.brand .menu-icon { width: 21px; height: 21px; }
+.search { position: relative; }
+.search .menu-icon {
+  position: absolute; left: 12px; top: 50%; translate: 0 -50%;
+  width: 17px; height: 17px; color: var(--primary); pointer-events: none;
+}
+.search input { padding-left: 38px; }
+.cta, .ghost { gap: 7px; }
+.tabs a {
+  gap: 7px; position: relative;
+  border-color: color-mix(in srgb, var(--menu-accent, var(--primary)) 48%, transparent);
+  box-shadow: inset 0 -2px 0 var(--menu-accent, var(--primary));
+}
+.tabs a .menu-icon { width: 17px; height: 17px; }
+.tabs a:hover {
+  background: color-mix(in srgb, var(--menu-accent, var(--primary)) 18%, rgba(13,20,32,0.92));
+  color: #fff;
+}
+.tabs a.active {
+  background: linear-gradient(120deg, var(--menu-accent, var(--primary)), color-mix(in srgb, var(--menu-accent, var(--primary)) 55%, #ffffff));
+  color: #04121a; border-color: var(--menu-accent, var(--primary));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--menu-accent, var(--primary)) 65%, transparent);
+}
+.tabs a.active .menu-icon, .tabs a.active .menu-spark { color: #04121a; filter: none; }
+.filters .chip { display: inline-flex; align-items: center; gap: 6px; }
+.filters .chip.active .menu-spark { color: #fff; }
+.cat-count { display: inline-flex; align-items: center; gap: 6px; }
+.cat-count .menu-icon { width: 16px; height: 16px; }
+.cat-card { border-color: color-mix(in srgb, var(--menu-accent, var(--primary)) 35%, var(--border)); }
+.cat-card:hover { border-color: var(--menu-accent, var(--magenta)); }
+.menu-pop { transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, filter 0.18s ease; }
+.menu-pop:hover .menu-icon { animation: menu-wiggle 0.45s ease; }
+.menu-pop:active { transform: scale(0.93, 0.86) rotate(-1deg); }
+.menu-pop:active .menu-icon { transform: scale(1.28) rotate(-10deg); }
+.menu-pop:focus-visible { outline: 3px solid var(--menu-accent, var(--accent)); outline-offset: 2px; }
+@keyframes menu-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(-14deg) scale(1.18); }
+  60% { transform: rotate(11deg) scale(1.12); }
+}
+.menu-burst {
+  position: fixed; z-index: 85; width: 0; height: 0;
+  pointer-events: none; translate: -50% -50%;
+}
+.menu-burst-ring {
+  position: absolute; left: 0; top: 0; width: 54px; height: 54px;
+  translate: -50% -50%; border-radius: 50%;
+  border: 2px solid var(--burst-accent);
+  box-shadow: 0 0 18px var(--burst-accent);
+  animation: menu-burst-ring 0.55s ease-out both;
+}
+.menu-burst-sticker {
+  position: absolute; left: 0; top: 0; width: 58px; height: 58px;
+  translate: -50% -50%; overflow: hidden;
+  background: rgba(10,16,28,0.94);
+  border: 2px solid var(--burst-accent); clip-path: var(--chamfer-sm);
+  box-shadow: 0 0 24px var(--burst-accent), 0 14px 30px rgba(0,0,0,0.55);
+  animation: menu-burst-pop 0.68s cubic-bezier(0.2, 1.6, 0.35, 1) both;
+}
+.menu-burst-sticker img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+}
+.menu-burst-spark {
+  position: absolute; left: 0; top: 0; font-size: 15px; line-height: 1;
+  color: var(--burst-accent); text-shadow: 0 0 10px currentColor;
+  translate: -50% -50%;
+  animation: menu-burst-spark 0.62s ease-out var(--spark-delay, 0ms) both;
+}
+@keyframes menu-burst-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.3) rotate(-16deg); }
+  38% { opacity: 1; transform: translateY(-34px) scale(1.14) rotate(7deg); }
+  58% { transform: translateY(-24px) scale(0.96) rotate(-4deg); }
+  78% { opacity: 1; transform: translateY(-38px) scale(1.04) rotate(3deg); }
+  100% { opacity: 0; transform: translateY(-52px) scale(0.82) rotate(9deg); }
+}
+@keyframes menu-burst-ring {
+  0% { opacity: 0.95; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+@keyframes menu-burst-spark {
+  0% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(-8px) scale(0.4); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(-58px) scale(1.15); }
+}
+@media (max-width: 760px) {
+  .tabs a { gap: 6px; padding-left: 11px; padding-right: 11px; }
+  .tabs a .menu-icon { width: 16px; height: 16px; }
+  .brand .menu-icon { width: 19px; height: 19px; }
+  .cta .menu-icon { width: 16px; height: 16px; }
+  .menu-burst-sticker { width: 52px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-burst { display: none; }
+  .menu-pop, .menu-pop .menu-icon { transition: none; animation: none; }
+  .menu-pop:active, .menu-pop:active .menu-icon { transform: none; }
+}
+
+/* ---------- background lebih rapat: nebula, bintang, stiker mini ----------
+   Arahan Jax: background jangan terasa kosong, tapi jangan
+   menutupi. Semua lapisan tetap di belakang konten (z-index 0,
+   pointer-events none); kartu/teks solid di atasnya tidak berubah
+   kontrasnya. Pola CSS/SVG inline + stiker aset lama terkompresi. */
+.bg-decor::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(223,248,255,0.75) 1.1px, transparent 1.7px),
+    radial-gradient(circle, rgba(125,238,255,0.55) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,122,184,0.5) 1px, transparent 1.6px);
+  background-size: 118px 118px, 176px 176px, 238px 238px;
+  background-position: 12px 28px, 74px 96px, 150px 40px;
+  opacity: 0.42;
+}
+.bg-decor::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(560px 360px at 8% 18%, rgba(0,213,255,0.17), transparent 65%),
+    radial-gradient(620px 400px at 94% 24%, rgba(255,46,136,0.15), transparent 65%),
+    radial-gradient(700px 460px at 50% 58%, rgba(124,58,237,0.13), transparent 68%),
+    radial-gradient(520px 340px at 12% 88%, rgba(0,255,157,0.10), transparent 65%),
+    radial-gradient(560px 380px at 90% 92%, rgba(252,238,10,0.08), transparent 65%),
+    repeating-linear-gradient(115deg, rgba(125,238,255,0.028) 0 1px, transparent 1px 72px);
+}
+.bg-rail, .bg-map, .sticker, .bg-glyph { z-index: 1; }
+.glyph-fire { right: 14%; top: 46%; color: #ff8a5c; font-size: 21px; }
+.glyph-wind { left: 16%; top: 38%; color: #5cf2c8; font-size: 20px; }
+.glyph-lightning { right: 6%; top: 68%; color: #d98cff; font-size: 22px; }
+.glyph-imaginary { left: 4%; top: 84%; color: #ffd60a; font-size: 19px; }
+.sticker-mini { width: 82px; opacity: 0.66; padding: 4px; }
+.sticker-mini figcaption { display: none; }
+.sticker-mini-aha { right: max(14px, calc(50% - 690px)); top: 15%; transform: rotate(8deg); border-color: rgba(252,238,10,0.6); animation: sticker-float 6.5s ease-in-out infinite; }
+.sticker-mini-pom { left: max(14px, calc(50% - 700px)); bottom: 18%; transform: rotate(6deg); animation: sticker-float 7.8s ease-in-out infinite reverse; }
+.sticker-mini-eous { right: max(18px, calc(50% - 660px)); bottom: 34%; transform: rotate(-7deg); border-color: rgba(255,46,136,0.55); animation: sticker-float 7.2s ease-in-out infinite; }
+.sticker-mini-pom2 { left: max(20px, calc(50% - 650px)); top: 56%; transform: rotate(-9deg); width: 68px; opacity: 0.55; animation: sticker-float 8.8s ease-in-out infinite reverse; }
+@media (max-width: 1240px) {
+  .sticker-mini { width: 64px; opacity: 0.42; }
+  .sticker-mini-aha { right: -18px; }
+  .sticker-mini-pom { left: -18px; }
+  .sticker-mini-eous { right: -20px; }
+  .sticker-mini-pom2 { left: -16px; width: 54px; }
+}
+@media (max-width: 760px) {
+  .bg-decor::before { opacity: 0.34; background-size: 92px 92px, 142px 142px, 196px 196px; }
+  .bg-decor::after { opacity: 0.85; }
+  .sticker-mini { width: 56px; opacity: 0.38; }
+  .sticker-mini-aha { right: -16px; top: 17%; }
+  .sticker-mini-pom { left: -16px; bottom: 22%; }
+  .sticker-mini-eous { right: -18px; bottom: 38%; }
+  .sticker-mini-pom2 { left: -14px; top: 60%; width: 48px; opacity: 0.32; }
+  .glyph-fire { right: 5%; }
+  .glyph-wind { left: 5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker-mini { animation: none; }
+}
+
+/* penyesuaian audit menu: ikon CTA terbaca, tab desktop muat */
+.cta .menu-icon, .cta .menu-spark { color: #0a0a0a; filter: none; }
+.search .menu-icon { z-index: 1; opacity: 0.95; }
+@media (min-width: 761px) {
+  .tabs { gap: 6px; }
+  .tabs a { gap: 6px; padding-left: 9px; padding-right: 9px; font-size: 12px; letter-spacing: 0.035em; }
+  .tabs a .menu-icon { width: 15px; height: 15px; }
+}
+
+/* glif/stiker tepi cukup samar supaya tidak mengganggu teks yang
+   kebetulan sejajar saat halaman digulir */
+.bg-glyph { opacity: 0.2; }
+@media (max-width: 760px) {
+  .bg-glyph { opacity: 0.15; }
+  .sticker { opacity: 0.36; }
+  .sticker-mini { opacity: 0.3; }
+  .sticker-mini-pom2 { opacity: 0.26; }
+}
+
+/* glif elemen dipindah ke tepi supaya tidak sejajar teks isi */
+.glyph-quantum { left: 1.5%; }
+.glyph-ice { right: 1.5%; }
+.glyph-star { left: 1.5%; }
+.glyph-fire { right: 1.5%; }
+.glyph-wind { left: 1.5%; }
+.glyph-lightning { right: 1.5%; }
+.glyph-imaginary { left: 1.5%; }
+@media (max-width: 760px) {
+  .bg-glyph { opacity: 0.1; }
+}
