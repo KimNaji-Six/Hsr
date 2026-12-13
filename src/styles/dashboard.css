@@ -1847,3 +1847,129 @@ main { position: relative; z-index: 1; }
   position: relative; left: auto; right: auto; bottom: auto; width: 100%;
   min-width: 0;
 }
+
+/* ---------- gambar tajam, animasi terkurung, hiasan beragam ----------
+   Keluhan Jax 13 Des malam: sebagian gambar buram/terpotong,
+   animasi klik karakter lewat dari kotak menembus kotak hitam,
+   hiasan monoton. Perbaikan:
+   1) .gacha-art overflow hidden + panel hero dibungkus clip:
+      animasi scale artwork terkurung di kotaknya.
+   2) Potret banner desktop dibatasi 168px (sebelum sampai 319px
+      dari thumbnail 360px = buram 2,1x), srcset 360/800.
+   3) Infografis potret ditampilkan contain utuh, tidak di-crop
+      paksa jadi landscape buram.
+   4) Dekorasi: set stiker chibi berganti per halaman, bingkai
+      polaroid/tiket/lencana/chat/HUD/polos, ikon item HSR. */
+.gacha-art { overflow: hidden; }
+.hero-art-clip {
+  position: absolute; inset: 0; overflow: hidden; z-index: -2;
+  pointer-events: none;
+}
+.hero-art-clip .hero-banner-art { z-index: auto; }
+@media (min-width: 761px) {
+  .hero-art-clip {
+    left: auto; right: 0; width: 64%; height: min(60%, 660px);
+    -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+  }
+  .hero-art-clip .hero-banner-art {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-position: 40% 22% !important;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .portrait-row { grid-template-columns: repeat(4, minmax(0, 168px)); justify-content: start; }
+  .portrait-row:has(> .portrait:nth-child(3)):not(:has(> .portrait:nth-child(4))) {
+    grid-template-columns: repeat(3, minmax(0, 168px));
+  }
+}
+/* infografis potret: tampil utuh di tengah, latar gelap bergradasi */
+.gacha-art > img[src*="infografis"] {
+  object-fit: contain; object-position: center;
+  background: radial-gradient(420px 300px at 50% 40%, rgba(255,46,136,0.20), transparent 70%),
+    linear-gradient(120deg, #101a29, #1a0f24);
+}
+/* burst menu: chibi polos tanpa kotak hitam, memantul bersih */
+.menu-burst-sticker {
+  background: transparent; border: none; clip-path: none;
+  box-shadow: none; overflow: visible; width: 66px; height: 66px;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55)) drop-shadow(0 0 12px var(--burst-accent));
+}
+.menu-burst-sticker img { object-fit: contain; }
+/* potret diketuk: pop terkurung di tombolnya */
+.portrait:active { transform: scale(0.96); }
+
+/* --- dekorasi beragam --- */
+.deco, .deco-item { position: absolute; margin: 0; z-index: 1; pointer-events: none; }
+.deco img { width: 100%; display: block; }
+.deco figcaption {
+  font-family: "Orbitron", "Chakra Petch", sans-serif; font-size: 8.5px;
+  letter-spacing: 0.12em; text-align: center; white-space: nowrap;
+  padding: 4px 0 2px; color: var(--secondary);
+}
+.deco-polaroid {
+  background: rgba(240,244,255,0.92); padding: 6px 6px 3px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.5);
+}
+.deco-polaroid figcaption { color: #26314d; font-weight: 700; }
+.deco-ticket {
+  background: linear-gradient(150deg, rgba(252,238,10,0.92), rgba(255,180,84,0.92));
+  padding: 6px; clip-path: polygon(0 0, 100% 0, 100% calc(50% - 7px), calc(100% - 7px) 50%, 100% calc(50% + 7px), 100% 100%, 0 100%, 0 calc(50% + 7px), 7px 50%, 0 calc(50% - 7px));
+  box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+}
+.deco-ticket figcaption { color: #3a2a02; font-weight: 800; }
+.deco-badge {
+  border-radius: 50%; padding: 7px;
+  background: radial-gradient(circle at 35% 30%, rgba(0,213,255,0.35), rgba(10,16,28,0.92) 70%);
+  border: 2px dashed rgba(125,238,255,0.65);
+  box-shadow: 0 0 20px rgba(0,213,255,0.30), 0 12px 26px rgba(0,0,0,0.5);
+}
+.deco-badge img { border-radius: 50%; }
+.deco-chat {
+  background: rgba(16,24,42,0.92); border: 1px solid rgba(255,122,184,0.6);
+  border-radius: 16px; padding: 6px;
+  box-shadow: 0 0 18px rgba(255,46,136,0.28), 0 12px 26px rgba(0,0,0,0.5);
+}
+.deco-chat::after {
+  content: ""; position: absolute; left: 18px; bottom: -8px;
+  border: 8px solid transparent; border-top-color: rgba(255,122,184,0.6);
+  border-bottom: 0;
+}
+.deco-hud {
+  background: rgba(10,16,28,0.88); border: 1px solid rgba(0,255,157,0.55);
+  clip-path: var(--chamfer-sm); padding: 5px;
+  box-shadow: 0 0 18px rgba(0,255,157,0.25), 0 12px 26px rgba(0,0,0,0.5);
+}
+.deco-plain { filter: drop-shadow(0 10px 18px rgba(0,0,0,0.55)); }
+.deco-item { filter: drop-shadow(0 8px 16px rgba(0,0,0,0.55)) drop-shadow(0 0 10px rgba(252,238,10,0.35)); }
+/* slot margin: ukuran/rotasi/opasitas bervariasi, menempel sisi konten */
+.deco-slot-1 { width: 92px; opacity: 0.85; left: max(12px, calc(50% - 676px)); top: 13%; transform: rotate(-7deg); animation: sticker-float 7.4s ease-in-out infinite; }
+.deco-slot-2 { width: 76px; opacity: 0.8; right: max(14px, calc(50% - 668px)); top: 34%; transform: rotate(6deg); animation: sticker-float 8.2s ease-in-out infinite reverse; }
+.deco-slot-3 { width: 64px; opacity: 0.72; left: max(18px, calc(50% - 648px)); top: 52%; transform: rotate(9deg); animation: sticker-float 6.8s ease-in-out infinite; }
+.deco-slot-4 { width: 84px; opacity: 0.78; right: max(12px, calc(50% - 680px)); top: 58%; transform: rotate(-5deg); animation: sticker-float 9s ease-in-out infinite reverse; }
+.deco-slot-5 { width: 70px; opacity: 0.7; left: max(14px, calc(50% - 662px)); top: 76%; transform: rotate(-10deg); animation: sticker-float 7.9s ease-in-out infinite; }
+.deco-slot-6 { width: 60px; opacity: 0.66; right: max(20px, calc(50% - 640px)); top: 82%; transform: rotate(11deg); animation: sticker-float 6.4s ease-in-out infinite reverse; }
+.deco-item-1 { width: 54px; opacity: 0.8; right: max(16px, calc(50% - 660px)); top: 9%; transform: rotate(12deg); animation: sticker-float 8.6s ease-in-out infinite; }
+.deco-item-2 { width: 46px; opacity: 0.72; left: max(16px, calc(50% - 656px)); top: 38%; transform: rotate(-14deg); animation: sticker-float 7.1s ease-in-out infinite reverse; }
+@media (min-width: 1240px) and (max-width: 1499px) {
+  .deco { width: min(72px, calc((100vw - 1140px) / 2)); opacity: 0.66; }
+  .deco-slot-1 { left: max(8px, calc(50% - 560px - min(72px, calc((100vw - 1140px) / 2)))); }
+  .deco-slot-3 { left: max(8px, calc(50% - 560px - min(60px, calc((100vw - 1140px) / 2)))); width: min(60px, calc((100vw - 1140px) / 2)); }
+  .deco-slot-5 { left: max(8px, calc(50% - 560px - min(64px, calc((100vw - 1140px) / 2)))); width: min(64px, calc((100vw - 1140px) / 2)); }
+  .deco-slot-2 { right: max(8px, calc(50% - 560px - min(68px, calc((100vw - 1140px) / 2)))); width: min(68px, calc((100vw - 1140px) / 2)); }
+  .deco-slot-4 { right: max(8px, calc(50% - 560px - min(72px, calc((100vw - 1140px) / 2)))); }
+  .deco-slot-6 { right: max(8px, calc(50% - 560px - min(56px, calc((100vw - 1140px) / 2)))); width: min(56px, calc((100vw - 1140px) / 2)); }
+  .deco-item { width: 40px; opacity: 0.6; }
+  .deco-item-1 { right: max(8px, calc(50% - 606px)); }
+  .deco-item-2 { left: max(8px, calc(50% - 602px)); }
+}
+@media (max-width: 1239px) {
+  .deco { display: none; }
+  .deco-item { width: 38px; opacity: 0.34; }
+  .deco-item-1 { right: 10px; top: 12%; }
+  .deco-item-2 { left: 10px; top: 44%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deco, .deco-item { animation: none; }
+  .portrait:active { transform: none; }
+}
+.deco figcaption { font-size: 7.5px; letter-spacing: 0.08em; overflow: hidden; text-overflow: ellipsis; }

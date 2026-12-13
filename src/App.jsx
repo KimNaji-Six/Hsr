@@ -36,13 +36,13 @@ const SECTION_IDS = [
 
 // Halaman kategori: id rute -> seksi content.json yang ditampilkan.
 const PAGES = [
-  { route: 'patch', icon: 'planet', accent: '#00ff9d', burst: 'pom', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Patch 4.7', sections: ['patch'], desc: 'Karakter baru Aha, map Starfroster, hadiah gratis versi ini.' },
-  { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'eous', art: 'images/artwork-resmi-aeon-aha-karakter.webp', label: 'Banner / Warp', sections: ['banner'], desc: 'Banner Aha sepanjang versi dan rerun Fase 2 pilih satu.' },
-  { route: 'endgame', icon: 'trophy', accent: '#b388ff', burst: 'pom', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
-  { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'eous', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
-  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'pom', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
+  { route: 'patch', icon: 'planet', accent: '#00ff9d', burst: 'march7', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Patch 4.7', sections: ['patch'], desc: 'Karakter baru Aha, map Starfroster, hadiah gratis versi ini.' },
+  { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'aha', art: 'images/artwork-resmi-aeon-aha-karakter.webp', label: 'Banner / Warp', sections: ['banner'], desc: 'Banner Aha sepanjang versi dan rerun Fase 2 pilih satu.' },
+  { route: 'endgame', icon: 'trophy', accent: '#b388ff', burst: 'jing-yuan', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
+  { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
+  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
   { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
-  { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'pom', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
+  { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
 ];
 
 const SECTION_PAGE = {
@@ -85,12 +85,13 @@ const FILTERS = [
 
 // Menu berhias HSR/cyberpunk: ikon SVG inline ringan per kategori
 // (tanpa unduhan gambar baru) + aksen neon dan stiker burst khas.
-const HOME_MENU = { icon: 'home', accent: '#00d5ff', burst: 'pom' };
-const REDEEM_MENU = { icon: 'gem', accent: '#fcee0a', burst: 'eous' };
-const BURST_ART = {
-  pom: 'images/pom-pom-kondektur-astral-express.webp',
-  eous: 'images/bangboo-eous-dari-zenless-zone.webp',
-};
+const HOME_MENU = { icon: 'home', accent: '#00d5ff', burst: 'stelle' };
+const REDEEM_MENU = { icon: 'gem', accent: '#fcee0a', burst: 'topaz-numby' };
+// Stiker chibi resmi per menu (beragam, bukan Pom-Pom/Eous saja).
+const BURST_ART = Object.fromEntries(
+  ['march7', 'aha', 'jing-yuan', 'huohuo', 'robin', 'eous', 'welt', 'stelle', 'topaz-numby']
+    .map((k) => [k, `images/stiker-${k}.webp`]),
+);
 
 function MenuIcon({ name }) {
   const paths = {
@@ -139,6 +140,85 @@ function MenuBurst({ burst }) {
         </span>
       ))}
     </div>
+  );
+}
+
+// Hiasan background beragam per halaman: stiker chibi resmi
+// berganti set tiap rute, bingkai bervariasi (polaroid, tiket,
+// lencana, gelembung chat, kartu HUD, polos melayang), ikon item
+// HSR, ukuran/rotasi/warna tidak seragam. Semua di margin belakang
+// konten; di HP hanya ikon kecil samar di tepi.
+const DECOR_SETS = {
+  '': [
+    ['march7', 'polaroid', 'MARCH 7TH'], ['stelle', 'chat'], ['himeko', 'badge'],
+    ['dan-heng', 'plain'], ['welt', 'ticket', 'EXPRESS'], ['herta', 'hud'],
+  ],
+  patch: [
+    ['aha', 'badge'], ['cyrene', 'polaroid', 'CYRENE'], ['phainon', 'plain'],
+    ['castorice', 'chat'], ['aglaea', 'ticket', 'AMPHOREUS'], ['tribbie', 'hud'],
+  ],
+  banner: [
+    ['kafka', 'polaroid', 'KAFKA'], ['silver-wolf', 'hud'], ['aventurine', 'ticket', 'WARP'],
+    ['topaz-numby', 'plain'], ['fu-xuan', 'badge'], ['jing-yuan', 'chat'],
+  ],
+  endgame: [
+    ['jing-yuan', 'badge'], ['huohuo', 'chat'], ['boothill', 'polaroid', 'BOOTHILL'],
+    ['rappa', 'plain'], ['sunday', 'ticket', 'PENACONY'], ['kafka', 'hud'],
+  ],
+  event: [
+    ['huohuo', 'polaroid', 'HUOHUO'], ['march7', 'plain'], ['robin', 'chat'],
+    ['firefly', 'badge'], ['stelle', 'ticket', 'EVENT'], ['topaz-numby', 'hud'],
+  ],
+  livestream: [
+    ['robin', 'badge'], ['sunday', 'polaroid', 'SUNDAY'], ['aha', 'plain'],
+    ['march7', 'chat'], ['herta', 'ticket', 'LIVE'], ['silver-wolf', 'hud'],
+  ],
+  'versi-4-8': [
+    ['eous', 'polaroid', 'EOUS'], ['firefly', 'plain'], ['robin', 'ticket', 'ZZZ × HSR'],
+    ['aventurine', 'chat'], ['cyrene', 'badge'], ['stelle', 'hud'],
+  ],
+  linimasa: [
+    ['welt', 'badge'], ['dan-heng', 'polaroid', 'DAN HENG'], ['himeko', 'plain'],
+    ['fu-xuan', 'chat'], ['phainon', 'ticket', 'TRAILBLAZE'], ['castorice', 'hud'],
+  ],
+};
+const DECOR_ITEMS = {
+  '': ['stellar-jade', 'special-pass'], patch: ['oneiric-shard', 'trailblaze-power'],
+  banner: ['special-pass', 'stellar-jade'], endgame: ['undying-starlight', 'credit'],
+  event: ['credit', 'stellar-jade'], livestream: ['special-pass', 'oneiric-shard'],
+  'versi-4-8': ['star-rail-pass', 'stellar-jade'], linimasa: ['trailblaze-power', 'undying-starlight'],
+};
+function BgDecor({ route }) {
+  const set = DECOR_SETS[route] || DECOR_SETS[''];
+  const items = DECOR_ITEMS[route] || DECOR_ITEMS[''];
+  return (
+    <>
+      <figure className="sticker sticker-pompom">
+        <img src="images/pom-pom-kondektur-astral-express.webp" alt="" loading="lazy" decoding="async" />
+        <figcaption>POM-POM · KONDEKTUR</figcaption>
+      </figure>
+      <figure className="sticker sticker-bangboo">
+        <img src="images/stiker-eous.webp" alt="" loading="lazy" decoding="async" />
+        <figcaption>EOUS · BANGBOO</figcaption>
+      </figure>
+      <span className="bg-glyph glyph-quantum">◆</span>
+      <span className="bg-glyph glyph-ice">✦</span>
+      <span className="bg-glyph glyph-star">★</span>
+      <span className="bg-glyph glyph-fire">◆</span>
+      <span className="bg-glyph glyph-wind">✦</span>
+      <span className="bg-glyph glyph-lightning">★</span>
+      <span className="bg-glyph glyph-imaginary">◆</span>
+      {set.map(([slug, frame, label], i) => (
+        <figure key={`${route}-${slug}-${i}`} className={`deco deco-${frame} deco-slot-${i + 1}`}>
+          <img src={`images/stiker-${slug}.webp`} alt="" loading="lazy" decoding="async" />
+          {label && <figcaption>{label}</figcaption>}
+        </figure>
+      ))}
+      {items.map((slug, i) => (
+        <img key={`${route}-item-${slug}`} className={`deco-item deco-item-${i + 1}`}
+          src={`images/ikon-${slug}.webp`} alt="" loading="lazy" decoding="async" />
+      ))}
+    </>
   );
 }
 
@@ -406,13 +486,26 @@ const HIRES = new Set([
   'splash-art-yukong-di-atas','artwork-resmi-ellen-joe-dari','artwork-resmi-astra-yao-berbaring',
   'splash-art-robin-di-dalam','splash-art-aventurine-duduk-di','key-visual-kolaborasi-hsr-zenless',
   'map-baru-starfroster-taman-hiburan','artwork-resmi-silver-wolf-lv',
+  'artwork-resmi-event-planar-fissure','artwork-resmi-event-realm-of',
+  'artwork-event-relic-recon-dengan','layar-event-interastral-peace-gala',
+  'cuplikan-event-the-fluffy-movie','sunday-tampil-di-panggung-phantasia',
+  'artwork-konser-honkai-star-rail','artwork-resmi-mode-pure-fiction',
+  'artwork-resmi-mode-apocalyptic-shadow','layar-mode-memory-of-chaos',
+  'asat-pramad-bos-final-anomaly','bangboo-eous-dari-zenless-zone',
+  'artwork-yao-guang-dan-sparxie',
 ]);
 function srcSetFor(src) {
   const m = (src || '').match(/^(images\/)(.+)\.webp$/);
   if (!m || !HIRES.has(m[2])) return undefined;
-  return `${src} 800w, ${m[1]}${m[2]}-lg.webp 1280w`;
+  return `${src} 720w, ${m[1]}${m[2]}-lg.webp 1280w`;
 }
 const ART_SIZES = '(max-width: 760px) calc(100vw - 32px), 1048px';
+const TILE_SIZES = '(max-width: 760px) calc(100vw - 32px), 520px';
+function portraitSrcSet(src) {
+  const m = (src || '').match(/^(images\/)(.+)\.webp$/);
+  if (!m || !HIRES.has(m[2])) return undefined;
+  return `${m[1]}${m[2]}-sm.webp 360w, ${src} 800w`;
+}
 function thumbFor(src) {
   const m = (src || '').match(/^(images\/)(.+)\.webp$/);
   return m && HIRES.has(m[2]) ? `${m[1]}${m[2]}-sm.webp` : src;
@@ -523,7 +616,7 @@ function GachaEntry({ entry, sectionId, variant }) {
             className="gacha-art-img"
             src={artSrc}
             srcSet={srcSetFor(artSrc)}
-            sizes={ART_SIZES}
+            sizes={variant === 'tile' ? TILE_SIZES : ART_SIZES}
             alt={artAlt}
             loading="lazy"
             decoding="async"
@@ -613,7 +706,7 @@ function GachaEntry({ entry, sectionId, variant }) {
                 onFocus={() => preload(ch.art)}
                 onTouchStart={() => preload(ch.art)}
               >
-                <img src={thumbFor(ch.art)} alt="" loading="lazy" decoding="async" style={ch.pos ? { objectPosition: ch.pos } : undefined} />
+                <img src={thumbFor(ch.art)} srcSet={portraitSrcSet(ch.art)} sizes="360px" alt="" loading="lazy" decoding="async" style={ch.pos ? { objectPosition: ch.pos } : undefined} />
                 <span>{ch.caption}</span>
               </button>
             ))}
@@ -856,7 +949,7 @@ export default function App() {
       id: `${Date.now()}-${Math.random()}`,
       x,
       y,
-      kind: menu.burst || 'pom',
+      kind: menu.burst || 'march7',
       accent: menu.accent || '#00d5ff',
     });
     menuBurstTimer.current = window.setTimeout(() => setMenuBurst(null), 720);
@@ -1275,34 +1368,8 @@ export default function App() {
             <path d="M1120 760 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5 -7.5 -7.5 -2.5 7.5 -2.5 z" />
           </g>
         </svg>
-        <img className="bg-map" src="images/map-baru-starfroster-taman-hiburan-sm.webp" alt="" loading="lazy" decoding="async" />
-        <figure className="sticker sticker-pompom">
-          <img src="images/pom-pom-kondektur-astral-express.webp" alt="" loading="lazy" decoding="async" />
-          <figcaption>POM-POM · KONDEKTUR</figcaption>
-        </figure>
-        <figure className="sticker sticker-bangboo">
-          <img src="images/bangboo-eous-dari-zenless-zone.webp" alt="" loading="lazy" decoding="async" />
-          <figcaption>EOUS · BANGBOO</figcaption>
-        </figure>
-        <span className="bg-glyph glyph-quantum">◆</span>
-        <span className="bg-glyph glyph-ice">✦</span>
-        <span className="bg-glyph glyph-star">★</span>
-        <span className="bg-glyph glyph-fire">◆</span>
-        <span className="bg-glyph glyph-wind">✦</span>
-        <span className="bg-glyph glyph-lightning">★</span>
-        <span className="bg-glyph glyph-imaginary">◆</span>
-        <figure className="sticker sticker-mini sticker-mini-aha">
-          <img src="images/artwork-resmi-aeon-aha-karakter-sm.webp" alt="" loading="lazy" decoding="async" />
-        </figure>
-        <figure className="sticker sticker-mini sticker-mini-pom">
-          <img src="images/pom-pom-kondektur-astral-express.webp" alt="" loading="lazy" decoding="async" />
-        </figure>
-        <figure className="sticker sticker-mini sticker-mini-eous">
-          <img src="images/bangboo-eous-dari-zenless-zone.webp" alt="" loading="lazy" decoding="async" />
-        </figure>
-        <figure className="sticker sticker-mini sticker-mini-pom2">
-          <img src="images/pom-pom-kondektur-astral-express.webp" alt="" loading="lazy" decoding="async" />
-        </figure>
+        <img className="bg-map" src="images/map-baru-starfroster-taman-hiburan.webp" alt="" loading="lazy" decoding="async" />
+        <BgDecor route={route.page} />
       </div>
       <a className="skip-link" href="#konten">
         Lewati ke konten
@@ -1502,6 +1569,7 @@ export default function App() {
           <>
             <section className="hero-banner">
               {(heroChar || heroImg) && (
+                <div className="hero-art-clip" aria-hidden="true">
                 <img
                   key={heroChar ? heroChar.art : heroImg.src}
                   className="hero-banner-art gacha-art-img"
@@ -1512,6 +1580,7 @@ export default function App() {
                   style={heroChar?.pos ? { objectPosition: heroChar.pos } : undefined}
                   fetchPriority="high"
                 />
+                </div>
               )}
               <div className="hero-banner-shade" aria-hidden="true" />
               <div className="hero-banner-content">
@@ -1546,7 +1615,7 @@ export default function App() {
                       onFocus={() => preload(ch.art)}
                       onTouchStart={() => preload(ch.art)}
                     >
-                      <img src={thumbFor(ch.art)} alt="" loading="lazy" decoding="async" style={{ objectPosition: ch.pos }} />
+                      <img src={thumbFor(ch.art)} srcSet={portraitSrcSet(ch.art)} sizes="300px" alt="" loading="lazy" decoding="async" style={{ objectPosition: ch.pos }} />
                       <span>{ch.name.replace('Aeon ★ ', '')} {ch.star.length === 5 ? '★5' : '★4'}</span>
                     </button>
                   ))}
@@ -1831,8 +1900,8 @@ export default function App() {
           )}
           <p>
             Halaman penggemar, bukan resmi. Honkai: Star Rail dan seluruh artwork
-            (termasuk artwork Light Cone dan stiker hiasan Pom-Pom/Bangboo) adalah milik HoYoverse; gambar Light Cone
-            berasal dari materi resmi HoYoverse/HoYoLAB. Status dan hitung mundur mengikuti tanggal
+            (termasuk artwork Light Cone, stiker chibi, dan ikon item hiasan) adalah milik HoYoverse; gambar Light Cone
+            dan stiker berasal dari materi resmi HoYoverse/HoYoLAB. Status dan hitung mundur mengikuti tanggal
             perangkatmu.
           </p>
         </footer>
