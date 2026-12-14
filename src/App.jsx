@@ -816,6 +816,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const menuBurstTimer = useRef(null);
   const mainRef = useRef(null);
+  const stickyHeadRef = useRef(null);
   const tabsRef = useRef(null);
   const searchInputRef = useRef(null);
   const toastTimer = useRef(null);
@@ -1066,6 +1067,35 @@ export default function App() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Tinggi header lengket diukur langsung dari tampilan sebenarnya
+  // dan disimpan sebagai CSS variable --sticky-head-h. Panel Code
+  // Redeem Terbaru mulai tepat di bawah bar menu navigasi memakai
+  // nilai ini, jadi tetap pas saat header HP menyusut, layar
+  // diputar, atau ukuran jendela berubah (bukan offset tebakan).
+  useEffect(() => {
+    const head = stickyHeadRef.current;
+    if (!head) return undefined;
+    const root = document.documentElement;
+    const measure = () => {
+      const h = Math.ceil(head.getBoundingClientRect().height);
+      root.style.setProperty('--sticky-head-h', `${h}px`);
+    };
+    measure();
+    let observer = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(head);
+    }
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', measure);
+      root.style.removeProperty('--sticky-head-h');
+    };
   }, []);
 
   // Menu aktif otomatis digeser masuk layar di HP (kritik #7),
@@ -1471,7 +1501,7 @@ export default function App() {
       <a className="skip-link" href="#konten">
         Lewati ke konten
       </a>
-      <div className={`sticky-head${headCompact && !searchOpen && !searching ? ' head-compact' : ''}`}>
+      <div ref={stickyHeadRef} className={`sticky-head${headCompact && !searchOpen && !searching ? ' head-compact' : ''}`}>
         <header className="topbar">
           <a
             className="brand menu-pop"

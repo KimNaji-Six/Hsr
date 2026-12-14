@@ -2211,3 +2211,30 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
      sisanya digulir di dalam panel. */
   .redeem-sheet { max-height: calc(100dvh - 172px); }
 }
+
+/* ---------- Panel Code Redeem Terbaru di bawah bar menu (Jax 14 Des 2026) ----------
+   Screenshot Jax: tepi atas panel tertutup bar menu navigasi
+   lengket, judul kepotong. Penyebab: overlay panel dirender di
+   dalam <main> (position:relative; z-index:1), jadi z-index:80
+   overlay terkurung di bawah .sticky-head (z-index:50); panel
+   yang rata tengah/bawah dan lebih tinggi dari sisa layar naik
+   sampai ke bawah bar menu. Perbaikan sama seperti ruang: overlay
+   mulai tepat di bawah header lengket memakai --sticky-head-h
+   (tinggi header aktual, diisi ResizeObserver di App.jsx), panel
+   rata atas dengan max-height sisa layar dan gulir internal bila
+   isinya lebih tinggi. Tetap pas saat header HP menyusut, layar
+   diputar, atau ukuran berubah. Isi panel tidak berubah. */
+.sheet-overlay {
+  top: var(--sticky-head-h, 0px);
+  align-items: start;
+  padding: 12px;
+  overflow: hidden;
+}
+.redeem-sheet {
+  width: min(560px, 100%);
+  max-height: calc(100dvh - var(--sticky-head-h, 0px) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  border-bottom: 1px solid rgba(0,213,255,0.45);
+}
