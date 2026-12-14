@@ -43,7 +43,7 @@ const PAGES = [
   { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
   { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
   { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
-  { route: 'seputar-info', icon: 'news', accent: '#69f0ae', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Seputar Info', sections: ['seputar-info'], desc: 'Kabar terbaru per 14 Des 2026: endgame baru, versi 4.8, Terra Innominata, kolaborasi Tifa.' },
+  { route: 'seputar-info', icon: 'news', accent: '#69f0ae', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Seputar Info', sections: ['seputar-info'], desc: 'Dokumen blog kabar resmi yang belum ada di halaman lain: kode HoYoFair, giveaway, toko 4.8, merchandise.' },
   { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
 ];
 
@@ -182,6 +182,10 @@ const DECOR_SETS = {
     ['eous', 'polaroid', 'EOUS'], ['firefly', 'plain'], ['robin', 'ticket', 'ZZZ × HSR'],
     ['aventurine', 'chat'], ['cyrene', 'badge'], ['stelle', 'hud'],
   ],
+  'seputar-info': [
+    ['march7', 'polaroid', 'MARCH 7TH'], ['silver-wolf', 'hud'], ['herta', 'chat'],
+    ['stelle', 'plain'], ['kafka', 'ticket', 'INFO'], ['huohuo', 'badge'],
+  ],
   linimasa: [
     ['welt', 'badge'], ['dan-heng', 'polaroid', 'DAN HENG'], ['himeko', 'plain'],
     ['fu-xuan', 'chat'], ['phainon', 'ticket', 'TRAILBLAZE'], ['castorice', 'hud'],
@@ -191,7 +195,7 @@ const DECOR_ITEMS = {
   '': ['stellar-jade', 'special-pass'], patch: ['oneiric-shard', 'trailblaze-power'],
   banner: ['special-pass', 'stellar-jade'], endgame: ['undying-starlight', 'credit'],
   event: ['credit', 'stellar-jade'], livestream: ['special-pass', 'oneiric-shard'],
-  'versi-4-8': ['star-rail-pass', 'stellar-jade'], linimasa: ['trailblaze-power', 'undying-starlight'],
+  'versi-4-8': ['star-rail-pass', 'stellar-jade'], 'seputar-info': ['stellar-jade', 'credit'], linimasa: ['trailblaze-power', 'undying-starlight'],
 };
 function BgDecor({ route }) {
   const set = DECOR_SETS[route] || DECOR_SETS[''];
@@ -896,7 +900,10 @@ export default function App() {
   // Blok terstruktur gaya banner gacha per seksi kategori.
   const sectionBlocks = useMemo(() => {
     const map = {};
-    for (const id of ['patch', 'banner', 'endgame', 'event', 'livestream', 'next', 'seputar-info']) {
+    // Seputar Info sengaja TIDAK masuk blok gacha: formatnya dokumen
+    // blog satu lembar kertas (arahan Jax 14 Des 2026), dirender
+    // apa adanya lewat renderSection + kelas .blog-section.
+    for (const id of ['patch', 'banner', 'endgame', 'event', 'livestream', 'next']) {
       if (!sections[id]) continue;
       const blocks = parseBlocks(sections[id]);
       if (id === 'endgame') {
@@ -1313,7 +1320,11 @@ export default function App() {
     const sec = sections[id];
     if (!sec) return null;
     return (
-      <section key={id} data-section-id={id} className="section">
+      <section
+        key={id}
+        data-section-id={id}
+        className={id === 'seputar-info' ? 'section blog-section' : 'section'}
+      >
         {heading !== false && <h2 className="section-title">{heading || sec.label}</h2>}
         <div className="section-body" dangerouslySetInnerHTML={{ __html: sec.html }} />
       </section>
@@ -1325,7 +1336,7 @@ export default function App() {
   const renderSectionGacha = (id) => {
     const blocks = sectionBlocks[id];
     if (!blocks) return renderSection(id, false);
-    const variant = id === 'event' || id === 'endgame' || id === 'seputar-info' ? 'tile' : 'banner';
+    const variant = id === 'event' || id === 'endgame' ? 'tile' : 'banner';
     const out = [];
     let tileRun = [];
     const flushTiles = () => {
