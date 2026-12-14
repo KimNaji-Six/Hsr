@@ -91,6 +91,18 @@ const FILTERS = [
 // (tanpa unduhan gambar baru) + aksen neon dan stiker burst khas.
 const HOME_MENU = { icon: 'home', accent: '#00d5ff', burst: 'stelle' };
 const REDEEM_MENU = { icon: 'gem', accent: '#fcee0a', burst: 'topaz-numby' };
+// Code redeem terbaru di luar livestream (HoYoFair, arahan Jax
+// 14 Des 2026): hadiah ditampilkan di sebelah kanan kode di panel
+// redeem. Tenggat sumber tidak kompak; batas aman 17 Des 2026.
+const LATEST_CODES = [
+  { code: 'REDVELVETFR1', reward: '60 Stellar Jade' },
+  { code: '2026HYFXOXO', reward: '60 Stellar Jade' },
+];
+const LATEST_CODE_SOURCES = [
+  ['PinoyGamer', 'https://pinoygamer.ph/threads/honkai-star-rail-redeem-codes-for-december-2026-5-new-codes.36579/'],
+  ['GamingOnPhone', 'https://gamingonphone.com/guides/honkai-star-rail-redeem-codes-and-how-to-use-them/'],
+  ['TimeSaver', 'https://timesaver.gg/blog/honkai-star-rail-codes'],
+];
 // Stiker chibi resmi per menu (beragam, bukan Pom-Pom/Eous saja).
 const BURST_ART = Object.fromEntries(
   ['march7', 'aha', 'jing-yuan', 'huohuo', 'robin', 'eous', 'welt', 'stelle', 'topaz-numby']
@@ -1393,7 +1405,7 @@ export default function App() {
   };
 
   return (
-    <div className="app">
+    <div className={`app route-${route.page || 'beranda'}`}>
       {/* Hiasan background HSR: rel bintang + rasi (SVG) dan stiker
           Pom-Pom/Bangboo berbingkai HUD di margin. Di belakang konten,
           tidak menerima klik, gerak melayang transform saja. */}
@@ -1502,7 +1514,7 @@ export default function App() {
             aria-haspopup="dialog"
           >
             <MenuIcon name="gem" />
-            <span>Redeem 300 Jade</span>
+            <span>Code Redeem Terbaru</span>
             <span className="menu-spark" aria-hidden="true">✦</span>
           </button>
         </header>
@@ -1770,7 +1782,7 @@ export default function App() {
                     aria-haspopup="dialog"
                   >
                     <MenuIcon name="gem" />
-                    <span>Kode redeem terbaru</span>
+                    <span>Code Redeem Terbaru</span>
                     <span className="menu-spark" aria-hidden="true">✦</span>
                   </button>
                 </div>
@@ -2004,50 +2016,56 @@ export default function App() {
               className="redeem-sheet"
               role="dialog"
               aria-modal="true"
-              aria-label="Kode redeem terbaru dari livestream"
+              aria-label="Code Redeem Terbaru"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="sheet-head">
                 <div>
-                  <p className="kicker">Livestream 4.8</p>
-                  <h2>Kode Redeem Terbaru</h2>
+                  <p className="kicker">Kode aktif · HoYoFair</p>
+                  <h2>Code Redeem Terbaru</h2>
                 </div>
                 <button type="button" className="sheet-close" aria-label="Tutup panel kode redeem" onClick={() => setRedeemOpen(false)}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
                 </button>
               </div>
-              {codesAlive ? (
-                <>
-                  <p className="sheet-sub">
-                    Total 300 Stellar Jade. Berakhir dalam{' '}
-                    <b className="timer-inline" data-countdown={meta.codesExpire}>—</b>{' '}
-                    (14 Des 00:00 UTC+8). Ketuk kode untuk menyalin:
-                  </p>
-                  <div className="sheet-codes">
-                    {meta.codes.map((code) => (
-                      <button key={code} type="button" className="sheet-code" onClick={(e) => copyCode(code, e.currentTarget)}>
-                        <span>{code}</span>
-                        <small>100 Stellar Jade · ketuk untuk menyalin</small>
-                      </button>
-                    ))}
+              <p className="sheet-sub">
+                Dua kode HoYoFair di luar livestream, masih tercatat aktif.
+                Tenggatnya tidak kompak antar-sumber — batas amannya{' '}
+                <b>17 Des 2026</b>, jadi redeem sekarang juga. Ketuk kode
+                untuk menyalin; hadiahnya di sebelah kanan kode:
+              </p>
+              <div className="sheet-codes">
+                {LATEST_CODES.map(({ code, reward }) => (
+                  <div key={code} className="sheet-code-row">
+                    <button type="button" className="sheet-code-main" onClick={(e) => copyCode(code, e.currentTarget)} aria-label={`Salin kode ${code}, hadiah ${reward}`}>
+                      {code}
+                    </button>
+                    <span className="sheet-code-reward">{reward}</span>
                   </div>
-                </>
-              ) : (
-                <>
-                  <p className="sheet-sub">
-                    Kode livestream 4.8 sudah kedaluwarsa (berakhir 14 Des 00:00 UTC+8).
-                    Kode di bawah hanya arsip:
-                  </p>
-                  <div className="sheet-codes">
-                    {meta.codes.map((code) => (
-                      <span key={code} className="sheet-code expired">
-                        <span>{code}</span>
-                        <small>Sudah hangus</small>
-                      </span>
-                    ))}
+                ))}
+              </div>
+              <p className="sheet-sources">
+                Sumber:{' '}
+                {LATEST_CODE_SOURCES.map(([label, href], i) => (
+                  <span key={href}>
+                    {i > 0 && ' · '}
+                    <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                  </span>
+                ))}
+              </p>
+              <h3 className="sheet-archive-title">Arsip kode livestream 4.8 — sudah hangus</h3>
+              <p className="sheet-sub">
+                Berakhir 14 Des 00:00 UTC+8. Kode di bawah hanya arsip,
+                tidak bisa dipakai lagi:
+              </p>
+              <div className="sheet-codes">
+                {meta.codes.map((code) => (
+                  <div key={code} className="sheet-code-row expired">
+                    <span className="sheet-code-main">{code}</span>
+                    <span className="sheet-code-reward">100 Stellar Jade</span>
                   </div>
-                </>
-              )}
+                ))}
+              </div>
               <a className="ghost sheet-link" href="#/livestream" onClick={() => setRedeemOpen(false)}>
                 Detail livestream &amp; kode →
               </a>
