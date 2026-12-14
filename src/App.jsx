@@ -30,6 +30,7 @@ const SECTION_IDS = [
   'event',
   'livestream',
   'next',
+  'seputar-info',
   'linimasa',
   'penutup',
 ];
@@ -42,6 +43,7 @@ const PAGES = [
   { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
   { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
   { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
+  { route: 'seputar-info', icon: 'news', accent: '#69f0ae', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Seputar Info', sections: ['seputar-info'], desc: 'Kabar terbaru per 14 Des 2026: endgame baru, versi 4.8, Terra Innominata, kolaborasi Tifa.' },
   { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
 ];
 
@@ -55,6 +57,7 @@ const SECTION_PAGE = {
   event: 'event',
   livestream: 'livestream',
   next: 'versi-4-8',
+  'seputar-info': 'seputar-info',
   linimasa: 'linimasa',
   penutup: 'linimasa',
 };
@@ -68,6 +71,7 @@ const LEGACY_HASH = {
   event: 'event',
   livestream: 'livestream',
   next: 'versi-4-8',
+  'seputar-info': 'seputar-info',
   linimasa: 'linimasa',
   mendesak: '',
   prioritas: '',
@@ -104,6 +108,7 @@ function MenuIcon({ name }) {
     rocket: <><path d="M12 3c3.2 2.2 4.8 5.7 4.8 9.7l-4.8 4.8-4.8-4.8C7.2 8.7 8.8 5.2 12 3z" /><circle cx="12" cy="9" r="2" /><path d="M7.5 13.5 4.8 15l1.2 3.2M16.5 13.5l2.7 1.5-1.2 3.2M10 19.2c.5 1 .9 1.5 2 2 1.1-.5 1.5-1 2-2" /></>,
     rail: <><path d="M7 3v18M17 3v18M4.5 7h15M4.5 12h15M4.5 17h15" /><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" /></>,
     gem: <><path d="m7 4h10l3.5 5L12 20 3.5 9z" /><path d="M3.5 9h17M12 20 8.8 9 12 4l3.2 5z" /></>,
+    news: <><path d="M5 4h13v16H6a1 1 0 0 1-1-1z" /><path d="M18 8h1.5A1.5 1.5 0 0 1 21 9.5V18a2 2 0 0 1-2 2" /><path d="M8 8h6M8 12h7M8 16h5" /></>,
     search: <><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.6 15.6 4.4 4.4" /><path d="m10.8 7.8.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="currentColor" stroke="none" /></>,
   };
   return (
@@ -446,6 +451,7 @@ const RIBBON = {
   event: 'Event',
   endgame: 'Endgame',
   livestream: 'Livestream',
+  'seputar-info': 'Seputar Info',
 };
 
 
@@ -890,7 +896,7 @@ export default function App() {
   // Blok terstruktur gaya banner gacha per seksi kategori.
   const sectionBlocks = useMemo(() => {
     const map = {};
-    for (const id of ['patch', 'banner', 'endgame', 'event', 'livestream', 'next']) {
+    for (const id of ['patch', 'banner', 'endgame', 'event', 'livestream', 'next', 'seputar-info']) {
       if (!sections[id]) continue;
       const blocks = parseBlocks(sections[id]);
       if (id === 'endgame') {
@@ -1319,7 +1325,7 @@ export default function App() {
   const renderSectionGacha = (id) => {
     const blocks = sectionBlocks[id];
     if (!blocks) return renderSection(id, false);
-    const variant = id === 'event' || id === 'endgame' ? 'tile' : 'banner';
+    const variant = id === 'event' || id === 'endgame' || id === 'seputar-info' ? 'tile' : 'banner';
     const out = [];
     let tileRun = [];
     const flushTiles = () => {
@@ -1864,7 +1870,7 @@ export default function App() {
               <p className="lede">{currentPage.desc}</p>
               {/* Halaman Versi 4.8 isinya semua akan datang, filter
                   status di sana tidak berguna (kritik #5). */}
-              {route.page !== 'versi-4-8' && (
+              {route.page !== 'versi-4-8' && route.page !== 'seputar-info' && (
                 <div className="scroll-row-wrap filters-wrap">
                   <div
                     className="filters"
