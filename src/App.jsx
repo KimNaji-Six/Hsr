@@ -1501,7 +1501,7 @@ export default function App() {
       <a className="skip-link" href="#konten">
         Lewati ke konten
       </a>
-      <div ref={stickyHeadRef} className={`sticky-head${headCompact && !searchOpen && !searching ? ' head-compact' : ''}`}>
+      <div ref={stickyHeadRef} className={`sticky-head${headCompact && !searchOpen && !searching ? ' head-compact' : ''}${searchOpen || searching ? ' search-open' : ''}`}>
         <header className="topbar">
           <a
             className="brand menu-pop"

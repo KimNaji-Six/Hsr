@@ -2247,3 +2247,37 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   color: #e6f0fa;
   cursor: default;
 }
+
+/* Tampilan HP konsisten (Jax 15 Des 2026): header tidak lagi
+   berubah tinggi saat scroll. Sebelumnya topbar 102px di 390px
+   dan 152px di 360px menyusut jadi 52px saat scroll, seluruh
+   isi halaman meloncat naik 50-100px dan letaknya terasa
+   berubah-ubah. Sekarang topbar HP selalu satu baris ringkas
+   (brand + ikon cari + redeem); kotak cari tampil sebagai
+   panel melayang di bawah header, tidak mendorong isi. */
+@media (max-width: 760px) {
+  .topbar { flex-wrap: nowrap; }
+  .topbar .search { display: none; }
+  .topbar .search-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex: none; margin-left: auto;
+    background: rgba(13,20,32,0.95); border: 1px solid var(--border);
+    border-radius: 4px; clip-path: var(--chamfer-sm); color: var(--primary);
+  }
+  .topbar .brand { font-size: clamp(15px, 4.3vw, 18px); }
+  .topbar .cta {
+    flex: none; margin-left: 0;
+    padding: 8px 10px; font-size: 13px; gap: 5px;
+  }
+  .topbar .cta .menu-spark { display: none; }
+  .sticky-head { position: sticky; }
+  .sticky-head.search-open .topbar .search {
+    display: flex; position: absolute; z-index: 60;
+    top: calc(100% + 6px); left: var(--pad-x); right: var(--pad-x);
+    margin: 0; box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+  }
+}
+/* Angka hitung mundur tidak mengubah lebar tiap detik */
+.timer, .timer-inline, .u-count, .prog-label {
+  font-variant-numeric: tabular-nums;
+}
