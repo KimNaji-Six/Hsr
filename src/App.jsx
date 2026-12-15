@@ -814,6 +814,7 @@ export default function App() {
   // diganti tombol ikon cari) supaya tidak memakan seperlima layar.
   const [headCompact, setHeadCompact] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const menuBurstTimer = useRef(null);
   const mainRef = useRef(null);
   const stickyHeadRef = useRef(null);
@@ -1550,7 +1551,7 @@ export default function App() {
         </header>
         <div className="scroll-row-wrap tabs-wrap">
         <nav
-          className="tabs"
+          className={"tabs" + (menuOpen ? " menu-open" : "")}
           aria-label="Halaman"
           ref={tabsRef}
           onScroll={(e) => {
@@ -1586,6 +1587,16 @@ export default function App() {
               <span className="menu-spark" aria-hidden="true">✦</span>
             </a>
           ))}
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Tutup menu' : 'Munculkan semua menu'}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span>{menuOpen ? 'Tutup menu' : 'Semua menu'}</span>
+            <svg className="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+          </button>
         </nav>
         </div>
       </div>

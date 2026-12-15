@@ -2326,3 +2326,29 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
     box-shadow: 0 14px 30px rgba(0,0,0,0.62), 0 2px 14px rgba(0,213,255,0.28);
   }
 }
+
+/* Menu HP diperkecil + panah pemuncul semua menu (Jax 15 Des
+   2026): keadaan tertutup hanya satu baris 5 menu pertama,
+   di bawahnya bilah panah "Semua menu"; diketuk, kesembilan
+   menu muncul grid 5x2 dan panahnya berputar jadi "Tutup menu".
+   Desktop tidak berubah, tombol panah disembunyikan. */
+.menu-toggle { display: none; }
+@media (max-width: 760px) {
+  .tabs { padding-bottom: 6px; }
+  .tabs:not(.menu-open) a:nth-child(n+6) { display: none; }
+  .menu-toggle {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 34px; padding: 4px 10px;
+    background: rgba(10,22,38,0.85); color: #7deeff;
+    border: 1px solid rgba(0,213,255,0.5); border-radius: 4px;
+    clip-path: var(--chamfer-sm);
+    font: inherit; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  }
+  .menu-chevron {
+    width: 17px; height: 17px; flex: none;
+    transition: transform 0.25s ease;
+  }
+  .tabs.menu-open .menu-chevron { transform: rotate(180deg); }
+}
