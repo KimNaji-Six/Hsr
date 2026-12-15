@@ -2238,3 +2238,12 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   border-radius: 14px;
   border-bottom: 1px solid rgba(0,213,255,0.45);
 }
+
+/* Kode redeem kadaluarsa dicoret (Jax 15 Des 2026), termasuk di hero */
+.code-btn.expired {
+  text-decoration: line-through;
+  text-decoration-color: #ff7ab8;
+  text-decoration-thickness: 2px;
+  color: #e6f0fa;
+  cursor: default;
+}

@@ -1774,18 +1774,25 @@ export default function App() {
                 )}
                 <div className="hero-codes">
                   <p>
-                    Kode livestream 4.8 berakhir{' '}
-                    <b className="timer-inline" data-countdown={meta.codesExpire}>
-                      —
-                    </b>{' '}
-                    — ketuk untuk menyalin:
+                    {codesAlive ? (
+                      <>
+                        Kode livestream 4.8 berakhir{' '}
+                        <b className="timer-inline" data-countdown={meta.codesExpire}>
+                          —
+                        </b>{' '}
+                        — ketuk untuk menyalin:
+                      </>
+                    ) : (
+                      'Kode livestream 4.8 sudah kadaluarsa:'
+                    )}
                   </p>
                   <div className="code-row">
                     {meta.codes.map((code) => (
                       <button
                         key={code}
                         type="button"
-                        className="code-btn"
+                        className={codesAlive ? 'code-btn' : 'code-btn expired'}
+                        disabled={!codesAlive}
                         onClick={(e) => copyCode(code, e.currentTarget)}
                       >
                         {code}
