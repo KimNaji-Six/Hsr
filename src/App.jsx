@@ -37,14 +37,14 @@ const SECTION_IDS = [
 
 // Halaman kategori: id rute -> seksi content.json yang ditampilkan.
 const PAGES = [
-  { route: 'patch', icon: 'planet', accent: '#00ff9d', burst: 'march7', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Patch 4.7', sections: ['patch'], desc: 'Karakter baru Aha, map Starfroster, hadiah gratis versi ini.' },
-  { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'aha', art: 'images/artwork-resmi-aeon-aha-karakter.webp', label: 'Banner / Warp', sections: ['banner'], desc: 'Banner Aha sepanjang versi dan rerun Fase 2 pilih satu.' },
-  { route: 'endgame', icon: 'trophy', accent: '#b388ff', burst: 'jing-yuan', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
-  { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
-  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
-  { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
-  { route: 'seputar-info', icon: 'news', accent: '#69f0ae', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Seputar Info', sections: ['seputar-info'], desc: 'Dokumen blog kabar resmi yang belum ada di halaman lain: kode HoYoFair, giveaway, toko 4.8, merchandise.' },
-  { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
+  { route: 'patch', icon: 'planet', accent: '#00ff9d', burst: 'march7', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Patch 4.7', short: 'Patch', sections: ['patch'], desc: 'Karakter baru Aha, map Starfroster, hadiah gratis versi ini.' },
+  { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'aha', art: 'images/artwork-resmi-aeon-aha-karakter.webp', label: 'Banner / Warp', short: 'Banner', sections: ['banner'], desc: 'Banner Aha sepanjang versi dan rerun Fase 2 pilih satu.' },
+  { route: 'endgame', icon: 'trophy', accent: '#b388ff', burst: 'jing-yuan', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', short: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
+  { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', short: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
+  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', short: 'Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
+  { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', short: '4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
+  { route: 'seputar-info', icon: 'news', accent: '#69f0ae', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Seputar Info', short: 'Info', sections: ['seputar-info'], desc: 'Dokumen blog kabar resmi yang belum ada di halaman lain: kode HoYoFair, giveaway, toko 4.8, merchandise.' },
+  { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', short: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
 ];
 
 const SECTION_PAGE = {
@@ -1544,7 +1544,7 @@ export default function App() {
             aria-haspopup="dialog"
           >
             <MenuIcon name="gem" />
-            <span>Code Redeem Terbaru</span>
+            <span className="cta-label-full">Code Redeem Terbaru</span><span className="cta-label-short">Redeem</span>
             <span className="menu-spark" aria-hidden="true">✦</span>
           </button>
         </header>
@@ -1569,7 +1569,7 @@ export default function App() {
             onClick={navClick(HOME_MENU)}
           >
             <MenuIcon name={HOME_MENU.icon} />
-            <span>Beranda</span>
+            <span className="tab-label-full">Beranda</span><span className="tab-label-short">Beranda</span>
             <span className="menu-spark" aria-hidden="true">✦</span>
           </a>
           {PAGES.map((p) => (
@@ -1582,7 +1582,7 @@ export default function App() {
               onClick={navClick(p)}
             >
               <MenuIcon name={p.icon} />
-              <span>{p.label}</span>
+              <span className="tab-label-full">{p.label}</span><span className="tab-label-short">{p.short || p.label}</span>
               <span className="menu-spark" aria-hidden="true">✦</span>
             </a>
           ))}

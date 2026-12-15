@@ -2281,3 +2281,33 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
 .timer, .timer-inline, .u-count, .prog-label {
   font-variant-numeric: tabular-nums;
 }
+
+/* Menu HP tidak terpotong (Jax 15 Des 2026): sebelumnya bar menu
+   bergulir menyamping, hanya 2,5 menu terlihat dan sisanya
+   terpotong sampai harus zoom out. Sekarang kesembilan menu
+   tampil semua dalam grid 5 kolom x 2 baris ikon+label pendek,
+   dan bilah atas diberi ruang napas: tombol redeem cukup
+   "Redeem" di HP, brand dan jarak lebih lega. */
+.tab-label-short, .cta-label-short { display: none; }
+@media (max-width: 760px) {
+  .tab-label-full, .cta-label-full { display: none; }
+  .tab-label-short, .cta-label-short { display: inline; }
+  .topbar { padding-top: 10px; padding-bottom: 8px; gap: 10px; }
+  .topbar .brand { font-size: 18px; }
+  .topbar .cta { padding: 10px 14px; font-size: 14px; }
+  .tabs-wrap { overflow: visible; }
+  .tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 6px; overflow: visible;
+    padding-top: 4px; padding-bottom: 10px;
+  }
+  .tabs a {
+    flex-direction: column; justify-content: center; gap: 2px;
+    min-height: 48px; padding: 6px 2px;
+    font-size: 11px; line-height: 1.15; text-align: center;
+    white-space: nowrap;
+  }
+  .tabs a .menu-icon { width: 19px; height: 19px; }
+  .tabs a .menu-spark { display: none; }
+  .scroll-row-wrap::after { display: none; }
+}
