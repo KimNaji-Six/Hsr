@@ -2311,3 +2311,18 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   .tabs a .menu-spark { display: none; }
   .scroll-row-wrap::after { display: none; }
 }
+
+/* Bagian atas dibedakan warnanya dari isi (Jax 15 Des 2026):
+   header lengket sebelumnya tembus pandang 90% + blur, jadi teks
+   isi yang lewat di bawahnya terlihat menabrak menu saat scroll.
+   Sekarang header solid biru-navy terang dengan garis bawah cyan
+   tegas dan bayangan dalam; isi lewat di bawahnya tertutup
+   bersih, batas atas dan isi langsung terbaca. */
+@media (max-width: 760px) {
+  .sticky-head {
+    background: linear-gradient(180deg, #16223c 0%, #101a30 100%);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    border-bottom: 2px solid rgba(0,213,255,0.75);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.62), 0 2px 14px rgba(0,213,255,0.28);
+  }
+}
