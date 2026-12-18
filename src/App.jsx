@@ -93,7 +93,9 @@ const HOME_MENU = { icon: 'home', accent: '#00d5ff', burst: 'stelle' };
 const REDEEM_MENU = { icon: 'gem', accent: '#fcee0a', burst: 'topaz-numby' };
 // Code redeem terbaru di luar livestream (HoYoFair, arahan Jax
 // 14 Des 2026): hadiah ditampilkan di sebelah kanan kode di panel
-// redeem. Tenggat sumber tidak kompak; batas aman 17 Des 2026.
+// redeem. Keduanya berakhir 17 Des 2026 23:59 UTC+8 (dicek 18 Des:
+// ArenaDen + GetProPlayer), jadi tampil tercoret dan tidak bisa
+// diketuk salin (aturan Jax 15 Des 2026).
 const LATEST_CODES = [
   { code: 'REDVELVETFR1', reward: '60 Stellar Jade' },
   { code: '2026HYFXOXO', reward: '60 Stellar Jade' },
@@ -102,6 +104,8 @@ const LATEST_CODE_SOURCES = [
   ['PinoyGamer', 'https://pinoygamer.ph/threads/honkai-star-rail-redeem-codes-for-december-2026-5-new-codes.36579/'],
   ['GamingOnPhone', 'https://gamingonphone.com/guides/honkai-star-rail-redeem-codes-and-how-to-use-them/'],
   ['TimeSaver', 'https://timesaver.gg/blog/honkai-star-rail-codes'],
+  ['ArenaDen', 'https://arenaden.com/honkai-star-rail-codes/'],
+  ['GetProPlayer', 'https://getproplayer.com/guides/honkai-star-rail-codes'],
 ];
 // Stiker chibi resmi per menu (beragam, bukan Pom-Pom/Eous saja).
 const BURST_ART = Object.fromEntries(
@@ -2069,7 +2073,7 @@ export default function App() {
             >
               <div className="sheet-head">
                 <div>
-                  <p className="kicker">Kode aktif · HoYoFair</p>
+                  <p className="kicker">Kode kadaluarsa · HoYoFair</p>
                   <h2>Code Redeem Terbaru</h2>
                 </div>
                 <button type="button" className="sheet-close" aria-label="Tutup panel kode redeem" onClick={() => setRedeemOpen(false)}>
@@ -2077,17 +2081,17 @@ export default function App() {
                 </button>
               </div>
               <p className="sheet-sub">
-                Dua kode HoYoFair di luar livestream, masih tercatat aktif.
-                Tenggatnya tidak kompak antar-sumber — batas amannya{' '}
-                <b>17 Des 2026</b>, jadi redeem sekarang juga. Ketuk kode
-                untuk menyalin; hadiahnya di sebelah kanan kode:
+                Dua kode HoYoFair di luar livestream ini sudah berakhir{' '}
+                <b>17 Des 2026 23:59 UTC+8</b>, jadi hanya arsip: tercoret
+                dan tidak bisa diketuk salin. Hadiahnya tetap di sebelah
+                kanan kode:
               </p>
               <div className="sheet-codes">
                 {LATEST_CODES.map(({ code, reward }) => (
-                  <div key={code} className="sheet-code-row">
-                    <button type="button" className="sheet-code-main" onClick={(e) => copyCode(code, e.currentTarget)} aria-label={`Salin kode ${code}, hadiah ${reward}`}>
+                  <div key={code} className="sheet-code-row expired">
+                    <span className="sheet-code-main" aria-label={`Kode kadaluarsa ${code}, hadiah ${reward}`}>
                       {code}
-                    </button>
+                    </span>
                     <span className="sheet-code-reward">{reward}</span>
                   </div>
                 ))}

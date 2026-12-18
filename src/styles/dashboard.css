@@ -2072,6 +2072,8 @@ main { position: relative; z-index: 1; }
 }
 .blog-code small { font-family: "Chakra Petch", system-ui, sans-serif; font-weight: 600; color: #7c6a4d; letter-spacing: 0; }
 .blog-code:hover { background: #fdf1d7; }
+.blog-code.expired { cursor: default; opacity: 0.72; }
+.blog-code.expired s { text-decoration: line-through; text-decoration-color: #c2185b; text-decoration-thickness: 2px; }
 .blog-table-wrap { overflow-x: auto; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
 .blog-table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 15.5px; line-height: 1.5; }
 .blog-table caption {
