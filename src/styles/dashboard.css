@@ -3158,3 +3158,332 @@ a { color: #e8c476; }
   .hero-banner-content .hero-actions { order: 6; }
   .hero-banner-content .hero-banner-credit { order: 7; }
 }
+
+/* ---------- tampilan profesional editorial (Jax 23 Des 2026) ----------
+   Jax: "Buat lebih profesional". Sama dengan ruang: lepas stiker/
+   rel/glif latar, bingkai film berlubang, polaroid ivory, pil tiket,
+   gradien tombol, bayangan besar, dan animasi main-main menu.
+   Gantinya sistem editorial tenang: header dan tab datar satu warna
+   (termasuk HP, tanpa karpet merah), kartu seragam bergaris 1px
+   radius kecil, serif hanya judul besar, label status kecil rapi,
+   potret karakter berlabel gelap, panel program ivory seperti
+   dokumen. Identitas 4.8 tetap lewat teal pekat, emas redup, merah
+   seperlunya, artwork resmi. Isi jawaban-dulu, menu, tenggat,
+   label, panel Code Redeem Terbaru, dan fallbackArt tidak berubah. */
+:root {
+  --bg: #09323b;
+  --fg: #ece5d3;
+  --card: #0d3f4a;
+  --card2: #104854;
+  --muted: #b3c4bb;
+  --border: #21555f;
+  --ivory: #ece5d3;
+  --vinyl-gold: #c9a45c;
+  --gold: #c9a45c;
+  --premiere-red: #b23a3a;
+  --premiere-red-dark: #8c2b2b;
+  --ellen-ice: #b9d6dd;
+  --radius: 8px;
+}
+body { background: var(--bg); }
+
+/* dekorasi latar dilepas seluruhnya */
+.bg-decor, .menu-burst, .menu-spark { display: none !important; }
+
+/* header & tab datar satu warna */
+.sticky-head {
+  background: #072a32;
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.brand {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-weight: 800; letter-spacing: 0.04em; color: var(--fg);
+}
+.brand span { color: var(--vinyl-gold); font-style: normal; }
+.search input {
+  background: #0b3842; border: 1px solid var(--border);
+  border-radius: 6px; color: var(--fg);
+}
+.search input:focus { border-color: var(--vinyl-gold); box-shadow: none; }
+.tabs a {
+  background: transparent; border: 1px solid transparent;
+  border-radius: 6px; color: var(--muted); box-shadow: none;
+}
+.tabs a:hover { background: rgba(236,229,211,0.06); color: var(--fg); }
+.tabs a.active {
+  background: rgba(201,164,92,0.14); color: var(--fg);
+  border-color: transparent;
+  box-shadow: inset 0 -2px 0 var(--vinyl-gold);
+}
+.tabs a.active .menu-icon { color: var(--vinyl-gold); }
+.menu-icon { color: var(--muted); }
+.menu-toggle, .search-toggle {
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 6px; color: var(--fg);
+}
+
+/* tombol datar, radius kecil, tanpa gradien/bayangan */
+.cta, .ghost, .paper-btn, .more-btn, .filters .chip, .sheet-close {
+  border-radius: 6px; box-shadow: none;
+}
+.cta {
+  background: var(--vinyl-gold); color: #241a08;
+  border: 1px solid var(--vinyl-gold); font-weight: 700;
+}
+.cta:hover { background: #d4b06a; }
+.cta .menu-icon { color: #241a08; }
+.ghost, .more-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--fg);
+}
+.ghost:hover, .more-btn:hover { background: rgba(236,229,211,0.06); border-color: var(--vinyl-gold); }
+.hero-banner .ghost { background: rgba(7,42,50,0.55); border-color: rgba(236,229,211,0.4); color: var(--fg); }
+.filters .chip {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); font-weight: 600;
+}
+.filters .chip:hover { color: var(--fg); border-color: var(--vinyl-gold); }
+.filters .chip.active {
+  background: var(--vinyl-gold); border-color: var(--vinyl-gold);
+  color: #241a08; box-shadow: none;
+}
+.paper-btn.primary { background: var(--vinyl-gold); color: #241a08; }
+.paper-btn.ghost { border: 1px solid var(--border); color: var(--fg); }
+
+/* menu tanpa animasi main-main */
+.menu-pop, .menu-pop .menu-icon { transition: background 0.15s ease, color 0.15s ease; animation: none; }
+.menu-pop:hover .menu-icon, .menu-pop:active, .menu-pop:active .menu-icon { transform: none; animation: none; }
+.menu-pop:focus-visible, :focus-visible { outline: 2px solid var(--vinyl-gold); outline-offset: 2px; }
+
+/* serif hanya judul besar, tegak */
+h1, .hero-banner h1, .gacha-title, .page-title, .section-title,
+.sheet-head h2, .blog-masthead h2 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: normal; letter-spacing: 0;
+}
+.hero-banner h1, .gacha-title { text-shadow: 0 1px 10px rgba(4,26,32,0.65); }
+.kicker { color: var(--vinyl-gold); letter-spacing: 0.14em; }
+.kicker::before { content: ""; }
+.section-title::after { background: var(--vinyl-gold); height: 2px; border-radius: 0; }
+a { color: #d8ba7d; }
+
+/* kartu seragam: garis 1px, radius kecil, datar */
+.entry, .cat-card, .focus-item, .result-item, .cat-row,
+.read-first-item, .core-panel, .lc-card, .hero-codes {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+.entry:hover, .result-item:hover, .cat-card:hover, .cat-row:hover,
+.read-first-item:hover, .focus-item:hover { border-color: #2e6a74; }
+.core-panel, .read-first-item, .inti { border-left: 3px solid var(--vinyl-gold); }
+.inti { background: rgba(201,164,92,0.08); border-radius: 6px; }
+.read-first-no { border-radius: 6px; background: var(--vinyl-gold); color: #241a08; }
+.read-first-codes { border: 1px solid var(--border); border-radius: 8px; }
+.note, .entry .note {
+  background: rgba(236,229,211,0.05);
+  border-left: 3px solid var(--vinyl-gold); border-radius: 6px;
+}
+.entry.flash { border-color: var(--vinyl-gold); box-shadow: none; outline: 2px solid var(--vinyl-gold); outline-offset: 2px; }
+.cat-row-icon .menu-icon { color: var(--vinyl-gold); }
+.focus-item { border-left: 3px solid var(--vinyl-gold); }
+.focus-tag { border-radius: 4px; box-shadow: none; }
+.prio .num { border-radius: 4px; background: var(--vinyl-gold); color: #241a08; }
+.today .dot { box-shadow: none; }
+
+/* hero & kartu banner tanpa bingkai film */
+.hero-banner, .entry.gacha {
+  border: 1px solid var(--border); border-radius: 8px;
+  background: #0b3842; box-shadow: none;
+}
+.hero-banner::before, .hero-banner::after,
+.entry.gacha::before, .entry.gacha::after { content: none; display: none; }
+.hero-banner-content { padding-top: clamp(24px, 4vw, 40px); padding-bottom: clamp(24px, 4vw, 38px); }
+.gacha-top { top: 14px; }
+.gacha-body { padding-bottom: 22px; }
+.hero-banner-shade {
+  background:
+    linear-gradient(0deg, rgba(7,42,50,0.94) 0%, rgba(7,42,50,0.4) 45%, rgba(7,42,50,0.05) 72%),
+    linear-gradient(90deg, rgba(7,42,50,0.92) 0%, rgba(7,42,50,0.6) 52%, rgba(7,42,50,0.1) 100%);
+}
+.gacha-shade {
+  background:
+    linear-gradient(0deg, rgba(7,42,50,0.95) 0%, rgba(7,42,50,0.5) 42%, rgba(7,42,50,0.04) 72%),
+    linear-gradient(90deg, rgba(7,42,50,0.5) 0%, rgba(7,42,50,0) 55%);
+}
+.gacha-art { background: #0b3842; }
+.gacha-art-fallback { background: #0d3f4a; }
+.gacha-stars, .lc-stars { color: var(--vinyl-gold); text-shadow: none; }
+.gacha-count { color: #d8ba7d; }
+.gacha-body .reward .r {
+  background: rgba(201,164,92,0.1); border: 1px solid rgba(201,164,92,0.55);
+  color: #d8ba7d; border-radius: 4px;
+}
+.gacha-wide-art img, .plate img, figure.thumb img, .hero-img img {
+  border-radius: 6px; border: 1px solid var(--border);
+}
+.cat-art { background: #0b3842; }
+.cat-art .cat-name { background: linear-gradient(0deg, rgba(7,42,50,0.94), rgba(7,42,50,0)); color: var(--fg); }
+
+/* pita & label status kecil rapi; merah seperlunya */
+.gacha-ribbon {
+  background: var(--premiere-red); color: #f6ece2;
+  border-radius: 4px; box-shadow: none;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.entry.gacha.is-done .gacha-ribbon { background: #54665f; }
+.badge, .char-chip, .gacha-chip {
+  border-radius: 4px; box-shadow: none;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+}
+.b-live { background: rgba(127,216,176,0.14); color: #a9ecd0; }
+.b-soon { background: rgba(201,164,92,0.16); color: #e6cd96; }
+.b-next { background: rgba(185,214,221,0.13); color: #cfe0e4; }
+.b-done { background: rgba(179,196,187,0.12); color: #a9beb6; }
+.b-new, .b-est { background: rgba(201,164,92,0.16); color: #e6cd96; }
+.gacha-chip { background: rgba(7,42,50,0.85); border: 1px solid rgba(236,229,211,0.3); color: var(--fg); }
+.char-chip { background: rgba(236,229,211,0.06); }
+.timer, .timer-inline { color: #d8ba7d; text-shadow: none; }
+
+/* potret karakter berlabel gelap, tanpa polaroid/miring */
+.portrait, .hero-portraits .portrait {
+  background: #072a32; border: 1px solid var(--border);
+  border-radius: 6px; box-shadow: none; transform: none; padding: 0;
+  overflow: hidden;
+}
+.portrait:nth-child(odd), .portrait:nth-child(even),
+button.portrait:hover, .portrait:active { transform: none; }
+button.portrait:hover { border-color: var(--vinyl-gold); }
+.portrait.active { border-color: var(--vinyl-gold); box-shadow: inset 0 0 0 2px var(--vinyl-gold); }
+.portrait span, .portrait.active span {
+  background: #06262e; color: var(--fg);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-style: normal; font-weight: 600; font-size: 13.5px;
+  text-align: center; padding: 6px 4px;
+}
+.lc-card { background: var(--card); }
+.lc-card img { border: 1px solid var(--border); border-radius: 6px; }
+.lc-heading { color: var(--vinyl-gold); font-style: normal; }
+
+/* linimasa tenang */
+.tl { border-left-color: var(--border); }
+.tl .dotp, .tl li.soon .dotp, .tl li.next .dotp {
+  background: var(--vinyl-gold); border-color: var(--bg); box-shadow: none;
+}
+.tl li.soon .dotp { background: var(--premiere-red); }
+.tl-date, .u-when .d { color: #d8ba7d; font-style: normal; }
+
+/* kode redeem datar; panel tetap utuh di bawah bar menu */
+.code-btn, .code {
+  border: 1px solid rgba(201,164,92,0.6);
+  background: rgba(201,164,92,0.08);
+  color: #e6cd96; border-radius: 6px;
+}
+.code-btn:hover, .code:hover { background: rgba(201,164,92,0.15); }
+.code-btn.expired { color: var(--muted); text-decoration-color: var(--premiere-red); }
+.sheet-overlay { background: rgba(3,22,27,0.72); }
+.redeem-sheet {
+  background: #0b3842; border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+.sheet-close { background: transparent; border: 1px solid var(--border); color: var(--fg); }
+.sheet-close:hover { border-color: var(--vinyl-gold); color: var(--fg); }
+.sheet-code, .sheet-code-row {
+  border: 1px solid rgba(201,164,92,0.6);
+  background: rgba(201,164,92,0.08);
+  color: #e6cd96; border-radius: 6px;
+}
+button.sheet-code:hover { background: rgba(201,164,92,0.15); }
+.sheet-code-main { color: #e6cd96; }
+.sheet-code-reward { color: #d8ba7d; }
+.sheet-code-row.expired { border: 1px solid var(--border); background: #072a32; }
+.sheet-code-row.expired .sheet-code-main { color: var(--muted); text-decoration-color: var(--premiere-red); }
+.sheet-code-row.expired .sheet-code-reward { color: var(--muted); }
+.sheet-archive-title { color: var(--fg); }
+.sheet-sources a { color: #d8ba7d; }
+#toast {
+  background: #072a32; border: 1px solid var(--border);
+  border-radius: 6px; color: var(--fg); box-shadow: none;
+}
+.skip-link { background: var(--vinyl-gold); color: #241a08; border-radius: 6px; }
+.footer { border-top: 1px solid var(--border); }
+
+/* Seputar Info: panel program ivory seperti dokumen */
+.blog-section .section-body {
+  background: #f4ecd8; color: #37301f;
+  border: 1px solid #d8c9a3; border-radius: 8px;
+  box-shadow: none;
+}
+.core-blog { background: #f7f0dd; border-color: #d8c9a3; border-left-color: #b98a2f; }
+.blog-masthead { border-bottom: 1px solid #c9b586; }
+.blog-eyebrow { color: #8a6414; }
+.blog-kicker { color: #a07a1e; }
+.blog-section .blog-toc { background: #faf4e3; border: 1px solid #ddd0ac; border-radius: 6px; }
+.blog-toc a { color: #7a5410; }
+.blog-toc a:hover { color: #96690f; }
+.blog-post { border-bottom: 1px solid #e0d2ab; }
+.blog-code {
+  border: 1px solid #c9b586; border-radius: 6px;
+  background: #faf4e3; color: #6b4508;
+}
+.blog-code:hover { background: #f3e8c8; }
+.blog-code.expired s { text-decoration-color: var(--premiere-red); }
+.blog-section .blog-sources {
+  background: #efe4c6; border: 1px solid #ddd0ac;
+  border-left: 3px solid #b98a2f; border-radius: 6px;
+}
+.blog-section .blog-sources a { color: #7a5410; }
+.blog-section .blog-table thead th { background: #eadfc2; }
+
+/* HP: header sama datar, tanpa karpet merah; menu lipat tetap jalan */
+@media (max-width: 760px) {
+  .sticky-head {
+    background: #072a32;
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .sticky-head .brand { color: var(--fg); }
+  .sticky-head .brand span { color: var(--vinyl-gold); }
+  .topbar .search-toggle, .menu-toggle {
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 6px; color: var(--fg);
+  }
+  .sticky-head .cta {
+    background: var(--vinyl-gold); color: #241a08;
+    border: 1px solid var(--vinyl-gold); box-shadow: none;
+  }
+  .sticky-head .cta .menu-icon { color: #241a08; }
+  .tabs a {
+    background: transparent; border: 1px solid transparent;
+    border-radius: 6px; color: var(--muted);
+  }
+  .tabs a.active {
+    background: rgba(201,164,92,0.14); color: var(--fg);
+    border-color: transparent;
+    box-shadow: inset 0 -2px 0 var(--vinyl-gold);
+  }
+  .tabs a.active .menu-icon { color: var(--vinyl-gold); }
+  .menu-icon { color: var(--muted); }
+  .hero-banner { background: #0b3842; }
+  .gacha-head { background: #0b3842; }
+  .gacha-subtitle { color: var(--muted); }
+  .gacha-chip { background: rgba(7,42,50,0.85); }
+  .gacha-title { text-shadow: none; }
+  .gacha-body { padding-bottom: 20px; }
+}
+
+/* poles profesional: ikon cari tenang, label potret HP tidak terpotong */
+.search .menu-icon { color: var(--muted); }
+@media (max-width: 760px) {
+  .hero-portraits .portrait span,
+  .portrait-row:has(> .portrait:nth-child(4)) .portrait span {
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-size: 11.5px; line-height: 1.35;
+    min-height: 38px;
+    display: grid; place-items: center;
+  }
+}
