@@ -588,6 +588,28 @@ function LightConeRow({ items }) {
   );
 }
 
+// Entri baru 4.8 di content.json tidak semuanya membawa plate
+// artwork sendiri (Robin, Aventurine, Light Cone Fase 1, periode
+// endgame berikutnya, dll.), sehingga kartunya tampil gradien
+// kosong — keluhan Jax 23 Des 2026 "gambar banner kok pada gk
+// ada". Cadangan ini memakai artwork resmi yang sudah ada di
+// images-src supaya tidak ada kartu banner tanpa gambar.
+function fallbackArt(entry, mainChar) {
+  const t = (entry.title || '').toLowerCase();
+  if (/memory of chaos/.test(t))
+    return { src: 'images/layar-mode-memory-of-chaos.webp', alt: 'Layar mode Memory of Chaos' };
+  if (/pure fiction/.test(t))
+    return { src: 'images/artwork-resmi-mode-pure-fiction.webp', alt: 'Artwork mode Pure Fiction' };
+  if (/apocalyptic shadow/.test(t))
+    return { src: 'images/artwork-resmi-mode-apocalyptic-shadow.webp', alt: 'Artwork mode Apocalyptic Shadow' };
+  if (/containment starts with a roll|ready to move out/.test(t))
+    return { src: 'images/bangboo-eous-dari-zenless-zone.webp', alt: 'Bangboo Eous dari Zenless Zone Zero' };
+  if (/light cone|konten baru|hadiah gratis|diumumkan untuk 5\.0/.test(t))
+    return { src: 'images/key-visual-kolaborasi-hsr-zenless.webp', alt: 'Key visual kolaborasi HSR × Zenless Zone Zero' };
+  if (mainChar) return { src: mainChar.art, alt: `Artwork ${mainChar.name}`, pos: mainChar.pos };
+  return null;
+}
+
 function GachaEntry({ entry, sectionId, variant, entryKey }) {
   const [sel, setSel] = useState(null);
   const now = Date.now();
@@ -608,18 +630,20 @@ function GachaEntry({ entry, sectionId, variant, entryKey }) {
   entry.portraits.forEach((p) => addChar(charOf(p.caption) || charOf(p.alt), p.caption));
   entry.gallery.forEach((g) => addChar(charOf(g.caption) || charOf(g.alt), g.caption));
   const active = sel && selectable.some((c) => c.name === sel.name) ? sel : null;
-  const artSrc = active ? active.art : entry.art?.src;
-  const artPos = active ? active.pos : entry.art?.pos;
-  const artAlt = active ? `Artwork ${active.name}` : entry.art?.alt;
+  const fbArt = entry.art ? null : fallbackArt(entry, mainChar);
+  const artSrc = active ? active.art : entry.art?.src || fbArt?.src;
+  const artPos = active ? active.pos : entry.art?.pos || fbArt?.pos;
+  const artAlt = active ? `Artwork ${active.name}` : entry.art?.alt || fbArt?.alt;
   // Light Cone yang ditampilkan: milik karakter terpilih/utama,
   // atau semua khas banner ini (Fase 2, rerun 4.8, entri Light Cone).
   let lcItems = [];
   if (/light cone/i.test(entry.title)) {
+    // Fase 1 versi 4.8 sesuai content.json (daftar lama 4.7
+    // Acheron/Imbibitor/Jing Yuan/Aha sudah tidak berlaku).
     lcItems = [
-      { lc: LC.along, owner: 'Acheron' },
-      { lc: LC.brighter, owner: 'Imbibitor Lunae' },
-      { lc: LC.dawn, owner: 'Jing Yuan' },
-      { lc: LC.echo, owner: 'Aha' },
+      { lc: LC.noshifts, owner: 'Ellen Joe' },
+      { lc: LC.shine, owner: 'Astra Yao' },
+      { lc: LC.rise, owner: 'Robin • Summeretto' },
     ];
   } else if (active?.lc) lcItems = [{ lc: active.lc, owner: active.name }];
   else if (/indelible coterie · fase 2/i.test(entry.title)) {
