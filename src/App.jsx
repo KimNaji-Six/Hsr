@@ -37,14 +37,14 @@ const SECTION_IDS = [
 
 // Halaman kategori: id rute -> seksi content.json yang ditampilkan.
 const PAGES = [
-  { route: 'patch', icon: 'planet', accent: '#00ff9d', burst: 'march7', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Patch 4.7', short: 'Patch', sections: ['patch'], desc: 'Karakter baru Aha, map Starfroster, hadiah gratis versi ini.' },
-  { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'aha', art: 'images/artwork-resmi-aeon-aha-karakter.webp', label: 'Banner / Warp', short: 'Banner', sections: ['banner'], desc: 'Banner Aha sepanjang versi dan rerun Fase 2 pilih satu.' },
+  { route: 'patch', icon: 'planet', accent: '#00ff9d', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Patch 4.8', short: 'Patch', sections: ['patch'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis via login, cerita dan area baru.' },
+  { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'aha', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Banner / Warp', short: 'Banner', sections: ['banner'], desc: 'Fase 1: Ellen & Astra Yao sepanjang versi, rerun Robin • Summeretto sampai 13 Jan.' },
   { route: 'endgame', icon: 'trophy', accent: '#b388ff', burst: 'jing-yuan', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', short: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
-  { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', short: 'Event', sections: ['event'], desc: 'Event pendamping 4.7 dan double drop yang sedang berjalan.' },
-  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', short: 'Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8, ketuk untuk menyalin.' },
-  { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Versi 4.8', short: '4.8', sections: ['next'], desc: 'Kolaborasi ZZZ: Ellen Joe, Astra Yao gratis, rerun Robin & Aventurine.' },
+  { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', short: 'Event', sections: ['event'], desc: 'Event kolaborasi 4.8, Gift of Odyssey, dan double drop yang akan datang.' },
+  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', short: 'Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8 sudah kadaluarsa — arsip tercoret, tidak bisa disalin.' },
+  { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/splash-art-aventurine-duduk-di.webp', label: 'Fase 2 & 5.0', short: 'Fase 2', sections: ['next'], desc: 'Fase 2 Aventurine • Waveflair mulai 13 Jan, plus kabar versi 5.0.' },
   { route: 'seputar-info', icon: 'news', accent: '#69f0ae', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Seputar Info', short: 'Info', sections: ['seputar-info'], desc: 'Dokumen blog kabar resmi yang belum ada di halaman lain: kode HoYoFair, giveaway, toko 4.8, merchandise.' },
-  { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', short: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal dari livestream 4.7 sampai rilis 4.8, plus catatan.' },
+  { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', short: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal versi 4.8 dari rilis 23 Des sampai berakhir 1 Feb 2027, plus catatan.' },
 ];
 
 const SECTION_PAGE = {
@@ -466,8 +466,8 @@ function parseBlocks(sec) {
 
 const RIBBON = {
   banner: 'Warp',
-  next: 'Versi 4.8',
-  patch: 'Patch 4.7',
+  next: 'Fase 2 & 5.0',
+  patch: 'Patch 4.8',
   event: 'Event',
   endgame: 'Endgame',
   livestream: 'Livestream',
@@ -485,8 +485,8 @@ const LC = {
   dawn: { name: 'Before Dawn', path: 'Erudition', img: 'images/light-cone-before-dawn.webp' },
   noshifts: { name: 'No Shifts on Rainy Days', path: 'Destruction', img: 'images/light-cone-no-shifts-on-rainy-days.webp' },
   shine: { name: 'Shine Bright Like Her', path: 'Harmony', img: 'images/light-cone-shine-bright-like-her.webp' },
-  rise: { name: 'Rise and Sing', path: 'Harmony', img: 'images/light-cone-rise-and-sing.webp' },
-  summer: { name: 'Summer Rides the Surf', path: 'Preservation', img: 'images/light-cone-summer-rides-the-surf.webp' },
+  rise: { name: 'Rise and Sing', path: 'Remembrance', img: 'images/light-cone-rise-and-sing.webp' },
+  summer: { name: 'Summer Rides the Surf', path: 'Elation', img: 'images/light-cone-summer-rides-the-surf.webp' },
 };
 const CHARACTERS = {
   aha: { name: 'Aeon ★ Aha', star: '★★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Elation', art: 'images/artwork-resmi-aeon-aha-karakter.webp', pos: 'center 30%', lc: LC.echo },
@@ -498,8 +498,8 @@ const CHARACTERS = {
   'jing yuan': { name: 'Jing Yuan', star: '★★★★★', elem: 'lightning', elemLabel: 'Lightning', pathLabel: 'Erudition', art: 'images/splash-art-jing-yuan-bersama.webp', pos: 'center 20%', lc: LC.dawn },
   'ellen joe': { name: 'Ellen Joe', star: '★★★★★', elem: 'ice', elemLabel: 'Ice', pathLabel: 'Destruction', art: 'images/artwork-resmi-ellen-joe-dari.webp', pos: '68% 28%', lc: LC.noshifts },
   'astra yao': { name: 'Astra Yao', star: '★★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Harmony', art: 'images/artwork-resmi-astra-yao-berbaring.webp', pos: 'center 30%', lc: LC.shine },
-  robin: { name: 'Robin • Summeretto', star: '★★★★★', elem: 'physical', elemLabel: 'Physical', pathLabel: 'Harmony', art: 'images/splash-art-robin-di-dalam.webp', pos: 'center 25%', lc: LC.rise },
-  aventurine: { name: 'Aventurine • Waveflair', star: '★★★★★', elem: 'imaginary', elemLabel: 'Imaginary', pathLabel: 'Preservation', art: 'images/splash-art-aventurine-duduk-di.webp', pos: '62% 25%', lc: LC.summer },
+  robin: { name: 'Robin • Summeretto', star: '★★★★★', elem: 'wind', elemLabel: 'Wind', pathLabel: 'Remembrance', art: 'images/splash-art-robin-di-dalam.webp', pos: 'center 25%', lc: LC.rise },
+  aventurine: { name: 'Aventurine • Waveflair', star: '★★★★★', elem: 'quantum', elemLabel: 'Quantum', pathLabel: 'Elation', art: 'images/splash-art-aventurine-duduk-di.webp', pos: '62% 25%', lc: LC.summer },
   'silver wolf': { name: 'Silver Wolf LV.999', star: '★★★★★', art: 'images/artwork-resmi-silver-wolf-lv.webp', pos: 'center 30%' },
   // wide: artwork duo landscape dua panel — potretnya kotak lebar
   // (lihat .portrait-wide), bukan kotak tegak 3/4 yang memotong
@@ -1011,11 +1011,11 @@ export default function App() {
 
   const codesAlive = Date.now() < Date.parse(meta.codesExpire);
 
-  // Progres versi berjalan: mulai rilis 4.7 sampai versi berakhir,
+  // Progres versi berjalan: mulai rilis 4.8 sampai versi berakhir,
   // tanggal yang sama dengan yang tertulis di isi content.json.
   const versionProg = progressOf(
-    Date.parse('2026-11-11T11:00:00+08:00'),
-    Date.parse('2026-12-23T06:00:00+08:00'),
+    Date.parse('2026-12-23T11:00:00+08:00'),
+    Date.parse('2027-02-01T03:59:00+08:00'),
   );
 
   // Tombol pasang PWA: hanya muncul bila browser menawarkannya.
@@ -1619,7 +1619,7 @@ export default function App() {
               </p>
             )}
             <div className="search-suggest" aria-label="Saran kata kunci">
-              {['Aha', 'Ellen', 'Kode redeem', 'Memory of Chaos', 'Event', 'Light Cone', 'Aventurine']
+              {['Ellen', 'Astra Yao', 'Kode redeem', 'Memory of Chaos', 'Event', 'Light Cone', 'Aventurine']
                 .filter((s) => s.toLowerCase() !== query.trim().toLowerCase())
                 .map((s) => (
                   <button
@@ -1728,44 +1728,44 @@ export default function App() {
               <div className="hero-banner-content">
                 <p className="kicker">Honkai: Star Rail · Versi {meta.version} · Warp</p>
                 <div className="gacha-stars" aria-label="Kelangkaan bintang">{heroChar ? heroChar.star : '★★★★★'}</div>
-                <h1>{heroChar ? heroChar.name : '“A Comedy of Stars”'}</h1>
+                <h1>{heroChar ? heroChar.name : '“Let Sleeping Sharks Lie”'}</h1>
                 <p className="hero-banner-sub">
                   {heroChar
-                    ? `Rate-up banner “A Comedy of Stars”${heroChar.lc ? ` · Light Cone: ${heroChar.lc.name}` : ''}`
-                    : 'Aeon ★ Aha — Aeon pertama yang bisa dimainkan'}
+                    ? `Rate-up banner Fase 1 versi 4.8${heroChar.lc ? ` · Light Cone: ${heroChar.lc.name}` : ''}`
+                    : 'Ellen Joe — kolaborasi Zenless Zone Zero, banner sepanjang versi'}
                 </p>
                 <div className="gacha-chips">
                   {heroChar ? (
                     <span className="gacha-chip" data-el={heroChar.elem}>{heroChar.elemLabel} · {heroChar.pathLabel}</span>
                   ) : (
                     <>
-                      <span className="gacha-chip" data-el="quantum">Quantum · Elation</span>
-                      <span className="gacha-chip">Rate Up ★4: Asta · Lynx · Yukong</span>
+                      <span className="gacha-chip" data-el="ice">Ice · Destruction</span>
+                      <span className="gacha-chip">Rate Up ★4: Natasha · Pela · Hanya</span>
                     </>
                   )}
                 </div>
                 <div className="portrait-row hero-portraits" aria-label="Karakter banner — ketuk untuk mengganti gambar">
-                  {[CHARACTERS.aha, CHARACTERS.asta, CHARACTERS.lynx, CHARACTERS.yukong].map((ch) => (
+                  {[CHARACTERS['ellen joe'], CHARACTERS['astra yao'], CHARACTERS.robin, CHARACTERS.aventurine].map((ch) => (
                     <button
                       key={ch.name}
                       type="button"
-                      className={`portrait${(heroChar?.name || CHARACTERS.aha.name) === ch.name ? ' active' : ''}`}
-                      aria-pressed={(heroChar?.name || CHARACTERS.aha.name) === ch.name}
+                      className={`portrait${(heroChar?.name || CHARACTERS['ellen joe'].name) === ch.name ? ' active' : ''}`}
+                      aria-pressed={(heroChar?.name || CHARACTERS['ellen joe'].name) === ch.name}
                       aria-label={`Tampilkan ${ch.name} di banner`}
-                      onClick={() => setHeroChar(ch.name === CHARACTERS.aha.name ? null : ch)}
+                      onClick={() => setHeroChar(ch.name === CHARACTERS['ellen joe'].name ? null : ch)}
                       onMouseEnter={() => preload(ch.art)}
                       onFocus={() => preload(ch.art)}
                       onTouchStart={() => preload(ch.art)}
                     >
                       <img src={thumbFor(ch.art)} srcSet={portraitSrcSet(ch.art)} sizes="300px" alt="" loading="lazy" decoding="async" style={{ objectPosition: ch.pos }} />
-                      <span>{ch.name.replace('Aeon ★ ', '')} {ch.star.length === 5 ? '★5' : '★4'}</span>
+                      <span>{ch.name} {ch.star.length === 5 ? '★5' : '★4'}</span>
                     </button>
                   ))}
                 </div>
                 <p className="lede">
-                  Banner Aha berjalan sepanjang versi sampai{' '}
-                  <b>22 Des 15:00 waktu server</b> · map baru <b>Starfroster</b> ·
-                  versi berakhir <b>23 Des 2026, 06:00 UTC+8</b>.
+                  Banner Ellen & Astra Yao berjalan sepanjang versi sampai{' '}
+                  <b>1 Feb 2027 03:59 UTC+8</b> · Astra Yao <b>gratis via login</b> ·
+                  rerun Robin • Summeretto sampai <b>13 Jan 11:59 waktu server</b>.
                 </p>
                 {versionProg && (
                   <div className="version-prog">
@@ -1838,7 +1838,7 @@ export default function App() {
                     <span className="menu-spark" aria-hidden="true">✦</span>
                   </button>
                 </div>
-                <LightConeRow items={[{ lc: LC.echo, owner: 'Aha' }]} />
+                <LightConeRow items={[{ lc: LC.noshifts, owner: 'Ellen Joe' }, { lc: LC.shine, owner: 'Astra Yao' }]} />
                 <p className="hero-banner-credit">
                   Artwork resmi HoYoverse
                 </p>
@@ -1938,7 +1938,7 @@ export default function App() {
             <div className="page-head">
               <p className="kicker">
                 {route.page === 'versi-4-8'
-                  ? 'Honkai: Star Rail · Versi 4.8 · Kolaborasi ZZZ'
+                  ? 'Honkai: Star Rail · Versi 4.8 · Fase 2 & 5.0'
                   : `Honkai: Star Rail · Versi ${meta.version}`}
               </p>
               <h1 className="page-title">{currentPage.label}</h1>

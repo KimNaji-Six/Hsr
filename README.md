@@ -1,6 +1,6 @@
-# Info HSR 4.7 — Dashboard
+# Info HSR 4.8 — Dashboard
 
-Halaman info Honkai: Star Rail 4.7 berbahasa Indonesia dalam bentuk
+Halaman info Honkai: Star Rail 4.8 berbahasa Indonesia dalam bentuk
 dashboard ringan multi-halaman: Beranda hanya ringkasan (prioritas
 minggu ini, kode redeem + hitung mundur, tenggat terdekat, pintasan
 kategori), konten lengkap per kategori di halaman sendiri lewat
