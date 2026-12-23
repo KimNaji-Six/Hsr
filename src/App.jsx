@@ -4,9 +4,7 @@ import {
   refreshDynamic,
   refreshCountdowns,
   statusOf,
-  injectProgress,
   fmtRemaining,
-  progressOf,
   WINDOW_MS,
 } from './lib/dynamic.js';
 
@@ -78,6 +76,178 @@ const LEGACY_HASH = {
   'hitung-mundur': '',
   atas: '',
 };
+
+// ---------- penyampaian "jawaban dulu, detail sesudahnya" ----------
+// Jax 23 Des 2026: lelahnya bukan warna, tapi isi konten tidak
+// tersampaikan — harus menggali sendiri mana intinya. Sama dengan
+// ruang: Beranda membuka dengan fakta banner + panel "Baca ini
+// dulu", tiap halaman kategori punya panel "Inti halaman", kartu
+// membuka dengan ringkasan "Intinya" + tenggat/hadiah menonjol, dan
+// detail lengkap jadi lapisan kedua. Fakta/tanggal sama persis
+// dengan content.json; panel ini hanya mengurutkan ulang penyajian.
+const READ_FIRST = [
+  {
+    tag: 'Klaim dulu',
+    title: 'Astra Yao ★5 gratis via login',
+    sub: 'Login setelah update untuk klaim + material sampai Lv. 60. Klaimnya bisa sampai akhir versi 5.0 — banner-nya hanya untuk Eidolon.',
+    href: '#/event',
+  },
+  {
+    tag: 'Tenggat terdekat',
+    title: 'Apocalyptic Shadow berganti 28 Des 04:00',
+    sub: 'Selesaikan “Navigator’s Netherveil” sebelum 28 Des 03:59 waktu server; sesudahnya diganti “Militant Celestial”.',
+    href: '#/endgame',
+  },
+  {
+    tag: 'Banner',
+    title: 'Robin tutup 13 Jan, Aventurine mulai sesudahnya',
+    sub: 'Robin • Summeretto berakhir 13 Jan 11:59 waktu server, Aventurine • Waveflair mulai 13 Jan 12:00. Ellen & Astra Yao tetap jalan sampai 1 Feb 2027.',
+    href: '#/banner',
+  },
+  {
+    tag: 'Check-in',
+    title: 'Gift of Odyssey: 10 Special Pass + pet Eous',
+    sub: 'Check-in kumulatif 7 hari selama 4.8, sampai 31 Jan 03:59 waktu server. Hari terakhir check-in 30 Jan.',
+    href: '#/event',
+  },
+];
+
+const PAGE_CORE = {
+  patch: [
+    'Versi 4.8 live 23 Des 2026 — kolaborasi Zenless Zone Zero: Ellen Joe dan Astra Yao.',
+    'Astra Yao ★5 gratis via login, klaim sampai akhir versi 5.0; banner-nya hanya untuk Eidolon.',
+    'Cerita baru “Traveler from the Film Reel” + “Planarcadia Reverie”, area ASC Center.',
+    'Hadiah versi: Gift of Odyssey (10 Special Pass + pet Eous) dan kompensasi total 600 Stellar Jade.',
+  ],
+  banner: [
+    'Ellen Joe & Astra Yao: banner sepanjang versi, tutup 1 Feb 2027 03:59 UTC+8 — tidak ikut berganti fase.',
+    'Robin • Summeretto (Fase 1) tutup 13 Jan 11:59 waktu server.',
+    'Aventurine • Waveflair (Fase 2) mulai 13 Jan 12:00 sampai 1 Feb 2027.',
+    'Rate-up ★4 semua banner: Natasha, Pela, Hanya. Astra Yao gratis via login, warp hanya untuk Eidolon.',
+  ],
+  endgame: [
+    'Yang paling dekat berganti: Apocalyptic Shadow 28 Des 04:00 — selesaikan periode sekarang sebelum 03:59.',
+    'Pure Fiction “Fiction Made Truth” sampai 11 Jan; Memory of Chaos “Echo of Darkness” sampai 25 Jan.',
+    'Anomaly Arbitration “Glee and Gloom” baru di 4.8; hadiahnya bukan Stellar Jade.',
+    'Periode berikutnya sudah terjadwal: AS 28 Des, Pure Fiction 11 Jan, MoC 25 Jan.',
+  ],
+  event: [
+    'Event utama “En-nah” Arcadia Symphony: 1.360 Stellar Jade, sampai 1 Feb 2027.',
+    'Gift of Odyssey: check-in 7 hari = 10 Special Pass + pet Eous, sampai 31 Jan.',
+    'Astra Yao gratis via login (Intersecting Melodies), klaim sampai akhir 5.0.',
+    'Yang akan datang: Planar Fissure 4–18 Jan, Containment 13 Jan, Ready to Move Out 20 Jan.',
+  ],
+  livestream: [
+    'Tidak ada kode redeem aktif. Semua kode di halaman ini sudah kadaluarsa dan hanya arsip tercoret.',
+    'Kode livestream 4.8 (total 300 Stellar Jade) berakhir 14 Des 00:00 UTC+8.',
+    'Kode livestream 4.7 (total 300 Stellar Jade) berakhir 31 Okt 23:59 UTC+8.',
+  ],
+  'versi-4-8': [
+    'Fase 2 mulai 13 Jan 12:00: Aventurine • Waveflair sampai 1 Feb 2027; Ellen & Astra Yao tetap jalan.',
+    'Robin • Summeretto Fase 1 tutup 13 Jan 11:59 waktu server.',
+    'Versi 5.0: toko Starlit Promenade untuk ★5 gratis pilihan, Isee’s Odyssey menggantikan Pure Fiction.',
+    'Tanggal rilis & livestream 5.0 belum diumumkan; klaim Astra Yao gratis tetap bisa sampai akhir 5.0.',
+  ],
+  'seputar-info': [
+    'Inti edisi ini: Developer Radio 5.0 — ★5 gratis pilihan lewat Starlit Promenade dan Isee’s Odyssey menggantikan Pure Fiction di 5.0. Jadwal 4.8 tidak berubah.',
+    'Dua kode HoYoFair sudah kadaluarsa 17 Des — tidak ada kode aktif di edisi ini.',
+    'Sisanya kabar resmi di luar halaman lain: giveaway komunitas, isi toko 4.8, Astral Market, Currency Wars, merchandise.',
+    'Setiap tulisan ditutup daftar sumber bertautan.',
+  ],
+  linimasa: [
+    'Tenggat terdekat: Apocalyptic Shadow berganti 28 Des 04:00 waktu server.',
+    '13 Jan: Robin tutup 11:59, Fase 2 Aventurine mulai 12:00 waktu server.',
+    '31 Jan Gift of Odyssey berakhir; 1 Feb 2027 03:59 UTC+8 versi 4.8 dan banner kolaborasi tutup.',
+  ],
+};
+
+// Ringkasan satu-dua kalimat per kartu, ditulis dari fakta kartu itu
+// sendiri di content.json. Kartu yang tidak ada di peta memakai
+// kalimat pertama teaser-nya.
+const CARD_SUMMARY = [
+  [/ellen joe/i, 'Banner kolaborasi sepanjang versi 4.8, tidak ikut berganti fase. Light Cone khas No Shifts on Rainy Days; rate-up ★4 Natasha, Pela, Hanya.'],
+  [/astra yao/i, 'Satu kopi ★5 gratis via login sampai akhir versi 5.0 — warp banner ini hanya untuk Eidolon. Light Cone khas Shine Bright Like Her.'],
+  [/robin/i, 'Rerun Fase 1. Sesudah tutup, digantikan Aventurine • Waveflair pada 13 Jan 12:00. Light Cone khas Rise and Sing.'],
+  [/aventurine/i, 'Rerun Fase 2 mulai 13 Jan 12:00. Ellen dan Astra Yao tetap jalan; hanya rerun yang berganti. Light Cone khas Summer Rides the Surf.'],
+  [/light cone · fase 1/i, 'Tiga Light Cone ★5 Fase 1: No Shifts on Rainy Days (Ellen), Shine Bright Like Her (Astra), Rise and Sing (Robin, sampai 13 Jan).'],
+  [/konten baru 4\.8/i, 'Cerita “Traveler from the Film Reel” + “Planarcadia Reverie”, area baru ASC Center, dan Anomaly Arbitration “Glee and Gloom”.'],
+  [/hadiah gratis versi ini/i, 'Astra Yao gratis via login, Gift of Odyssey 10 Special Pass + pet Eous, dan kompensasi total 600 Stellar Jade via mail.'],
+  [/pure fiction — “fiction made truth”/i, 'Mode gelombang: skor dari seberapa cepat gelombang habis. Buff: tiap Punchline memberi +2 Grit, meteran penuh membuka fase burst Surging Grit.'],
+  [/apocalyptic shadow — “navigator/i, 'Mode bos 2 tim, 4 stage. Pecahkan Weakness bos untuk melepas perisai Steadfast Safeguard (−50% damage masuk selama perisai utuh).'],
+  [/memory of chaos — “echo of darkness”/i, 'Mode 12 stage, 2 tim, menang dalam batas Cycle. Buff: Basic ATK DMG +50% dan tiap Basic ATK menambah hit Memory Turbulence.'],
+  [/anomaly arbitration/i, 'Periode baru di 4.8 menggantikan “Hidden Stage”. Mode tersulit; hadiahnya bukan Stellar Jade.'],
+  [/militant celestial/i, 'Periode Apocalyptic Shadow berikutnya. Musuh menerima Basic ATK DMG +25% dan Elation DMG +15%.'],
+  [/painted mortal realm/i, 'Periode Pure Fiction berikutnya. Basic ATK dan Ultimate membangun Grit Value ekstra.'],
+  [/lotus of afterlife/i, 'Periode Memory of Chaos berikutnya. Basic ATK menambah hit ke Memory Turbulence (maks. 15).'],
+  [/arcadia symphony/i, 'Event utama kolaborasi: komisi Astra Yao, pimpin Bangboo melawan wispae. Hadiah 1.360 Stellar Jade + Resin + Tracks of Destiny.'],
+  [/gift of odyssey/i, 'Check-in kumulatif 7 hari selama 4.8. Hadiah 10 Star Rail Special Pass + pet Eous.'],
+  [/intersecting melodies/i, 'Login untuk klaim Astra Yao ★5 + material sampai Lv. 60. Klaim bisa sampai akhir versi 5.0.'],
+  [/planar fissure/i, 'Double Planar Ornament selama periode ini.'],
+  [/containment starts/i, 'Event dadu melawan musuh. Hadiah 500 Stellar Jade + Tracks of Destiny ×1.'],
+  [/ready to move out/i, 'Stage tantangan: akses awal sebagian Relic/material 5.0 dan +120 Trailblaze Power per hari.'],
+  [/livestream 4\.7/i, 'Sudah tayang 30 Okt 2026. Tiga kodenya (300 Stellar Jade) kadaluarsa 31 Okt — hanya arsip tercoret.'],
+  [/livestream 4\.8/i, 'Sudah tayang 11 Des 2026. Tiga kodenya (300 Stellar Jade) kadaluarsa 14 Des — hanya arsip tercoret.'],
+  [/diumumkan untuk 5\.0/i, 'Starlit Promenade untuk ★5 gratis pilihan dan Isee’s Odyssey menggantikan Pure Fiction. Tanggal rilis 5.0 belum diumumkan.'],
+];
+
+function summaryOf(entry) {
+  const hit = CARD_SUMMARY.find(([re]) => re.test(entry.title || ''));
+  if (hit) return hit[1];
+  return cutText(entry.teaser || '', 150);
+}
+
+const STATUS_TEXT = {
+  live: 'Sedang berjalan',
+  soon: 'Segera berakhir',
+  next: 'Belum mulai',
+  done: 'Sudah berakhir',
+};
+
+function fmtDay(ms) {
+  return new Date(ms).toLocaleDateString('id-ID', {
+    day: 'numeric', month: 'short', year: 'numeric',
+  });
+}
+
+// Panel inti: jawaban dulu di atas halaman, sebelum kartu-kartunya.
+function CorePanel({ title, items, className }) {
+  if (!items?.length) return null;
+  return (
+    <section className={`core-panel${className ? ` ${className}` : ''}`} aria-label={title}>
+      <h2 className="core-title">{title}</h2>
+      <ul className="core-list">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// Indeks kategori teks: mudah dipindai, tanpa kartu gambar besar
+// yang mengulang artwork banner.
+function CatIndex({ pages, counts, onNav }) {
+  return (
+    <div className="cat-index">
+      {pages.map((p) => (
+        <a
+          key={p.route}
+          className="cat-row menu-pop"
+          href={`#/${p.route}`}
+          style={{ '--menu-accent': p.accent }}
+          onClick={onNav(p)}
+        >
+          <span className="cat-row-icon"><MenuIcon name={p.icon} /></span>
+          <span className="cat-row-main">
+            <span className="cat-row-name">{p.label}</span>
+            <span className="cat-row-desc">{p.desc}</span>
+          </span>
+          <span className="cat-row-count">{counts(p.route)} entri →</span>
+        </a>
+      ))}
+    </div>
+  );
+}
 
 const FILTERS = [
   { id: 'all', label: 'Semua' },
@@ -348,13 +518,18 @@ function parseEntry(el, pendingArt, pendingPortraits) {
 
   const codes = clone.querySelector('.codes')?.outerHTML || '';
   const reward = clone.querySelector('.reward')?.outerHTML || '';
+  const rewardText =
+    clone.querySelector('.reward')?.textContent.trim().replace(/\s+/g, ' ') || '';
   const teaserP = [...clone.querySelectorAll(':scope > p')].find(
     (p) => !p.classList.contains('dates') && p.textContent.trim().length > 30,
   );
   let teaser = teaserP ? teaserP.textContent.trim().replace(/\s+/g, ' ') : '';
   teaser = cutText(teaser, 190);
 
-  // Sisa isi = detail di balik tombol "Lihat detail".
+  // Paragraf teaser sudah diringkas jadi "Intinya" di muka kartu,
+  // jadi tidak diulang lagi di lapisan detail.
+  if (teaserP) teaserP.remove();
+  // Sisa isi = detail di balik tombol "Detail lengkap".
   clone.querySelectorAll(
     '.top, .dates, .char-chip, figure.thumb, .trio, .duo, .more-btn, .codes, .reward, .elem, .path',
   ).forEach((n) => {
@@ -384,7 +559,7 @@ function parseEntry(el, pendingArt, pendingPortraits) {
     pathLabel: pathEl?.textContent.trim() || '',
     fiveStar: /★5/.test(el.textContent),
     art, portraits: allPortraits, gallery,
-    codes, reward, teaser,
+    codes, reward, rewardText, teaser,
     detailHtml: hasDetail ? detailHtml : '',
   };
 }
@@ -662,7 +837,6 @@ function GachaEntry({ entry, sectionId, variant, entryKey }) {
     e.stopPropagation();
     setSel((cur) => (cur && cur.name === ch.name ? null : ch));
   };
-  const prog = progressOf(entry.start, entry.end, now);
   const ribbon =
     (sectionId === 'banner' || sectionId === 'next') && entry.fiveStar
       ? entry.status === 'done'
@@ -763,63 +937,88 @@ function GachaEntry({ entry, sectionId, variant, entryKey }) {
         </div>
       </div>
       <div className="gacha-body">
-        {entry.art?.note && <p className="gacha-note">{entry.art.note}</p>}
-        {entry.teaser && <p className="gacha-teaser">{entry.teaser}</p>}
-        {selectable.length > 0 && (
-          <div className="portrait-row" aria-label="Karakter banner — ketuk untuk mengganti gambar">
-            {selectable.map((ch) => (
-              <button
-                key={ch.name}
-                type="button"
-                className={`portrait${ch.wide ? ' portrait-wide' : ''}${active?.name === ch.name ? ' active' : ''}`}
-                title={ch.caption}
-                aria-pressed={active?.name === ch.name}
-                aria-label={`Tampilkan ${ch.name} di banner`}
-                onClick={pick(ch)}
-                onMouseEnter={() => preload(ch.art)}
-                onFocus={() => preload(ch.art)}
-                onTouchStart={() => preload(ch.art)}
-              >
-                <img src={thumbFor(ch.art)} srcSet={portraitSrcSet(ch.art)} sizes={ch.wide ? '(max-width: 760px) calc(100vw - 68px), 360px' : '360px'} alt="" loading="lazy" decoding="async" style={ch.pos ? { objectPosition: ch.pos } : undefined} />
-                <span>{ch.caption}</span>
-              </button>
-            ))}
-          </div>
-        )}
-        <LightConeRow items={lcItems} />
+        <div className="inti">
+          <span className="inti-label">Intinya</span>
+          <p className="inti-text">{summaryOf(entry)}</p>
+          <p className="inti-meta">
+            {entry.status && (
+              <b className={`inti-status st-${entry.status}`}>
+                {STATUS_TEXT[entry.status] || entry.status}
+              </b>
+            )}
+            {!Number.isNaN(entry.end) && entry.status !== 'next' && (
+              <span className="inti-when">
+                {entry.status === 'done' ? 'Berakhir' : 'Berakhir'}{' '}
+                <b>{fmtDay(entry.end)}</b>
+                {countdown && (
+                  <>
+                    {' · sisa '}
+                    <b
+                      className="timer-inline"
+                      data-countdown={new Date(countdown.at).toISOString()}
+                    >
+                      —
+                    </b>
+                  </>
+                )}
+              </span>
+            )}
+            {!Number.isNaN(entry.start) && entry.status === 'next' && (
+              <span className="inti-when">
+                Mulai <b>{fmtDay(entry.start)}</b>
+                {countdown && (
+                  <>
+                    {' · dalam '}
+                    <b
+                      className="timer-inline"
+                      data-countdown={new Date(countdown.at).toISOString()}
+                    >
+                      —
+                    </b>
+                  </>
+                )}
+              </span>
+            )}
+            {entry.rewardText && (
+              <span className="inti-reward">Hadiah: {entry.rewardText}</span>
+            )}
+          </p>
+        </div>
         {entry.codes && (
           <div dangerouslySetInnerHTML={{ __html: entry.codes }} />
         )}
-        {entry.reward && (
-          <div dangerouslySetInnerHTML={{ __html: entry.reward }} />
-        )}
-        {prog && (
-          <div
-            className="prog"
-            data-start={new Date(entry.start).toISOString()}
-            data-end={new Date(entry.end).toISOString()}
-          >
-            <div
-              className="prog-track"
-              role="progressbar"
-              aria-label="Progres periode"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow={Math.round(prog.pct)}
-            >
-              <span className="prog-fill" style={{ width: `${prog.pct.toFixed(1)}%` }} />
-            </div>
-            <span className="prog-label">{prog.label}</span>
-          </div>
-        )}
-        {entry.detailHtml && (
+        {(entry.detailHtml || selectable.length > 0 || lcItems.length > 0 || entry.art?.note) && (
           <>
-            <div
-              className="more gacha-detail"
-              dangerouslySetInnerHTML={{ __html: entry.detailHtml }}
-            />
+            <div className="more gacha-detail">
+              {entry.art?.note && <p className="gacha-note">{entry.art.note}</p>}
+              {selectable.length > 0 && (
+                <div className="portrait-row" aria-label="Karakter banner — ketuk untuk mengganti gambar">
+                  {selectable.map((ch) => (
+                    <button
+                      key={ch.name}
+                      type="button"
+                      className={`portrait${ch.wide ? ' portrait-wide' : ''}${active?.name === ch.name ? ' active' : ''}`}
+                      title={ch.caption}
+                      aria-pressed={active?.name === ch.name}
+                      aria-label={`Tampilkan ${ch.name} di banner`}
+                      onClick={pick(ch)}
+                      onMouseEnter={() => preload(ch.art)}
+                      onFocus={() => preload(ch.art)}
+                      onTouchStart={() => preload(ch.art)}
+                    >
+                      <img src={thumbFor(ch.art)} srcSet={portraitSrcSet(ch.art)} sizes={ch.wide ? '(max-width: 760px) calc(100vw - 68px), 360px' : '360px'} alt="" loading="lazy" decoding="async" style={ch.pos ? { objectPosition: ch.pos } : undefined} />
+                      <span>{ch.caption}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              <LightConeRow items={lcItems} />
+              {entry.detailHtml && (
+                <div dangerouslySetInnerHTML={{ __html: entry.detailHtml }} />
+              )}
+            </div>
             <button type="button" className="more-btn" aria-expanded="false">
-              <span>Lihat detail</span>
+              <span>Detail lengkap</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
           </>
@@ -1026,21 +1225,11 @@ export default function App() {
           : starting
             ? 'Mulai'
             : e.pageLabel,
-        prog: progressOf(e.start, e.end, now),
       });
     }
     items.sort((a, b) => a.when - b.when);
     return items.slice(0, 5);
   }, [entryIndex, meta.codesExpire]);
-
-  const codesAlive = Date.now() < Date.parse(meta.codesExpire);
-
-  // Progres versi berjalan: mulai rilis 4.8 sampai versi berakhir,
-  // tanggal yang sama dengan yang tertulis di isi content.json.
-  const versionProg = progressOf(
-    Date.parse('2026-12-23T11:00:00+08:00'),
-    Date.parse('2027-02-01T03:59:00+08:00'),
-  );
 
   // Tombol pasang PWA: hanya muncul bila browser menawarkannya.
   const [installEvt, setInstallEvt] = useState(null);
@@ -1213,7 +1402,6 @@ export default function App() {
       body.appendChild(count);
     });
     refreshDynamic(root);
-    injectProgress(root);
     // Chip karakter: warnai menurut elemen yang tertulis di isi
     // (mis. "Quantum · Elation") — hanya pewarnaan, bukan fakta baru.
     root.querySelectorAll('.char-chip').forEach((chip) => {
@@ -1360,7 +1548,7 @@ export default function App() {
       const open = entry?.classList.toggle('open');
       moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       const label = moreBtn.querySelector('span');
-      if (label) label.textContent = open ? 'Tutup detail' : 'Lihat detail';
+      if (label) label.textContent = open ? 'Tutup detail' : 'Detail lengkap';
     }
   };
 
@@ -1706,27 +1894,11 @@ export default function App() {
                 )}
                 <div>
                   <h3>Jelajahi kategori</h3>
-                  <div className="cat-grid">
-                    {PAGES.map((p) => (
-                      <a
-                        key={p.route}
-                        className="cat-card menu-pop"
-                        href={`#/${p.route}`}
-                        style={{ '--menu-accent': p.accent }}
-                        onClick={navClick(p)}
-                      >
-                        <span className="cat-art">
-                          <img src={p.art} alt="" loading="lazy" decoding="async" />
-                          <span className="cat-name">{p.label}</span>
-                        </span>
-                        <span className="cat-desc">{p.desc}</span>
-                        <span className="cat-count">
-                          <MenuIcon name={p.icon} />
-                          {entryIndex.list.filter((e) => e.page === p.route).length} entri →
-                        </span>
-                      </a>
-                    ))}
-                  </div>
+                  <CatIndex
+                      pages={PAGES}
+                      counts={(route) => entryIndex.list.filter((e) => e.page === route).length}
+                      onNav={navClick}
+                    />
                 </div>
               </div>
             )}
@@ -1751,23 +1923,17 @@ export default function App() {
               <div className="hero-banner-shade" aria-hidden="true" />
               <div className="hero-banner-content">
                 <p className="kicker">Honkai: Star Rail · Versi {meta.version} · Warp</p>
-                <div className="gacha-stars" aria-label="Kelangkaan bintang">{heroChar ? heroChar.star : '★★★★★'}</div>
                 <h1>{heroChar ? heroChar.name : '“Let Sleeping Sharks Lie”'}</h1>
                 <p className="hero-banner-sub">
                   {heroChar
                     ? `Rate-up banner Fase 1 versi 4.8${heroChar.lc ? ` · Light Cone: ${heroChar.lc.name}` : ''}`
                     : 'Ellen Joe — kolaborasi Zenless Zone Zero, banner sepanjang versi'}
                 </p>
-                <div className="gacha-chips">
-                  {heroChar ? (
-                    <span className="gacha-chip" data-el={heroChar.elem}>{heroChar.elemLabel} · {heroChar.pathLabel}</span>
-                  ) : (
-                    <>
-                      <span className="gacha-chip" data-el="ice">Ice · Destruction</span>
-                      <span className="gacha-chip">Rate Up ★4: Natasha · Pela · Hanya</span>
-                    </>
-                  )}
-                </div>
+                <p className="lede">
+                  Banner Ellen & Astra Yao berjalan sepanjang versi sampai{' '}
+                  <b>1 Feb 2027 03:59 UTC+8</b> · Astra Yao <b>gratis via login</b> ·
+                  rerun Robin • Summeretto sampai <b>13 Jan 11:59 waktu server</b>.
+                </p>
                 <div className="portrait-row hero-portraits" aria-label="Karakter banner — ketuk untuk mengganti gambar">
                   {[CHARACTERS['ellen joe'], CHARACTERS['astra yao'], CHARACTERS.robin, CHARACTERS.aventurine].map((ch) => (
                     <button
@@ -1785,59 +1951,6 @@ export default function App() {
                       <span>{ch.name} {ch.star.length === 5 ? '★5' : '★4'}</span>
                     </button>
                   ))}
-                </div>
-                <p className="lede">
-                  Banner Ellen & Astra Yao berjalan sepanjang versi sampai{' '}
-                  <b>1 Feb 2027 03:59 UTC+8</b> · Astra Yao <b>gratis via login</b> ·
-                  rerun Robin • Summeretto sampai <b>13 Jan 11:59 waktu server</b>.
-                </p>
-                {versionProg && (
-                  <div className="version-prog">
-                    <div
-                      className="prog-track"
-                      role="progressbar"
-                      aria-label={`Progres versi ${meta.version}`}
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-valuenow={Math.round(versionProg.pct)}
-                    >
-                      <span
-                        className="prog-fill"
-                        style={{ width: `${versionProg.pct.toFixed(1)}%` }}
-                      />
-                    </div>
-                    <span className="prog-label">
-                      Versi {meta.version}: {versionProg.label}
-                    </span>
-                  </div>
-                )}
-                <div className="hero-codes">
-                  <p>
-                    {codesAlive ? (
-                      <>
-                        Kode livestream 4.8 berakhir{' '}
-                        <b className="timer-inline" data-countdown={meta.codesExpire}>
-                          —
-                        </b>{' '}
-                        — ketuk untuk menyalin:
-                      </>
-                    ) : (
-                      'Kode livestream 4.8 sudah kadaluarsa:'
-                    )}
-                  </p>
-                  <div className="code-row">
-                    {meta.codes.map((code) => (
-                      <button
-                        key={code}
-                        type="button"
-                        className={codesAlive ? 'code-btn' : 'code-btn expired'}
-                        disabled={!codesAlive}
-                        onClick={(e) => copyCode(code, e.currentTarget)}
-                      >
-                        {code}
-                      </button>
-                    ))}
-                  </div>
                 </div>
                 <div className="hero-actions">
                   <a
@@ -1862,99 +1975,47 @@ export default function App() {
                     <span className="menu-spark" aria-hidden="true">✦</span>
                   </button>
                 </div>
-                <LightConeRow items={[{ lc: LC.noshifts, owner: 'Ellen Joe' }, { lc: LC.shine, owner: 'Astra Yao' }]} />
                 <p className="hero-banner-credit">
                   Artwork resmi HoYoverse
                 </p>
               </div>
             </section>
 
-            <section className="section focus-panel" aria-label="Fokus hari ini">
-              <h2 className="section-title">Fokus Hari Ini</h2>
-              {focus.length === 0 && !codesAlive ? (
-                <p className="no-result">
-                  Tidak ada tenggat yang berakhir dalam 7 hari ke depan.
-                </p>
-              ) : (
-                <div className="focus-list">
-                  {codesAlive && (
-                    <button type="button" className="focus-item menu-pop" style={{ '--menu-accent': REDEEM_MENU.accent }} onClick={(e) => { spawnMenuBurst(e, REDEEM_MENU); setRedeemOpen(true); }} aria-haspopup="dialog">
-                      <span className="focus-tag">Kode redeem</span>
-                      <span className="focus-main">
-                        <span className="focus-title">
-                          Kode livestream 4.8 segera hangus
-                        </span>
-                        <span className="focus-sub">
-                          Sisa{' '}
-                          <b className="timer-inline" data-countdown={meta.codesExpire}>
-                            —
-                          </b>{' '}
-                          — kode lengkap di hero di atas, ketuk untuk panel salin
-                        </span>
+            <section className="section read-first" aria-label="Baca ini dulu">
+              <h2 className="section-title">Baca ini dulu</h2>
+              <p className="read-first-lede">
+                Empat hal terpenting di versi 4.8 — sisanya detail di
+                halaman kategorinya.
+              </p>
+              <ol className="read-first-list">
+                {READ_FIRST.map((item, i) => (
+                  <li key={item.title}>
+                    <a className="read-first-item" href={item.href}>
+                      <span className="read-first-no" aria-hidden="true">{i + 1}</span>
+                      <span className="read-first-main">
+                        <span className="read-first-tag">{item.tag}</span>
+                        <span className="read-first-title">{item.title}</span>
+                        <span className="read-first-sub">{item.sub}</span>
                       </span>
-                    </button>
-                  )}
-                  {focus.map((item) => (
-                    <button
-                      key={item.key}
-                      type="button"
-                      className="focus-item"
-                      onClick={() => goResult(item)}
-                    >
-                      <span className="focus-tag">{item.tag}</span>
-                      <span className="focus-main">
-                        <span className="focus-title">{item.title}</span>
-                        <span className="focus-sub">
-                          {item.kind === 'start' ? 'Mulai dalam ' : 'Berakhir dalam '}
-                          {fmtRemaining(item.when - Date.now())}
-                          {item.kind === 'end' && item.prog
-                            ? ` · ${Math.round(item.prog.pct)}% periode berjalan`
-                            : ''}
-                        </span>
-                        {item.kind === 'end' && item.prog && (
-                          <span className="prog-track" aria-hidden="true">
-                            <span
-                              className="prog-fill"
-                              style={{ width: `${item.prog.pct.toFixed(1)}%` }}
-                            />
-                          </span>
-                        )}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
+                      <span className="read-first-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <p className="read-first-codes">
+                <b>Tidak ada kode redeem aktif.</b> Kode livestream 4.8
+                berakhir 14 Des dan kode HoYoFair berakhir 17 Des — semua
+                tinggal arsip tercoret di panel Code Redeem Terbaru.
+              </p>
             </section>
-
-            {/* Prioritas + Empat Jam Pasir digabung ke Fokus Hari Ini
-                dan Tenggat Terdekat di atas (kritik #15: Beranda
-                berulang). Baris tenggat kini membawa hitung mundur
-                langsung, jadi tidak ada info yang hilang. */}
-            {renderSection('mendesak', 'Tenggat Terdekat')}
 
             <section className="section">
               <h2 className="section-title">Jelajahi Kategori</h2>
-              <div className="cat-grid">
-                {PAGES.map((p) => (
-                  <a
-                    key={p.route}
-                    className="cat-card menu-pop"
-                    href={`#/${p.route}`}
-                    style={{ '--menu-accent': p.accent }}
-                    onClick={navClick(p)}
-                  >
-                    <span className="cat-art">
-                      <img src={p.art} alt="" loading="lazy" decoding="async" />
-                      <span className="cat-name">{p.label}</span>
-                    </span>
-                    <span className="cat-desc">{p.desc}</span>
-                    <span className="cat-count">
-                      <MenuIcon name={p.icon} />
-                      {entryIndex.list.filter((e) => e.page === p.route).length} entri →
-                    </span>
-                  </a>
-                ))}
-              </div>
+              <CatIndex
+                pages={PAGES}
+                counts={(route) => entryIndex.list.filter((e) => e.page === route).length}
+                onNav={navClick}
+              />
             </section>
           </>
         ) : (
@@ -1965,8 +2026,14 @@ export default function App() {
                   ? 'Honkai: Star Rail · Versi 4.8 · Fase 2 & 5.0'
                   : `Honkai: Star Rail · Versi ${meta.version}`}
               </p>
-              <h1 className="page-title">{currentPage.label}</h1>
-              <p className="lede">{currentPage.desc}</p>
+              {/* Seputar Info langsung membuka inti edisinya: judul
+                  halamannya tidak diulang di atas masthead blog. */}
+              {route.page !== 'seputar-info' && (
+                <>
+                  <h1 className="page-title">{currentPage.label}</h1>
+                  <p className="lede">{currentPage.desc}</p>
+                </>
+              )}
               {/* Halaman Versi 4.8 isinya semua akan datang, filter
                   status di sana tidak berguna (kritik #5). */}
               {route.page !== 'versi-4-8' && route.page !== 'seputar-info' && (
@@ -2028,6 +2095,11 @@ export default function App() {
                 </div>
               )}
             </div>
+            <CorePanel
+              title={route.page === 'seputar-info' ? 'Inti edisi ini' : 'Inti halaman'}
+              items={PAGE_CORE[route.page]}
+              className={route.page === 'seputar-info' ? 'core-blog' : undefined}
+            />
             {currentPage.sections.map((id) =>
               sectionBlocks[id]
                 ? renderSectionGacha(id)

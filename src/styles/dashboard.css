@@ -3013,3 +3013,148 @@ a { color: #e8c476; }
   /* teks hero HP di atas artwork tetap terbaca */
   .hero-banner .kicker, .hero-banner-sub { text-shadow: 0 1px 10px rgba(4,34,42,0.9), 0 0 3px rgba(4,34,42,0.9); }
 }
+
+/* ---------- penyampaian isi: jawaban dulu (Jax 23 Des 2026) ----------
+   Lelahnya bukan warna, tapi isi tidak tersampaikan. Sama dengan
+   ruang: fakta banner tepat di bawah judul hero, panel "Baca ini
+   dulu" di Beranda, panel "Inti halaman" di tiap kategori,
+   ringkasan "Intinya" + tenggat/hadiah menonjol di muka kartu,
+   detail lengkap lapisan kedua, duplikasi (Fokus Hari Ini,
+   chip/bintang hero, bilah progres) disembunyikan, kategori jadi
+   indeks teks. Tema 4.8 + keterbacaan tetap. */
+.prog, .version-prog { display: none !important; }
+.hero-banner .lede { margin: 10px 0 6px; max-width: 62ch; }
+.hero-banner .lede b { color: #f3d18a; }
+
+/* panel inti halaman */
+.core-panel {
+  margin: 18px 0 8px;
+  padding: 18px 22px 14px;
+  border: 1px solid rgba(217,164,65,0.55);
+  border-left: 5px solid var(--vinyl-gold);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(217,164,65,0.13), rgba(15,70,82,0.92) 70%);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.32);
+}
+.core-title {
+  margin: 0 0 10px;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 15px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--vinyl-gold);
+}
+.core-list { margin: 0; padding-left: 22px; }
+.core-list li { margin: 7px 0; font-size: 16.5px; line-height: 1.7; color: var(--fg); }
+.core-list li::marker { color: var(--vinyl-gold); font-weight: 700; }
+.core-blog {
+  background: linear-gradient(180deg, #f7efdb, #f1e5c9);
+  border-color: rgba(185,138,47,0.7);
+  border-left-color: #b98a2f;
+  color: #3a2f1e;
+}
+.core-blog .core-title { color: #8a6414; }
+.core-blog .core-list li { color: #3a2f1e; }
+.core-blog .core-list li::marker { color: #b98a2f; }
+
+/* Baca ini dulu */
+.read-first-lede { color: var(--muted); margin: 0 0 14px; font-size: 16.5px; }
+.read-first-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.read-first-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--vinyl-gold);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #114c59, #0d414d);
+  color: var(--fg); text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.32);
+}
+.read-first-item:hover { border-color: rgba(217,164,65,0.75); border-left-color: var(--vinyl-gold); }
+.read-first-no {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--vinyl-gold); color: #2a1c05;
+  font-weight: 800; font-size: 17px; line-height: 1;
+}
+.read-first-main { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.read-first-tag {
+  font-size: 13px; font-weight: 800; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--vinyl-gold);
+}
+.read-first-title { font-size: 18px; font-weight: 700; line-height: 1.45; }
+.read-first-sub { color: #ddd2b8; font-size: 16px; line-height: 1.7; }
+.read-first-arrow { flex: none; color: var(--vinyl-gold); font-size: 20px; line-height: 1.4; }
+.read-first-codes {
+  margin: 16px 0 0; padding: 14px 18px;
+  border: 1px dashed rgba(217,164,65,0.65); border-radius: 14px;
+  color: #ddd2b8; font-size: 16px; line-height: 1.7;
+}
+.read-first-codes b { color: #f3d18a; }
+
+/* ringkasan Intinya di muka kartu */
+.inti {
+  margin: 0 0 6px; padding: 14px 16px;
+  border-left: 5px solid var(--vinyl-gold);
+  border-radius: 10px;
+  background: rgba(217,164,65,0.1);
+}
+.inti-label {
+  display: inline-block; margin-bottom: 6px;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--vinyl-gold);
+}
+.inti-text { margin: 0; font-size: 17px; line-height: 1.7; color: var(--fg); }
+.inti-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #ddd2b8;
+}
+.inti-status { font-weight: 800; }
+.inti-status.st-live { color: #9fe8c0; }
+.inti-status.st-soon { color: #f3d18a; }
+.inti-status.st-next { color: #cfe0d8; }
+.inti-status.st-done { color: #b7c9c0; }
+.inti-when b { color: #f3d18a; font-variant-numeric: tabular-nums; }
+.inti-reward { color: #ddd2b8; }
+.entry.gacha.open .inti { display: block; }
+
+/* indeks kategori teks */
+.cat-index { display: grid; gap: 10px; }
+.cat-row {
+  display: flex; gap: 14px; align-items: center;
+  padding: 14px 18px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: linear-gradient(180deg, #114c59, #0d414d);
+  color: var(--fg); text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+}
+.cat-row:hover { border-color: rgba(217,164,65,0.75); }
+.cat-row-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; }
+.cat-row-icon .menu-icon { width: 26px; height: 26px; }
+.cat-row-main { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.cat-row-name { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.cat-row-desc { color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+.cat-row-count { flex: none; color: var(--vinyl-gold); font-weight: 700; font-size: 15px; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .core-panel { padding: 16px 18px 12px; }
+  .core-list li { font-size: 16px; }
+  .read-first-item { padding: 14px 16px; gap: 12px; }
+  .read-first-title { font-size: 17px; }
+  .read-first-sub { font-size: 15.5px; }
+  .inti { padding: 12px 14px; }
+  .inti-text { font-size: 16.5px; }
+  .cat-row { padding: 12px 14px; gap: 10px; }
+  .cat-row-icon { width: 32px; height: 32px; }
+  .cat-row-name { font-size: 17px; }
+  .cat-row-desc { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  /* fakta banner tepat di bawah judul juga di HP */
+  .hero-banner-content .kicker { order: 1; }
+  .hero-banner-content h1 { order: 2; }
+  .hero-banner-content .hero-banner-sub { order: 3; }
+  .hero-banner-content .lede { order: 4; }
+  .hero-banner-content .hero-portraits { order: 5; }
+  .hero-banner-content .hero-actions { order: 6; }
+  .hero-banner-content .hero-banner-credit { order: 7; }
+}
