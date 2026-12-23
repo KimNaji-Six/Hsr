@@ -2354,3 +2354,457 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   }
   .tabs.menu-open .menu-chevron { transform: rotate(180deg); }
 }
+
+/* ---------- tema 4.8 "Traveler from the Film Reel" (Jax 23 Des 2026) ----------
+   Serasi versi kolaborasi HSR x Zenless Zone Zero, sama dengan ruang:
+   latar teal pekat, merah premiere Astra Yao + emas piringan hitam,
+   biru es Ellen Joe, teks ivory. Judul serif poster Playfair Display,
+   teks Be Vietnam Pro. Hero/kartu banner berbingkai film perforasi,
+   potret polaroid, pita Rate Up merah, tab/tombol pil tiket, kode
+   redeem tiket emas, header HP merah karpet premiere, stiker polaroid,
+   Seputar Info buklet program ivory hangat. Hanya tampilan: isi, menu,
+   tenggat, label status, panel redeem, dan fallbackArt tidak berubah. */
+:root {
+  --bg: #062e36;
+  --fg: #f7efdc;
+  --card: #0b3d47;
+  --card2: #0e4a55;
+  --muted: #c9dcd4;
+  --primary: #d92b2b;
+  --secondary: #a8dff2;
+  --accent: #d9a441;
+  --magenta: #e23a3a;
+  --magenta-light: #ffb3a7;
+  --border: #1d5a63;
+  --gold: #e3b34e;
+  --green: #7fd8b0;
+  --radius: 16px;
+  --chamfer: none;
+  --chamfer-sm: none;
+  --premiere-red: #c81f26;
+  --premiere-red-dark: #8f1218;
+  --vinyl-gold: #d9a441;
+  --ellen-ice: #a8dff2;
+  --ivory: #f7efdc;
+  --film-strip: #04222a;
+}
+body {
+  background:
+    radial-gradient(900px 480px at 10% -80px, rgba(217,43,43,0.20), transparent 60%),
+    radial-gradient(900px 520px at 94% -60px, rgba(168,223,242,0.16), transparent 60%),
+    radial-gradient(760px 520px at 50% 112%, rgba(217,164,65,0.12), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(247,239,220,0.022) 0 1px, transparent 1px 56px),
+    var(--bg);
+  color: var(--fg);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}
+h1, h2, h3, .brand, .cat-name, .timer, .tl-date, .u-when .d,
+.gacha-ribbon, .lc-heading, .sheet-head h2, .section-title,
+.blog-sheet .blog-masthead h2, .blog-section .blog-post h3,
+.blog-sheet .blog-post h3, .blog-sheet .blog-toc h3 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.01em;
+}
+a { color: var(--secondary); }
+:focus-visible { outline-color: var(--vinyl-gold); }
+::selection { background: var(--premiere-red); color: var(--ivory); }
+
+/* kepala lengket: karpet premiere di atas teal pekat */
+.sticky-head {
+  background: linear-gradient(180deg, rgba(6,46,54,0.97), rgba(4,34,42,0.97));
+  border-bottom: 2px solid var(--vinyl-gold);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+}
+.brand { text-transform: none; color: var(--ivory); }
+.brand span { color: var(--vinyl-gold); text-shadow: none; font-style: italic; }
+.search input {
+  background: rgba(247,239,220,0.08); border: 1px solid var(--border);
+  border-radius: 999px; clip-path: none; color: var(--ivory);
+}
+.search input:focus {
+  border-color: var(--ellen-ice);
+  box-shadow: 0 0 0 2px rgba(168,223,242,0.35);
+}
+/* tombol & tab: pil tiket */
+.cta, .ghost, .paper-btn, .more-btn, .filters .chip, .tabs a,
+.sheet-close, .menu-toggle, .search-toggle {
+  border-radius: 999px; clip-path: none;
+}
+.cta {
+  background: linear-gradient(180deg, #e23a3a, var(--premiere-red-dark));
+  color: var(--ivory); text-transform: none; letter-spacing: 0.02em;
+  border: 1px solid rgba(247,239,220,0.35);
+  box-shadow: 0 8px 22px rgba(200,31,38,0.4);
+}
+.cta .menu-icon, .cta .menu-spark { color: var(--ivory); }
+.ghost {
+  border: 1px solid var(--ellen-ice); color: var(--ellen-ice);
+  background: rgba(168,223,242,0.08); text-transform: none;
+}
+.tabs a {
+  background: rgba(247,239,220,0.07); border: 1px solid var(--border);
+  color: var(--ivory); text-transform: none; letter-spacing: 0.02em;
+}
+.tabs a:hover { background: rgba(168,223,242,0.16); color: var(--ivory); }
+.tabs a.active {
+  background: linear-gradient(180deg, #e23a3a, var(--premiere-red-dark));
+  color: var(--ivory); border-color: rgba(247,239,220,0.4);
+  box-shadow: 0 6px 18px rgba(200,31,38,0.45);
+}
+.filters .chip {
+  background: rgba(247,239,220,0.07); border: 1px solid var(--border);
+  color: var(--ivory); text-transform: none; letter-spacing: 0.02em;
+}
+.filters .chip.active {
+  background: var(--premiere-red); border-color: var(--premiere-red);
+  color: var(--ivory); box-shadow: 0 6px 18px rgba(200,31,38,0.45);
+}
+.more-btn {
+  border: 1px solid var(--ellen-ice); color: var(--ellen-ice);
+  text-transform: none; letter-spacing: 0.02em;
+}
+.more-btn:hover { background: rgba(168,223,242,0.14); }
+
+/* kartu & seksi: poster premiere, tanpa sudut terpotong HUD */
+.entry, .cat-card, .focus-item, .result-item {
+  border-radius: 16px; clip-path: none;
+  background: linear-gradient(180deg, #0d4450, #093640);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.38);
+}
+.entry:hover, .result-item:hover { border-color: var(--ellen-ice); }
+.cat-card:hover { border-color: var(--vinyl-gold); }
+.section-title { text-transform: none; }
+.section-title::after {
+  background: linear-gradient(90deg, var(--premiere-red), var(--vinyl-gold), transparent);
+  box-shadow: none; border-radius: 999px;
+}
+.kicker { color: var(--vinyl-gold); text-shadow: none; }
+.kicker::before { content: "✦ "; color: var(--premiere-red); }
+.timer { color: var(--ellen-ice); text-shadow: 0 2px 14px rgba(0,0,0,0.55); }
+.timer-inline { color: var(--vinyl-gold); }
+.entry.flash { border-color: var(--vinyl-gold); box-shadow: 0 0 0 2px var(--vinyl-gold); }
+.entry .note, .note {
+  background: rgba(247,239,220,0.07); border-left: 4px solid var(--vinyl-gold);
+  border-radius: 10px;
+}
+.badge {
+  border-radius: 999px; clip-path: none;
+  text-transform: none; letter-spacing: 0.02em;
+}
+.b-live { background: rgba(127,216,176,0.16); color: #a9ecd0; box-shadow: inset 0 0 0 1px rgba(127,216,176,0.55); }
+.b-soon { background: rgba(226,58,58,0.2); color: #ffc4b8; box-shadow: inset 0 0 0 1px rgba(226,58,58,0.65); }
+.b-next { background: rgba(168,223,242,0.16); color: var(--ellen-ice); box-shadow: inset 0 0 0 1px rgba(168,223,242,0.55); }
+.b-done { background: rgba(201,220,212,0.12); color: #a9beb6; }
+.b-new, .b-est { background: rgba(217,164,65,0.18); color: #f3d18a; box-shadow: inset 0 0 0 1px rgba(217,164,65,0.6); }
+.char-chip, .gacha-chip { border-radius: 999px; clip-path: none; }
+.char-chip { background: rgba(247,239,220,0.07); }
+.gacha-chip { background: rgba(4,34,42,0.82); border-color: rgba(247,239,220,0.35); color: var(--ivory); }
+.focus-tag {
+  background: rgba(226,58,58,0.2); color: #ffc4b8;
+  border-radius: 999px; clip-path: none;
+  box-shadow: inset 0 0 0 1px rgba(226,58,58,0.6);
+}
+.focus-item {
+  border-left: 4px solid var(--premiere-red);
+  background: linear-gradient(90deg, rgba(226,58,58,0.14), #0b3d47 62%);
+}
+.focus-item:hover { border-color: rgba(226,58,58,0.7); border-left-color: var(--premiere-red); }
+.prio .num {
+  background: var(--vinyl-gold); color: #2a1c05;
+  border-radius: 999px; clip-path: none;
+}
+.today .dot { background: var(--green); box-shadow: 0 0 10px rgba(127,216,176,0.8); border-radius: 50%; }
+.result-cat { color: var(--magenta-light); }
+.cat-count { color: var(--vinyl-gold); }
+.prog-track { background: rgba(247,239,220,0.14); border-radius: 999px; }
+.prog-fill {
+  background: linear-gradient(90deg, var(--premiere-red), var(--vinyl-gold));
+  border-radius: 999px; box-shadow: none;
+}
+
+/* bingkai film berlubang perforasi: hero + kartu banner */
+.hero-banner, .entry.gacha {
+  position: relative;
+  border-radius: 14px; clip-path: none;
+  border: 1px solid rgba(217,164,65,0.55);
+  background: #07333d;
+  box-shadow: 0 20px 48px rgba(0,0,0,0.5);
+}
+.hero-banner::before, .hero-banner::after,
+.entry.gacha::before, .entry.gacha::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 18px;
+  z-index: 4; pointer-events: none;
+  background-color: var(--film-strip);
+  background-image: radial-gradient(circle at 13px 9px, var(--ivory) 4.5px, transparent 5.2px);
+  background-size: 26px 18px; background-repeat: repeat-x;
+}
+.hero-banner::before, .entry.gacha::before { top: 0; }
+.hero-banner::after, .entry.gacha::after { bottom: 0; }
+.hero-banner-content { padding-top: clamp(38px, 5vw, 56px); padding-bottom: clamp(38px, 5vw, 54px); }
+.gacha-top { top: 30px; }
+.gacha-body { padding-bottom: 34px; }
+.hero-banner-shade {
+  background:
+    linear-gradient(0deg, rgba(4,34,42,0.95) 0%, rgba(4,34,42,0.42) 45%, rgba(4,34,42,0.06) 72%),
+    linear-gradient(90deg, rgba(4,34,42,0.94) 0%, rgba(4,34,42,0.64) 52%, rgba(4,34,42,0.12) 100%);
+}
+.hero-banner h1, .gacha-title {
+  color: var(--ivory); font-style: italic;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.75);
+}
+.hero-banner .lede, .gacha-teaser { color: #e6ddc8; }
+.hero-banner .hero-codes { background: rgba(4,34,42,0.86); }
+.hero-banner .ghost { background: rgba(4,34,42,0.6); color: var(--ellen-ice); border-color: var(--ellen-ice); }
+.hero-banner-credit { color: #b9cdc4; }
+.gacha-stars, .lc-stars { color: var(--vinyl-gold); text-shadow: 0 1px 10px rgba(0,0,0,0.8); }
+.gacha-shade {
+  background:
+    linear-gradient(0deg, rgba(4,34,42,0.96) 0%, rgba(4,34,42,0.55) 42%, rgba(4,34,42,0.04) 72%),
+    linear-gradient(90deg, rgba(4,34,42,0.55) 0%, rgba(4,34,42,0) 55%);
+}
+.gacha-art { background: #0a3a45; }
+.gacha-art-fallback { background: linear-gradient(135deg, #07333d, var(--premiere-red) 52%, var(--vinyl-gold)); }
+.entry.gacha.is-done .gacha-art > img { filter: grayscale(55%); opacity: 0.78; }
+.gacha-count { color: #f3d18a; }
+.gacha-body .reward .r {
+  background: rgba(217,164,65,0.14); border: 1px solid rgba(217,164,65,0.6);
+  color: #f3d18a; border-radius: 999px; clip-path: none;
+}
+/* pita Rate Up merah premiere */
+.gacha-ribbon {
+  color: var(--ivory); font-style: italic; text-transform: none;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, var(--premiere-red-dark), #e23a3a);
+  box-shadow: 0 8px 20px rgba(200,31,38,0.5);
+}
+.entry.gacha.is-done .gacha-ribbon { background: linear-gradient(90deg, #4a5a58, #6b7d78); }
+
+/* potret karakter: foto polaroid ivory */
+.portrait {
+  border-radius: 4px; clip-path: none;
+  background: var(--ivory);
+  border: 6px solid var(--ivory); border-bottom-width: 6px;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+}
+.portrait:nth-child(odd) { transform: rotate(-1.4deg); }
+.portrait:nth-child(even) { transform: rotate(1.4deg); }
+button.portrait:hover { border-color: var(--ivory); transform: rotate(0deg) translateY(-2px); }
+.portrait:active { transform: scale(0.97); }
+.portrait.active {
+  border-color: var(--ivory);
+  box-shadow: 0 0 0 3px var(--premiere-red), 0 14px 30px rgba(0,0,0,0.5);
+}
+.portrait span, .portrait.active span {
+  position: relative; z-index: 2;
+  background: var(--ivory); color: #33302a; text-align: center;
+  padding: 5px 2px 6px; margin-bottom: 0;
+  font-family: "Playfair Display", Georgia, serif; font-style: italic;
+}
+.hero-portraits .portrait { background: var(--ivory); }
+.cat-art { background: #0a3a45; }
+.cat-art .cat-name {
+  background: linear-gradient(0deg, rgba(4,34,42,0.95), rgba(4,34,42,0));
+  text-transform: none; color: var(--ivory);
+}
+.gacha-wide-art img, .plate img, figure.thumb img, .hero-img img {
+  border-radius: 10px; clip-path: none;
+  border: 1px solid rgba(217,164,65,0.5);
+}
+.lc-heading { color: var(--vinyl-gold); text-transform: none; font-style: italic; }
+.lc-card {
+  border-radius: 14px; clip-path: none;
+  background: linear-gradient(120deg, rgba(226,58,58,0.14), rgba(9,54,64,0.97) 62%);
+  border: 1px solid rgba(217,164,65,0.5); box-shadow: none;
+}
+.lc-card img { border-color: var(--vinyl-gold); border-radius: 8px; }
+
+/* linimasa: rel film + titik premiere */
+.tl { border-left-color: rgba(217,164,65,0.45); }
+.tl .dotp {
+  background: var(--ellen-ice); border-color: var(--bg);
+  border-radius: 50%; box-shadow: 0 0 10px rgba(168,223,242,0.7);
+}
+.tl li.soon .dotp { background: var(--premiere-red); box-shadow: 0 0 10px rgba(226,58,58,0.8); }
+.tl li.next .dotp { background: var(--vinyl-gold); box-shadow: 0 0 10px rgba(217,164,65,0.8); }
+.tl-date { color: var(--ellen-ice); font-style: italic; }
+.u-when .d { color: var(--vinyl-gold); font-style: italic; }
+
+/* kode redeem: tiket emas; panel tetap utuh di bawah bar menu */
+.code-btn, .code {
+  border: 1.5px dashed rgba(217,164,65,0.9);
+  background: linear-gradient(120deg, rgba(217,164,65,0.2), rgba(217,164,65,0.08));
+  color: #f3d18a; border-radius: 10px; clip-path: none;
+}
+.code-btn:hover, .code:hover { background: rgba(217,164,65,0.26); }
+.code-btn.expired { color: #e6ddc8; text-decoration-color: var(--premiere-red); }
+.hero-codes {
+  border-radius: 14px; clip-path: none;
+  background: rgba(4,34,42,0.9); border: 1px solid rgba(217,164,65,0.55);
+}
+.sheet-overlay { background: rgba(2,24,30,0.74); }
+.redeem-sheet {
+  background: linear-gradient(180deg, #0d4450, #07333d);
+  border: 1px solid rgba(217,164,65,0.6);
+  border-radius: 18px;
+  box-shadow: 0 -6px 34px rgba(0,0,0,0.55);
+}
+.sheet-close {
+  background: rgba(247,239,220,0.08); border: 1px solid var(--border);
+  color: var(--ivory); clip-path: none;
+}
+.sheet-close:hover { border-color: var(--premiere-red); color: #ffc4b8; }
+.sheet-code, .sheet-code-row {
+  border: 1.5px dashed rgba(217,164,65,0.9);
+  background: linear-gradient(120deg, rgba(217,164,65,0.22), rgba(217,164,65,0.08));
+  color: #f3d18a; border-radius: 12px; clip-path: none;
+}
+button.sheet-code:hover { background: rgba(217,164,65,0.28); box-shadow: none; }
+.sheet-code small { font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--muted); }
+.sheet-code-main { color: #f3d18a; }
+.sheet-code-reward {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--vinyl-gold);
+}
+.sheet-code-row.expired {
+  border: 1px solid rgba(201,220,212,0.55);
+  background: rgba(4,34,42,0.9);
+}
+.sheet-code-row.expired .sheet-code-main {
+  color: #e6ddc8; text-decoration-color: var(--premiere-red);
+}
+.sheet-code-row.expired .sheet-code-reward { color: #b9cdc4; }
+.sheet-archive-title { color: var(--ivory); }
+.sheet-sources a { color: var(--ellen-ice); }
+.paper-btn.primary { background: var(--premiere-red); color: var(--ivory); clip-path: none; }
+.paper-btn.ghost { border: 1px solid var(--ellen-ice); color: var(--ellen-ice); clip-path: none; }
+#toast {
+  background: #07333d; border: 1px solid var(--vinyl-gold);
+  border-radius: 999px; clip-path: none; color: var(--ivory);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+}
+.skip-link { background: var(--premiere-red); color: var(--ivory); border-radius: 999px; }
+.footer { border-top-color: rgba(217,164,65,0.4); }
+
+/* stiker latar: polaroid ivory, tidak menutupi isi */
+.sticker, .sticker-mini, .deco-polaroid {
+  background: var(--ivory); border: 1px solid rgba(217,164,65,0.55);
+  clip-path: none; border-radius: 4px;
+  padding: 6px 6px 3px;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.5);
+}
+.sticker figcaption, .deco figcaption {
+  font-family: "Playfair Display", Georgia, serif; font-style: italic;
+  color: #4a4033; letter-spacing: 0.04em;
+}
+.sticker-bangboo, .sticker-mini-eous { border-color: rgba(226,58,58,0.6); }
+.sticker-bangboo figcaption { color: var(--premiere-red-dark); }
+.deco-ticket {
+  background: linear-gradient(150deg, #e9c46a, var(--vinyl-gold));
+}
+.deco-badge {
+  background: radial-gradient(circle at 35% 30%, rgba(168,223,242,0.4), rgba(7,51,61,0.95) 72%);
+  border: 2px dashed rgba(217,164,65,0.7);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.5);
+}
+.deco-chat {
+  background: rgba(9,54,64,0.95); border: 1px solid rgba(226,58,58,0.6);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.5);
+}
+.deco-chat::after { border-top-color: rgba(226,58,58,0.6); }
+.deco-hud {
+  background: rgba(9,54,64,0.92); border: 1px solid rgba(168,223,242,0.55);
+  clip-path: none; border-radius: 10px;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.5);
+}
+.bg-glyph { text-shadow: none; }
+.glyph-ice { color: var(--ellen-ice); }
+.glyph-star, .glyph-imaginary { color: var(--vinyl-gold); }
+.glyph-fire { color: #ff9d8a; }
+.glyph-quantum { color: #c9b8f2; }
+.glyph-wind { color: #8fe3c8; }
+.glyph-lightning { color: #e3b8f2; }
+.gacha-art > img[src*="infografis"] {
+  background: radial-gradient(420px 300px at 50% 40%, rgba(226,58,58,0.22), transparent 70%),
+    linear-gradient(120deg, #07333d, #0d4450);
+}
+
+/* Seputar Info: buklet program ivory hangat */
+.blog-section .section-body {
+  background: linear-gradient(180deg, #fbf3df, #f3e7cb);
+  color: #33291a;
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  border: 1px solid #d9c08a; border-radius: 10px;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.55), inset 0 0 0 6px rgba(255,255,255,0.35);
+}
+.blog-masthead { border-bottom: 3px double var(--premiere-red); }
+.blog-eyebrow, .blog-kicker, .blog-section .blog-sources h4 {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}
+.blog-eyebrow { color: var(--premiere-red-dark); }
+.blog-kicker { color: var(--premiere-red); }
+.blog-section .blog-toc { background: #fff8e8; border-color: #d9c08a; border-radius: 10px; }
+.blog-toc a { color: #8f1218; }
+.blog-toc a:hover { color: var(--premiere-red); }
+.blog-post { border-bottom-color: #dcc79c; }
+.blog-post.flash { outline-color: var(--premiere-red); }
+.blog-code {
+  border: 1.5px dashed #b98a2f; border-radius: 10px;
+  background: linear-gradient(120deg, #fdf0cd, #fffaf0); color: #6b4508;
+}
+.blog-code small { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+.blog-code:hover { background: #fbe9bd; }
+.blog-code.expired s { text-decoration-color: var(--premiere-red); }
+.blog-section .blog-sources {
+  background: #f1e3c2; border-color: #d9c08a;
+  border-left: 3px solid var(--premiere-red); border-radius: 10px;
+}
+.blog-section .blog-sources a { color: #7a3a10; }
+.blog-section .blog-table thead th { background: #eadfc2; }
+
+/* HP: header merah karpet premiere, menu lipat tetap berfungsi */
+@media (max-width: 760px) {
+  .sticky-head {
+    background: linear-gradient(180deg, #a3161d 0%, var(--premiere-red-dark) 100%);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    border-bottom: 2px solid var(--vinyl-gold);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+  }
+  .sticky-head .brand, .sticky-head .brand span { color: var(--ivory); }
+  .topbar .search-toggle {
+    background: rgba(247,239,220,0.14); border: 1px solid rgba(247,239,220,0.45);
+    border-radius: 999px; clip-path: none; color: var(--ivory);
+  }
+  .sticky-head .cta {
+    background: var(--ivory); color: var(--premiere-red-dark);
+    border-color: rgba(247,239,220,0.6); box-shadow: none;
+  }
+  .sticky-head .cta .menu-icon, .sticky-head .cta .menu-spark { color: var(--premiere-red-dark); }
+  .tabs a {
+    background: rgba(247,239,220,0.12); border-color: rgba(247,239,220,0.35);
+    color: var(--ivory);
+  }
+  .tabs a.active {
+    background: var(--ivory); color: var(--premiere-red-dark);
+    border-color: var(--ivory); box-shadow: none;
+  }
+  .menu-toggle {
+    background: rgba(247,239,220,0.14); color: var(--ivory);
+    border: 1px solid rgba(247,239,220,0.45); border-radius: 999px;
+    clip-path: none; text-transform: none; letter-spacing: 0.02em;
+  }
+  .hero-banner { background: linear-gradient(180deg, #0d4450, #07333d); }
+  .gacha-head { background: #07333d; }
+  .gacha-subtitle { color: var(--muted); }
+  .gacha-chip { background: rgba(4,34,42,0.85); }
+  .hero-banner h1 { text-shadow: 0 2px 16px rgba(0,0,0,0.7); }
+  .gacha-title { text-shadow: none; }
+  .portrait span { padding: 4px 1px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait:nth-child(odd), .portrait:nth-child(even) { transform: none; }
+}
+
+@media (min-width: 761px) {
+  .tabs { gap: 6px; }
+  .tabs a { gap: 5px; padding-left: 10px; padding-right: 10px; font-size: 12.5px; }
+}
