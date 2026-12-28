@@ -93,9 +93,9 @@ const READ_FIRST = [
     href: '#/event',
   },
   {
-    tag: 'Tenggat terdekat',
-    title: 'Apocalyptic Shadow berganti 28 Des 04:00',
-    sub: 'Selesaikan “Navigator’s Netherveil” sebelum 28 Des 03:59 waktu server; sesudahnya diganti “Militant Celestial”.',
+    tag: 'Baru berganti',
+    title: 'Apocalyptic Shadow “Militant Celestial” sudah live',
+    sub: 'Berjalan 28 Des 04:00 — 8 Feb 2027 03:59 waktu server. Buff-nya Basic ATK DMG +25% dan Elation DMG +15%, cocok untuk Ellen. Tenggat endgame berikutnya: Pure Fiction tutup 11 Jan.',
     href: '#/endgame',
   },
   {
@@ -126,10 +126,10 @@ const PAGE_CORE = {
     'Rate-up ★4 semua banner: Natasha, Pela, Hanya. Astra Yao gratis via login, warp hanya untuk Eidolon.',
   ],
   endgame: [
-    'Yang paling dekat berganti: Apocalyptic Shadow 28 Des 04:00 — selesaikan periode sekarang sebelum 03:59.',
+    'Apocalyptic Shadow “Militant Celestial” sudah live sejak 28 Des 04:00 waktu server, sampai 8 Feb 2027 — buff Basic ATK +25% dan Elation +15%.',
     'Pure Fiction “Fiction Made Truth” sampai 11 Jan; Memory of Chaos “Echo of Darkness” sampai 25 Jan.',
     'Anomaly Arbitration “Glee and Gloom” baru di 4.8; hadiahnya bukan Stellar Jade.',
-    'Periode berikutnya sudah terjadwal: AS 28 Des, Pure Fiction 11 Jan, MoC 25 Jan.',
+    'Periode berikutnya sudah terjadwal: Pure Fiction 11 Jan, MoC 25 Jan.',
   ],
   event: [
     'Event utama “En-nah” Arcadia Symphony: 1.360 Stellar Jade, sampai 1 Feb 2027.',
@@ -155,7 +155,7 @@ const PAGE_CORE = {
     'Setiap tulisan ditutup daftar sumber bertautan.',
   ],
   linimasa: [
-    'Tenggat terdekat: Apocalyptic Shadow berganti 28 Des 04:00 waktu server.',
+    'Apocalyptic Shadow “Militant Celestial” sudah live 28 Des; tenggat terdekat berikutnya Pure Fiction tutup 11 Jan 03:59 waktu server.',
     '13 Jan: Robin tutup 11:59, Fase 2 Aventurine mulai 12:00 waktu server.',
     '31 Jan Gift of Odyssey berakhir; 1 Feb 2027 03:59 UTC+8 versi 4.8 dan banner kolaborasi tutup.',
   ],
@@ -176,7 +176,7 @@ const CARD_SUMMARY = [
   [/apocalyptic shadow — “navigator/i, 'Mode bos 2 tim, 4 stage. Pecahkan Weakness bos untuk melepas perisai Steadfast Safeguard (−50% damage masuk selama perisai utuh).'],
   [/memory of chaos — “echo of darkness”/i, 'Mode 12 stage, 2 tim, menang dalam batas Cycle. Buff: Basic ATK DMG +50% dan tiap Basic ATK menambah hit Memory Turbulence.'],
   [/anomaly arbitration/i, 'Periode baru di 4.8 menggantikan “Hidden Stage”. Mode tersulit; hadiahnya bukan Stellar Jade.'],
-  [/militant celestial/i, 'Periode Apocalyptic Shadow berikutnya. Musuh menerima Basic ATK DMG +25% dan Elation DMG +15%.'],
+  [/militant celestial/i, 'Periode Apocalyptic Shadow yang sedang berjalan sampai 8 Feb 2027. Musuh menerima Basic ATK DMG +25% dan Elation DMG +15%.'],
   [/painted mortal realm/i, 'Periode Pure Fiction berikutnya. Basic ATK dan Ultimate membangun Grit Value ekstra.'],
   [/lotus of afterlife/i, 'Periode Memory of Chaos berikutnya. Basic ATK menambah hit ke Memory Turbulence (maks. 15).'],
   [/arcadia symphony/i, 'Event utama kolaborasi: komisi Astra Yao, pimpin Bangboo melawan wispae. Hadiah 1.360 Stellar Jade + Resin + Tracks of Destiny.'],
