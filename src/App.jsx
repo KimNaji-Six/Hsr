@@ -39,7 +39,7 @@ const PAGES = [
   { route: 'banner', icon: 'ticket', accent: '#ff2e88', burst: 'aha', art: 'images/artwork-resmi-ellen-joe-dari.webp', label: 'Banner / Warp', short: 'Banner', sections: ['banner'], desc: 'Fase 1: Ellen & Astra Yao sepanjang versi, rerun Robin • Summeretto sampai 13 Jan.' },
   { route: 'endgame', icon: 'trophy', accent: '#b388ff', burst: 'jing-yuan', art: 'images/artwork-resmi-mode-pure-fiction.webp', label: 'Endgame', short: 'Endgame', sections: ['endgame'], desc: 'MoC, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration.' },
   { route: 'event', icon: 'gift', accent: '#fcee0a', burst: 'huohuo', art: 'images/cuplikan-event-the-fluffy-movie.webp', label: 'Event', short: 'Event', sections: ['event'], desc: 'Event kolaborasi 4.8, Gift of Odyssey, dan double drop yang akan datang.' },
-  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', short: 'Kode', sections: ['livestream'], desc: 'Kode redeem livestream 4.7 dan 4.8 sudah kadaluarsa — arsip tercoret, tidak bisa disalin.' },
+  { route: 'livestream', icon: 'play', accent: '#ff7ab8', burst: 'robin', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Livestream & Kode', short: 'Kode', sections: ['livestream'], desc: 'Ada kode redeem aktif terbaru; kode livestream 4.7 dan 4.8 sudah kadaluarsa — arsip tercoret, tidak bisa disalin.' },
   { route: 'versi-4-8', icon: 'rocket', accent: '#7deeff', burst: 'eous', art: 'images/splash-art-aventurine-duduk-di.webp', label: 'Fase 2 & 5.0', short: 'Fase 2', sections: ['next'], desc: 'Fase 2 Aventurine • Waveflair mulai 13 Jan, plus kabar versi 5.0.' },
   { route: 'seputar-info', icon: 'news', accent: '#69f0ae', burst: 'march7', art: 'images/key-visual-kolaborasi-hsr-zenless.webp', label: 'Seputar Info', short: 'Info', sections: ['seputar-info'], desc: 'Dokumen blog kabar resmi yang belum ada di halaman lain: kode HoYoFair, giveaway, toko 4.8, merchandise.' },
   { route: 'linimasa', icon: 'rail', accent: '#ffb454', burst: 'welt', art: 'images/map-baru-starfroster-taman-hiburan.webp', label: 'Linimasa', short: 'Linimasa', sections: ['linimasa', 'penutup'], desc: 'Seluruh jadwal versi 4.8 dari rilis 23 Des sampai berakhir 1 Feb 2027, plus catatan.' },
@@ -138,7 +138,7 @@ const PAGE_CORE = {
     'Yang akan datang: Planar Fissure 4–18 Jan, Containment 13 Jan, Ready to Move Out 20 Jan.',
   ],
   livestream: [
-    'Tidak ada kode redeem aktif. Semua kode di halaman ini sudah kadaluarsa dan hanya arsip tercoret.',
+    'Ada kode redeem aktif: 5A5VAMGNBAV3 dan STARRAILZZZERO yang terbaru, plus OMEGA, CREATIONNYMPH, FAREWELL, IFYOUAREREADINGTHIS, dan STARRAILGIFT — ketuk untuk menyalin di panel Code Redeem Terbaru.',
     'Kode livestream 4.8 (total 300 Stellar Jade) berakhir 14 Des 00:00 UTC+8.',
     'Kode livestream 4.7 (total 300 Stellar Jade) berakhir 31 Okt 23:59 UTC+8.',
   ],
@@ -150,7 +150,7 @@ const PAGE_CORE = {
   ],
   'seputar-info': [
     'Inti edisi ini: Developer Radio 5.0 — ★5 gratis pilihan lewat Starlit Promenade dan Isee’s Odyssey menggantikan Pure Fiction di 5.0. Jadwal 4.8 tidak berubah.',
-    'Dua kode HoYoFair sudah kadaluarsa 17 Des — tidak ada kode aktif di edisi ini.',
+    'Dua kode HoYoFair sudah kadaluarsa 17 Des; kode aktif terbaru 5A5VAMGNBAV3 dan STARRAILZZZERO ada di panel Code Redeem Terbaru.',
     'Sisanya kabar resmi di luar halaman lain: giveaway komunitas, isi toko 4.8, Astral Market, Currency Wars, merchandise.',
     'Setiap tulisan ditutup daftar sumber bertautan.',
   ],
@@ -267,6 +267,15 @@ const REDEEM_MENU = { icon: 'gem', accent: '#fcee0a', burst: 'topaz-numby' };
 // ArenaDen + GetProPlayer), jadi tampil tercoret dan tidak bisa
 // diketuk salin (aturan Jax 15 Des 2026).
 const LATEST_CODES = [
+  { code: '5A5VAMGNBAV3', reward: '50 Stellar Jade + 10.000 Credit' },
+  { code: 'STARRAILZZZERO', reward: "3 Traveler's Guide + 2 Fan Glowstick" },
+  { code: 'OMEGA', reward: '60 Stellar Jade + 1 Fuel' },
+  { code: 'CREATIONNYMPH', reward: '60 Stellar Jade + 1 Fuel' },
+  { code: 'FAREWELL', reward: '60 Stellar Jade + 1 Fuel' },
+  { code: 'IFYOUAREREADINGTHIS', reward: '60 Stellar Jade + 1 Fuel' },
+  { code: 'STARRAILGIFT', reward: '50 Stellar Jade + material' },
+];
+const EXPIRED_CODES = [
   { code: 'REDVELVETFR1', reward: '60 Stellar Jade' },
   { code: '2026HYFXOXO', reward: '60 Stellar Jade' },
 ];
@@ -2003,9 +2012,10 @@ export default function App() {
                 ))}
               </ol>
               <p className="read-first-codes">
-                <b>Tidak ada kode redeem aktif.</b> Kode livestream 4.8
-                berakhir 14 Des dan kode HoYoFair berakhir 17 Des — semua
-                tinggal arsip tercoret di panel Code Redeem Terbaru.
+                <b>Ada kode redeem aktif.</b> Terbaru 5A5VAMGNBAV3
+                (50 Stellar Jade) dan STARRAILZZZERO — ketuk untuk menyalin
+                di panel Code Redeem Terbaru. Kode livestream 4.8 dan
+                HoYoFair sudah kadaluarsa, tinggal arsip tercoret.
               </p>
             </section>
 
@@ -2169,7 +2179,7 @@ export default function App() {
             >
               <div className="sheet-head">
                 <div>
-                  <p className="kicker">Kode kadaluarsa · HoYoFair</p>
+                  <p className="kicker">Kode aktif · ketuk untuk menyalin</p>
                   <h2>Code Redeem Terbaru</h2>
                 </div>
                 <button type="button" className="sheet-close" aria-label="Tutup panel kode redeem" onClick={() => setRedeemOpen(false)}>
@@ -2177,13 +2187,26 @@ export default function App() {
                 </button>
               </div>
               <p className="sheet-sub">
-                Dua kode HoYoFair di luar livestream ini sudah berakhir{' '}
-                <b>17 Des 2026 23:59 UTC+8</b>, jadi hanya arsip: tercoret
-                dan tidak bisa diketuk salin. Hadiahnya tetap di sebelah
-                kanan kode:
+                Kode aktif per 29 Des 2026 — ketuk kode untuk menyalin.
+                Hadiahnya di sebelah kanan kode:
               </p>
               <div className="sheet-codes">
                 {LATEST_CODES.map(({ code, reward }) => (
+                  <div key={code} className="sheet-code-row">
+                    <button type="button" className="sheet-code-main" onClick={(e) => copyCode(code, e.currentTarget)} aria-label={`Salin kode ${code}, hadiah ${reward}`}>
+                      {code}
+                    </button>
+                    <span className="sheet-code-reward">{reward}</span>
+                  </div>
+                ))}
+              </div>
+              <h3 className="sheet-archive-title">Arsip kode HoYoFair — sudah hangus</h3>
+              <p className="sheet-sub">
+                Berakhir 17 Des 2026 23:59 UTC+8, tercoret dan tidak bisa
+                diketuk salin:
+              </p>
+              <div className="sheet-codes">
+                {EXPIRED_CODES.map(({ code, reward }) => (
                   <div key={code} className="sheet-code-row expired">
                     <span className="sheet-code-main" aria-label={`Kode kadaluarsa ${code}, hadiah ${reward}`}>
                       {code}
