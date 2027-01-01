@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Situs ini satu dokumen dengan routing hash (#/banner, #/event, ...).
+     Fragmen hash tidak diindeks mesin pencari, jadi hanya satu URL yang
+     dicantumkan. Kalau nanti rute diubah menjadi path asli (/banner/),
+     tambahkan tiap halaman di sini. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://kimnaji-six.github.io/Hsr/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

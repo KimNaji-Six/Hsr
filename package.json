@@ -7,7 +7,9 @@
     "dev": "node scripts/decode-images.mjs && vite",
     "prebuild": "node scripts/decode-images.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "node scripts/check-dates.mjs && node scripts/check-content.mjs",
+    "css:prune": "node scripts/prune-css.mjs --write"
   },
   "dependencies": {
     "react": "^18.3.1",

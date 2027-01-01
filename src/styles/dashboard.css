@@ -98,26 +98,10 @@ main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
 .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 0 0 12px; }
 .lede { color: var(--muted); font-size: 17px; margin: 0 0 18px; }
 .lede b { color: var(--fg); }
-.hero-codes {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px;
-}
-.hero-codes p { margin: 0 0 10px; }
+
 .timer-inline { color: var(--gold); font-variant-numeric: tabular-nums; }
-.code-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.code-btn {
-  min-height: 48px; padding: 10px 16px; border-radius: 10px;
-  border: 1px dashed var(--gold); background: #26314a; color: var(--gold);
-  font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: 0.04em;
-}
-.code-btn:hover { background: #2f3c59; }
+
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-img { margin: 0; min-width: 0; }
-.hero-img img {
-  border-radius: var(--radius); border: 1px solid var(--border);
-  width: 100%; height: auto; max-height: 480px; object-fit: cover; object-position: center 30%;
-}
-.hero-img figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 
 /* ---------- kepala halaman kategori ---------- */
 .page-head { padding: 4px 0 8px; }
@@ -149,21 +133,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
 .result-snippet { color: var(--muted); font-size: 14px; }
 
 /* ---------- pintasan kategori beranda ---------- */
-.cat-grid {
-  display: grid; gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-}
-.cat-card {
-  display: grid; gap: 6px; align-content: start;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px; text-decoration: none; color: var(--fg);
-  min-height: 48px;
-}
-.cat-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-.cat-card { transition: transform 0.18s ease, border-color 0.18s ease; }
-.cat-name { font-family: "Russo One", sans-serif; font-size: 18px; }
-.cat-desc { color: var(--muted); font-size: 14px; }
-.cat-count { color: var(--secondary); font-weight: 700; font-size: 14px; }
 
 /* ---------- seksi & kartu isi ---------- */
 .section { padding: 24px 0 8px; clear: both; }
@@ -228,11 +197,9 @@ main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
   grid-template-areas: "when body badge";
 }
 .u-when { grid-area: when; text-align: center; min-width: 0; }
-.u-when .d { font-family: "Russo One", sans-serif; color: var(--gold); }
-.u-when .t { color: var(--muted); font-size: 12px; overflow-wrap: break-word; }
+
 .u-body { grid-area: body; min-width: 0; }
-.u-body .t1 { font-weight: 700; }
-.u-body .t2 { color: var(--muted); font-size: 14px; }
+
 .u-badge { grid-area: badge; justify-self: end; }
 .u-row.is-expired { opacity: 0.55; }
 
@@ -312,13 +279,6 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .elem, .path { color: var(--muted); font-size: 14px; }
 .star { color: var(--gold); }
 .foot, .small-note { color: var(--muted); font-size: 13px; }
-.title-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-.paper-btn {
-  display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 999px;
-  text-decoration: none; font-weight: 700; min-height: 44px;
-}
-.paper-btn.primary { background: var(--accent); color: #231a05; }
-.paper-btn.ghost { border: 1px solid var(--secondary); color: var(--secondary); }
 
 .footer { border-top: 1px solid var(--border); margin-top: 36px; padding-top: 18px; color: var(--muted); font-size: 14px; }
 
@@ -357,7 +317,6 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
   background: linear-gradient(90deg, var(--primary), var(--accent));
 }
 .prog-label { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.version-prog { display: grid; gap: 4px; margin: 0 0 18px; max-width: 520px; }
 
 /* ---------- panel Fokus Hari Ini ---------- */
 .focus-list { display: grid; gap: 10px; }
@@ -408,14 +367,14 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
   .u-badge { justify-self: start; margin-top: 4px; }
   figure.thumb img { width: 64px; height: 64px; }
   .plate img { max-height: 420px; }
-  .hero-img img { max-height: 340px; }
-  .cat-grid { grid-template-columns: 1fr; }
+  
+  
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   #toast, .cat-card, .skip-link { transition: none; }
   .page-enter { animation: none; }
-  .cat-card:hover { transform: none; }
+  
 }
 
 /* ---------- gaya banner gacha ----------
@@ -447,7 +406,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 }
 .hero-banner-sub { font-size: clamp(17px, 2.6vw, 21px); font-weight: 700; margin: 0 0 12px; }
 .hero-banner .lede { color: #cbd5e1; max-width: 540px; }
-.hero-banner .hero-codes { background: rgba(16,22,38,0.82); }
+
 .hero-banner .ghost { background: rgba(16,22,38,0.55); color: #e0e7ff; border-color: #c7d2fe; }
 .hero-banner-credit { color: #94a3b8; font-size: 12.5px; margin: 16px 0 0; }
 .hero-banner .gacha-chips { margin-bottom: 14px; }
@@ -541,10 +500,7 @@ figure.thumb figcaption { color: var(--muted); font-size: 14px; min-width: 0; }
 .gacha-detail { margin-top: 4px; max-width: 820px; }
 .gacha-detail p { margin: 8px 0; }
 .gacha-body .reward { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
-.gacha-body .reward .r {
-  padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
-  background: rgba(227,179,65,0.14); border: 1px solid rgba(227,179,65,0.55); color: #fde68a;
-}
+
 .gacha-body .foot { margin-top: 12px; }
 .gacha .more-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; }
 .gacha .more-btn svg { transition: transform 0.18s ease; }
@@ -583,16 +539,6 @@ button.portrait:hover { border-color: var(--gold); }
 .gacha-wide-art figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
 
 /* kartu pintasan kategori ber-artwork */
-.cat-card { padding: 0; overflow: hidden; gap: 0; }
-.cat-art { position: relative; display: block; height: 118px; background: #222c40; }
-.cat-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.cat-art .cat-name {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 10px;
-  background: linear-gradient(0deg, rgba(8,12,22,0.94), rgba(8,12,22,0));
-  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
-}
-.cat-desc { padding: 12px 16px 0; }
-.cat-count { padding: 8px 16px 16px; }
 
 /* panel fokus selaras gaya banner */
 .focus-item { background: linear-gradient(90deg, #1e2a44, var(--card) 65%); }
@@ -613,7 +559,7 @@ button.portrait:hover { border-color: var(--gold); }
 }
 
 /* ---------- modern & nyaman (palet slate lembut) ----------
-   Generator skill memberi neon ungu+rose yang sama; Jax minta lebih
+   Generator skill memberi neon ungu+rose yang sama; pemilik minta lebih
    nyaman, jadi dipakai slate biru-abu lembut + indigo tenang +
    amber hangat. Kontras teks utama 15,4:1, muted 9,2:1 di latar. */
 body { background: radial-gradient(1200px 600px at 50% -120px, #1b2740 0%, var(--bg) 55%); }
@@ -703,20 +649,7 @@ button.portrait:hover { transform: translateY(-2px); }
 .sheet-close:hover { border-color: var(--secondary); }
 .sheet-sub { color: var(--muted); margin: 12px 0 16px; }
 .sheet-codes { display: grid; gap: 10px; }
-.sheet-code {
-  display: grid; gap: 2px; text-align: left; width: 100%; min-height: 60px;
-  padding: 13px 18px; border-radius: 16px;
-  border: 1px dashed rgba(227,179,65,0.75);
-  background: rgba(227,179,65,0.09); color: var(--gold);
-  font-family: ui-monospace, Consolas, monospace; font-weight: 700;
-  font-size: clamp(17px, 5vw, 21px); letter-spacing: 0.05em; overflow-wrap: anywhere;
-  transition: background 0.18s ease, transform 0.18s ease;
-}
-button.sheet-code:hover { background: rgba(227,179,65,0.17); }
-button.sheet-code:active { transform: scale(0.985); }
-.sheet-code small { font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0; color: var(--muted); }
-.sheet-code.expired { opacity: 0.55; border-style: solid; border-color: var(--border); background: transparent; color: var(--muted); }
-.sheet-code.expired span { text-decoration: line-through; }
+
 .sheet-link { margin-top: 16px; }
 
 @media (max-width: 760px) {
@@ -748,7 +681,7 @@ button.sheet-code:active { transform: scale(0.985); }
 }
 
 /* ---------- fluid: tidak ada ukuran fixed untuk HP ----------
-   Arahan Jax: "ukuran layar buat hp jangan fixed" + teks HP tidak
+   Arahan pemilik: "ukuran layar buat hp jangan fixed" + teks HP tidak
    beraturan/tidak lengkap. Semua lebar memakai persen/vw dengan
    batas maks, tipografi clamp() diskalakan viewport, grid
    minmax/auto-fit, gambar aspect-ratio + object-fit, spasi
@@ -777,11 +710,7 @@ p, li, .gacha-teaser, .result-snippet { text-wrap: pretty; }
 
 /* grid yang menyesuaikan lebar, bukan kolom fixed */
 .tile-grid { grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: clamp(12px, 3.5vw, 18px); }
-.cat-grid { grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr)); gap: clamp(10px, 3vw, 14px); }
-.cat-art { height: auto; aspect-ratio: 16 / 9; }
-.cat-name { font-size: clamp(15px, 4.4vw, 18px); padding: 24px 14px 10px; }
-.cat-desc { padding: 10px 14px 0; }
-.cat-count { padding: 6px 14px 14px; }
+
 .portrait-row {
   display: grid; gap: clamp(8px, 2.6vw, 12px);
   grid-template-columns: repeat(auto-fit, minmax(clamp(62px, 18vw, 96px), 1fr));
@@ -859,13 +788,13 @@ figure.thumb img { width: clamp(56px, 17vw, 84px); height: auto; aspect-ratio: 1
     grid-template-columns: minmax(52px, 19%) minmax(0, 1fr);
     grid-template-areas: "when body" "when badge";
   }
-  .u-when .d { font-size: clamp(13.5px, 4vw, 16px); }
+  
   .tl { padding-left: clamp(14px, 4vw, 18px); }
   .tl li { padding-left: clamp(8px, 2.6vw, 12px); }
   .tl-head h3 { flex: 1 1 62%; }
   .entry .top h3 { flex: 1 1 62%; }
   .result-item { padding: clamp(12px, 3.6vw, 16px); }
-  .hero-codes { padding: clamp(12px, 3.6vw, 16px); }
+  
   .more-btn { width: 100%; justify-content: center; }
 }
 
@@ -876,7 +805,7 @@ figure.thumb img { width: clamp(56px, 17vw, 84px); height: auto; aspect-ratio: 1
 .portrait span { font-size: clamp(10.5px, 3vw, 12px); padding: 20px 6px 6px; line-height: 1.3; }
 
 /* ---------- tema cyberpunk (13 Des 2026) ----------
-   Arahan Jax: tema cyberpunk; tampilan sebelumnya (slate lembut)
+   Arahan pemilik: tema cyberpunk; tampilan sebelumnya (slate lembut)
    dibackup di ~/workspace/hsr-react-backup-2026-12-13/.
    Dasar skill UI/UX Pro Max: gaya Cyberpunk UI + HUD/FUI —
    neon cyan/magenta di latar gelap, sudut terpotong (chamfer),
@@ -967,7 +896,7 @@ a { color: var(--secondary); }
   box-shadow: inset 0 0 0 1px rgba(0,213,255,0.14);
 }
 .entry:hover, .result-item:hover { border-color: rgba(0,213,255,0.6); }
-.cat-card:hover { border-color: var(--magenta); }
+
 .section-title {
   text-transform: uppercase; border-bottom: none; position: relative;
   padding-bottom: 12px;
@@ -1011,7 +940,6 @@ a { color: var(--secondary); }
 .prio .num { background: var(--accent); color: #0a0a0a; border-radius: 4px; clip-path: var(--chamfer-sm); }
 .today .dot { background: var(--green); box-shadow: 0 0 10px rgba(0,255,157,0.8); border-radius: 2px; }
 .result-cat { color: var(--magenta-light); }
-.cat-count { color: var(--primary); }
 
 /* progres neon */
 .prog-track { background: rgba(0,213,255,0.14); border-radius: 2px; }
@@ -1025,8 +953,7 @@ a { color: var(--secondary); }
   border: 1px dashed rgba(252,238,10,0.8); background: rgba(252,238,10,0.07);
   color: var(--accent); border-radius: 4px; clip-path: var(--chamfer-sm);
 }
-.code-btn:hover { background: rgba(252,238,10,0.16); }
-.hero-codes { border-radius: 6px; clip-path: var(--chamfer); background: rgba(13,20,32,0.92); }
+
 #toast {
   background: #0d1420; border: 1px solid var(--primary); border-radius: 4px;
   clip-path: var(--chamfer-sm); box-shadow: 0 0 22px rgba(0,213,255,0.45);
@@ -1045,7 +972,7 @@ a { color: var(--secondary); }
     linear-gradient(90deg, rgba(4,7,14,0.93) 0%, rgba(4,7,14,0.62) 52%, rgba(4,7,14,0.12) 100%);
 }
 .hero-banner h1 { text-shadow: 2px 0 rgba(255,46,136,0.55), -2px 0 rgba(0,213,255,0.55), 0 2px 18px rgba(0,0,0,0.7); }
-.hero-banner .hero-codes { background: rgba(7,10,18,0.86); }
+
 .hero-banner .ghost { background: rgba(7,10,18,0.6); color: var(--secondary); border-color: var(--primary); }
 .hero-banner-credit { color: #8fa3b8; }
 .gacha-stars, .lc-stars { color: var(--accent); text-shadow: 0 0 12px rgba(252,238,10,0.75); }
@@ -1062,10 +989,7 @@ a { color: var(--secondary); }
 }
 .gacha-title { text-shadow: 2px 0 rgba(255,46,136,0.45), -2px 0 rgba(0,213,255,0.45), 0 2px 16px rgba(0,0,0,0.75); }
 .gacha-count { color: var(--accent); }
-.gacha-body .reward .r {
-  background: rgba(252,238,10,0.1); border-color: rgba(252,238,10,0.55); color: var(--accent);
-  border-radius: 3px; clip-path: var(--chamfer-sm);
-}
+
 .portrait { border-radius: 5px; clip-path: var(--chamfer-sm); background: #101a29; }
 button.portrait:hover { border-color: var(--primary); }
 .portrait.active {
@@ -1074,8 +998,7 @@ button.portrait:hover { border-color: var(--primary); }
 }
 .portrait.active span { background: linear-gradient(0deg, rgba(60,4,32,0.96), rgba(60,4,32,0)); }
 .portrait span { background: linear-gradient(0deg, rgba(4,7,14,0.95), rgba(4,7,14,0)); }
-.cat-art { background: #101a29; }
-.cat-art .cat-name { background: linear-gradient(0deg, rgba(4,7,14,0.95), rgba(4,7,14,0)); text-transform: uppercase; }
+
 .gacha-wide-art img { border-radius: 8px; clip-path: var(--chamfer); border-color: rgba(0,213,255,0.4); }
 .plate img, figure.thumb img, .hero-img img { border-radius: 6px; }
 
@@ -1095,7 +1018,6 @@ button.portrait:hover { border-color: var(--primary); }
 .tl li.soon .dotp { background: var(--magenta); box-shadow: 0 0 10px rgba(255,46,136,0.85); }
 .tl li.next .dotp { background: var(--accent); box-shadow: 0 0 10px rgba(252,238,10,0.85); }
 .tl-date { color: var(--primary); }
-.u-when .d { color: var(--accent); }
 
 /* panel redeem */
 .sheet-overlay { background: rgba(2,4,10,0.72); }
@@ -1109,13 +1031,7 @@ button.portrait:hover { border-color: var(--primary); }
 }
 .sheet-close { border-radius: 4px; clip-path: var(--chamfer-sm); background: rgba(13,20,32,0.95); }
 .sheet-close:hover { border-color: var(--magenta); color: var(--magenta-light); }
-.sheet-code {
-  border: 1px dashed rgba(252,238,10,0.85); background: rgba(252,238,10,0.08);
-  color: var(--accent); border-radius: 5px; clip-path: var(--chamfer-sm);
-}
-button.sheet-code:hover { background: rgba(252,238,10,0.17); box-shadow: 0 0 18px rgba(252,238,10,0.35); }
-.paper-btn.primary { background: var(--accent); color: #0a0a0a; border-radius: 4px; clip-path: var(--chamfer-sm); }
-.paper-btn.ghost { border-color: var(--primary); color: var(--secondary); border-radius: 4px; clip-path: var(--chamfer-sm); }
+
 .footer { border-top-color: rgba(0,213,255,0.3); }
 
 /* scanline halus hanya di artwork hero desktop (statis, tanpa animasi) */
@@ -1234,10 +1150,7 @@ main { position: relative; z-index: 1; }
 .tabs a.active .menu-icon, .tabs a.active .menu-spark { color: #04121a; filter: none; }
 .filters .chip { display: inline-flex; align-items: center; gap: 6px; }
 .filters .chip.active .menu-spark { color: #fff; }
-.cat-count { display: inline-flex; align-items: center; gap: 6px; }
-.cat-count .menu-icon { width: 16px; height: 16px; }
-.cat-card { border-color: color-mix(in srgb, var(--menu-accent, var(--primary)) 35%, var(--border)); }
-.cat-card:hover { border-color: var(--menu-accent, var(--magenta)); }
+
 .menu-pop { transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, filter 0.18s ease; }
 .menu-pop:hover .menu-icon { animation: menu-wiggle 0.45s ease; }
 .menu-pop:active { transform: scale(0.93, 0.86) rotate(-1deg); }
@@ -1306,7 +1219,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------- background lebih rapat: nebula, bintang, stiker mini ----------
-   Arahan Jax: background jangan terasa kosong, tapi jangan
+   Arahan pemilik: background jangan terasa kosong, tapi jangan
    menutupi. Semua lapisan tetap di belakang konten (z-index 0,
    pointer-events none); kartu/teks solid di atasnya tidak berubah
    kontrasnya. Pola CSS/SVG inline + stiker aset lama terkompresi. */
@@ -1335,32 +1248,17 @@ main { position: relative; z-index: 1; }
 .glyph-wind { left: 16%; top: 38%; color: #5cf2c8; font-size: 20px; }
 .glyph-lightning { right: 6%; top: 68%; color: #d98cff; font-size: 22px; }
 .glyph-imaginary { left: 4%; top: 84%; color: #ffd60a; font-size: 19px; }
-.sticker-mini { width: 82px; opacity: 0.66; padding: 4px; }
-.sticker-mini figcaption { display: none; }
-.sticker-mini-aha { right: max(14px, calc(50% - 690px)); top: 15%; transform: rotate(8deg); border-color: rgba(252,238,10,0.6); animation: sticker-float 6.5s ease-in-out infinite; }
-.sticker-mini-pom { left: max(14px, calc(50% - 700px)); bottom: 18%; transform: rotate(6deg); animation: sticker-float 7.8s ease-in-out infinite reverse; }
-.sticker-mini-eous { right: max(18px, calc(50% - 660px)); bottom: 34%; transform: rotate(-7deg); border-color: rgba(255,46,136,0.55); animation: sticker-float 7.2s ease-in-out infinite; }
-.sticker-mini-pom2 { left: max(20px, calc(50% - 650px)); top: 56%; transform: rotate(-9deg); width: 68px; opacity: 0.55; animation: sticker-float 8.8s ease-in-out infinite reverse; }
-@media (max-width: 1240px) {
-  .sticker-mini { width: 64px; opacity: 0.42; }
-  .sticker-mini-aha { right: -18px; }
-  .sticker-mini-pom { left: -18px; }
-  .sticker-mini-eous { right: -20px; }
-  .sticker-mini-pom2 { left: -16px; width: 54px; }
-}
+
 @media (max-width: 760px) {
   .bg-decor::before { opacity: 0.34; background-size: 92px 92px, 142px 142px, 196px 196px; }
   .bg-decor::after { opacity: 0.85; }
-  .sticker-mini { width: 56px; opacity: 0.38; }
-  .sticker-mini-aha { right: -16px; top: 17%; }
-  .sticker-mini-pom { left: -16px; bottom: 22%; }
-  .sticker-mini-eous { right: -18px; bottom: 38%; }
-  .sticker-mini-pom2 { left: -14px; top: 60%; width: 48px; opacity: 0.32; }
+  
+  
+  
+  
+  
   .glyph-fire { right: 5%; }
   .glyph-wind { left: 5%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sticker-mini { animation: none; }
 }
 
 /* penyesuaian audit menu: ikon CTA terbaca, tab desktop muat */
@@ -1378,8 +1276,8 @@ main { position: relative; z-index: 1; }
 @media (max-width: 760px) {
   .bg-glyph { opacity: 0.15; }
   .sticker { opacity: 0.36; }
-  .sticker-mini { opacity: 0.3; }
-  .sticker-mini-pom2 { opacity: 0.26; }
+  
+  
 }
 
 /* glif elemen dipindah ke tepi supaya tidak sejajar teks isi */
@@ -1394,7 +1292,7 @@ main { position: relative; z-index: 1; }
   .bg-glyph { opacity: 0.1; }
 }
 
-/* ---------- keterbacaan status berakhir (keluhan Jax 13 Des) ----------
+/* ---------- keterbacaan status berakhir (keluhan pemilik 13 Des) ----------
    "tulisan sudah lewat atau berakhir tidak terbaca jelas".
    Akar masalah: badge status berlatar tembus pandang (b-done tanpa
    bingkai sama sekali) sehingga tenggelam di atas artwork terang
@@ -1430,8 +1328,6 @@ main { position: relative; z-index: 1; }
 /* baris tenggat yang sudah lewat: teks utuh terbaca, penanda lewat
    dari badge + tanggal perak, bukan opacity seluruh baris */
 .u-row.is-expired { opacity: 1; }
-.u-row.is-expired .u-when .d { color: #dbe7f3; }
-.u-row.is-expired .u-body .t2 { color: #b9cbdd; }
 
 /* kode kedaluwarsa: coretan hanya pada kodenya, teks tetap terang */
 .code:not(.live) {
@@ -1439,15 +1335,6 @@ main { position: relative; z-index: 1; }
   text-decoration-color: #ff7ab8; text-decoration-thickness: 2px;
   border: 1px solid rgba(159,180,200,0.75); background: rgba(20,32,47,0.92);
 }
-.sheet-code.expired {
-  opacity: 1; color: #e6f0fa; background: rgba(20,32,47,0.9);
-  border: 1px solid rgba(159,180,200,0.75);
-}
-.sheet-code.expired span {
-  text-decoration: line-through;
-  text-decoration-color: #ff7ab8; text-decoration-thickness: 2px;
-}
-.sheet-code.expired small { color: #ffd60a; font-weight: 800; }
 
 /* linimasa selesai: titik perak terang + label progres selesai jelas */
 .tl li.done .dotp { background: #c7d6e6; box-shadow: 0 0 10px rgba(199,214,230,0.8); }
@@ -1513,11 +1400,11 @@ main { position: relative; z-index: 1; }
   .hero-banner-content h1 { order: 3; }
   .hero-banner-content .hero-banner-sub { order: 4; }
   .hero-banner-content .gacha-chips { order: 5; margin-bottom: 12px; }
-  .hero-banner-content .hero-codes { order: 6; margin-bottom: 12px; }
+  
   .hero-banner-content .hero-actions { order: 7; margin-bottom: 14px; }
   .hero-banner-content .hero-portraits { order: 8; }
   .hero-banner-content .lede { order: 9; }
-  .hero-banner-content .version-prog { order: 10; }
+  
   .hero-banner-content .lc-block { order: 11; }
   .hero-banner-content .hero-banner-credit { order: 12; }
 }
@@ -1533,20 +1420,13 @@ main { position: relative; z-index: 1; }
 }
 
 /* tanggal tenggat satu baris + jam lebih besar (kritik #11) */
-.u-when .d { white-space: nowrap; }
-.u-when .t { font-size: 13px; color: #b9cbdd; }
+
 .u-count { margin-top: 5px; font-size: 14px; font-weight: 700; color: var(--secondary); }
 @media (max-width: 760px) {
   .u-row { grid-template-columns: minmax(74px, 21%) minmax(0, 1fr); }
-  .u-when .d { font-size: clamp(13px, 3.8vw, 15.5px); }
+  
 }
 /* kartu kategori Linimasa tidak yatim (kritik #11) */
-@media (min-width: 761px) {
-  .cat-grid { grid-template-columns: repeat(4, 1fr); }
-}
-@media (max-width: 760px) {
-  .cat-card:last-child { grid-column: span 2; }
-}
 
 /* filter kosong: pesan jelas + tombol tampilkan semua (kritik #2) */
 .filter-empty {
@@ -1592,37 +1472,37 @@ main { position: relative; z-index: 1; }
    (kritik #13): stiker besar hanya utuh di margin lebar ≥1500px;
    di bawah itu mengecil masuk margin, caption disembunyikan
    supaya tidak ada label terpotong */
-.sticker-mini-aha { top: 22%; }
+
 @media (max-width: 1499px) {
   .sticker { width: 88px; opacity: 0.62; }
   .sticker figcaption { display: none; }
   .sticker-pompom { left: 6px; top: 27%; }
   .sticker-bangboo { right: 6px; }
-  .sticker-mini { width: 60px; opacity: 0.5; }
-  .sticker-mini-aha { right: 8px; }
-  .sticker-mini-pom { left: 8px; }
-  .sticker-mini-eous { right: 8px; }
-  .sticker-mini-pom2 { left: 8px; width: 52px; }
+  
+  
+  
+  
+  
 }
 @media (max-width: 1099px) {
   .sticker { width: 76px; opacity: 0.4; }
   .sticker-pompom { left: -28px; }
   .sticker-bangboo { right: -28px; }
-  .sticker-mini { width: 54px; opacity: 0.36; }
-  .sticker-mini-aha { right: -16px; }
-  .sticker-mini-pom { left: -16px; }
-  .sticker-mini-eous { right: -18px; }
-  .sticker-mini-pom2 { left: -14px; width: 46px; }
+  
+  
+  
+  
+  
 }
 @media (max-width: 760px) {
   .sticker { width: 84px; opacity: 0.36; }
   .sticker-pompom { left: -22px; top: 30%; }
   .sticker-bangboo { right: -22px; }
-  .sticker-mini { width: 56px; opacity: 0.3; }
-  .sticker-mini-aha { right: -16px; top: 24%; }
-  .sticker-mini-pom { left: -16px; }
-  .sticker-mini-eous { right: -18px; }
-  .sticker-mini-pom2 { left: -14px; width: 48px; opacity: 0.26; }
+  
+  
+  
+  
+  
 }
 
 /* ---------- sisa kritik: cek ulang 13 Des 20:39 WIB ----------
@@ -1659,17 +1539,11 @@ main { position: relative; z-index: 1; }
   .sticker-bangboo {
     right: max(12px, calc(50% - 560px - min(96px, calc((100vw - 1136px) / 2))));
   }
-  .sticker-mini {
-    width: min(62px, calc((100vw - 1156px) / 2));
-    opacity: 0.6;
-  }
-  .sticker-mini-aha { right: max(10px, calc(50% - 622px)); top: 21%; }
-  .sticker-mini-pom { left: max(10px, calc(50% - 622px)); }
-  .sticker-mini-eous { right: max(10px, calc(50% - 622px)); }
-  .sticker-mini-pom2 {
-    left: max(10px, calc(50% - 622px));
-    width: min(54px, calc((100vw - 1156px) / 2));
-  }
+  
+  
+  
+  
+  
 }
 @media (min-width: 1500px) {
   .sticker { width: 152px; }
@@ -1737,20 +1611,17 @@ main { position: relative; z-index: 1; }
   .hero-banner-content h1 { margin: 2px 0 4px; }
   .hero-banner-content .hero-banner-sub { margin-bottom: 9px; }
   .hero-banner-content .gacha-chips { margin-bottom: 10px; }
-  .hero-banner-content .hero-codes { padding: 11px 12px; margin-bottom: 10px; }
-  .hero-banner-content .hero-codes p { margin-bottom: 8px; font-size: 15px; }
-  .hero-banner-content .code-row { gap: 7px; }
-  .hero-banner-content .code-row .code-btn {
-    flex: 1 1 42%; min-height: 46px; padding: 8px 6px;
-    font-size: 14.5px; letter-spacing: 0.02em;
-  }
+  
+  
+  
+  
   .hero-banner-content .hero-actions { margin-bottom: 10px; }
   .hero-banner-content .hero-portraits { margin: 2px 0 10px; }
   .hero-banner-content .lede { margin-bottom: 10px; font-size: 15.5px; }
-  .hero-banner-content .version-prog { margin-bottom: 10px; }
+  
   .hero-banner-content .lc-block { margin: 8px 0 2px; }
   .hero-banner-content .hero-banner-credit { margin-top: 10px; }
-  .focus-panel { padding-top: 14px; }
+  
 }
 
 /* #15: pengisi area hasil pencarian sedikit/kosong — tenggat
@@ -1760,19 +1631,11 @@ main { position: relative; z-index: 1; }
   margin: 0 0 10px; font-size: 17px; text-transform: uppercase;
   letter-spacing: 0.04em; color: var(--secondary);
 }
-.search-extra .cat-grid { margin: 0; }
-@media (min-width: 761px) {
-  .search-extra .cat-grid { grid-template-columns: repeat(4, 1fr); }
-}
-.search-extra .cat-art { aspect-ratio: 21 / 9; }
 
 /* poles #13/#14: stiker mini tidak ikut membesar di layar lebar,
    artwork hero desktop tidak di-zoom panel tinggi (wajah utuh di
    kanan, memudar ke bawah), hero tidak memanjang. */
-@media (min-width: 1500px) {
-  .sticker-mini { width: 82px; }
-  .sticker-mini-pom2 { width: 68px; }
-}
+
 @media (min-width: 761px) {
   .hero-banner-art {
     height: min(60%, 660px);
@@ -1784,12 +1647,12 @@ main { position: relative; z-index: 1; }
   .hero-banner h1 { font-size: clamp(34px, 4.6vw, 50px); }
   .hero-portraits { grid-template-columns: repeat(4, 104px); }
   .hero-banner .lede { margin-bottom: 12px; }
-  .version-prog { margin-bottom: 12px; }
+  
   .hero-banner .lc-block { margin-top: 10px; }
 }
 
 /* ---------- judul tidak menutupi pita/badge (13 Des, "semuanya") ----------
-   Akar masalah (tangkapan layar Jax, tile Endgame desktop):
+   Akar masalah (tangkapan layar pemilik, tile Endgame desktop):
    .gacha-art tingginya tetap (tile 240px), baris pita+badge
    absolut di atas, kepala judul absolut di bawah — judul 4 baris
    (Apocalyptic Shadow, Memory of Chaos) tumbuh ke atas menutupi
@@ -1835,12 +1698,7 @@ main { position: relative; z-index: 1; }
    menutupi judul bagian / keluar kartu. Terukur sebelum: nama
    "Banner / Warp" di kartu kategori hasil pencarian HP menimpa
    judul "Jelajahi kategori" 6-8px. */
-.cat-art { display: flex; align-items: flex-end; width: 100%; min-width: 0; }
-.cat-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cat-art .cat-name {
-  position: relative; left: auto; right: auto; bottom: auto; width: 100%;
-  min-width: 0; overflow-wrap: break-word;
-}
+
 .portrait { display: flex; align-items: flex-end; aspect-ratio: 3 / 4; width: 100%; min-width: 0; }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait span {
@@ -1849,7 +1707,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------- gambar tajam, animasi terkurung, hiasan beragam ----------
-   Keluhan Jax 13 Des malam: sebagian gambar buram/terpotong,
+   Keluhan pemilik 13 Des malam: sebagian gambar buram/terpotong,
    animasi klik karakter lewat dari kotak menembus kotak hitam,
    hiasan monoton. Perbaikan:
    1) .gacha-art overflow hidden + panel hero dibungkus clip:
@@ -1975,7 +1833,7 @@ main { position: relative; z-index: 1; }
 .deco figcaption { font-size: 7.5px; letter-spacing: 0.08em; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- potret duo landscape tidak terpotong (13 Des 22:19) ----------
-   Keluhan Jax: potret "Yao Guang & Sparxie" masih terpotong.
+   Keluhan pemilik: potret "Yao Guang & Sparxie" masih terpotong.
    Artwork-nya landscape 16:9 dua panel berdampingan, tapi kotak
    potret tegak 3/4 + object-fit cover hanya menampilkan ~42%
    lebarnya — kedua karakter kepotong kiri-kanan (desktop
@@ -2008,7 +1866,7 @@ main { position: relative; z-index: 1; }
   .portrait-wide { grid-column: span 2; aspect-ratio: 14 / 9; }
 }
 
-/* ---------- Seputar Info: dokumen blog (arahan Jax 14 Des 2026) ----------
+/* ---------- Seputar Info: dokumen blog (arahan pemilik 14 Des 2026) ----------
    Formatnya sengaja BEDA dari menu lain: bukan tile/kartu gacha,
    melainkan satu lembar kertas terang huruf serif dengan masthead,
    daftar isi, tulisan mengalir, tabel harga, dan daftar sumber
@@ -2102,8 +1960,8 @@ main { position: relative; z-index: 1; }
   .blog-table { min-width: 420px; font-size: 14.5px; }
 }
 
-/* ---------- Perapian Seputar Info + Code Redeem Terbaru (Jax 14 Des 2026) ----------
-   Masalah screenshot Jax: kertas blog hanya membungkus masthead +
+/* ---------- Perapian Seputar Info + Code Redeem Terbaru (pemilik 14 Des 2026) ----------
+   Masalah screenshot pemilik: kertas blog hanya membungkus masthead +
    daftar isi, kesembilan tulisan tumpah ke latar gelap, kotak
    sumber abu-abu tembus pandang, dekorasi menimpa teks. Perbaikan:
    seluruh isi seksi blog jadi SATU kertas terang utuh (section-body
@@ -2214,8 +2072,8 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   .redeem-sheet { max-height: calc(100dvh - 172px); }
 }
 
-/* ---------- Panel Code Redeem Terbaru di bawah bar menu (Jax 14 Des 2026) ----------
-   Screenshot Jax: tepi atas panel tertutup bar menu navigasi
+/* ---------- Panel Code Redeem Terbaru di bawah bar menu (pemilik 14 Des 2026) ----------
+   Screenshot pemilik: tepi atas panel tertutup bar menu navigasi
    lengket, judul kepotong. Penyebab: overlay panel dirender di
    dalam <main> (position:relative; z-index:1), jadi z-index:80
    overlay terkurung di bawah .sticky-head (z-index:50); panel
@@ -2241,16 +2099,9 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   border-bottom: 1px solid rgba(0,213,255,0.45);
 }
 
-/* Kode redeem kadaluarsa dicoret (Jax 15 Des 2026), termasuk di hero */
-.code-btn.expired {
-  text-decoration: line-through;
-  text-decoration-color: #ff7ab8;
-  text-decoration-thickness: 2px;
-  color: #e6f0fa;
-  cursor: default;
-}
+/* Kode redeem kadaluarsa dicoret (pemilik 15 Des 2026), termasuk di hero */
 
-/* Tampilan HP konsisten (Jax 15 Des 2026): header tidak lagi
+/* Tampilan HP konsisten (pemilik 15 Des 2026): header tidak lagi
    berubah tinggi saat scroll. Sebelumnya topbar 102px di 390px
    dan 152px di 360px menyusut jadi 52px saat scroll, seluruh
    isi halaman meloncat naik 50-100px dan letaknya terasa
@@ -2284,7 +2135,7 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   font-variant-numeric: tabular-nums;
 }
 
-/* Menu HP tidak terpotong (Jax 15 Des 2026): sebelumnya bar menu
+/* Menu HP tidak terpotong (pemilik 15 Des 2026): sebelumnya bar menu
    bergulir menyamping, hanya 2,5 menu terlihat dan sisanya
    terpotong sampai harus zoom out. Sekarang kesembilan menu
    tampil semua dalam grid 5 kolom x 2 baris ikon+label pendek,
@@ -2314,7 +2165,7 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   .scroll-row-wrap::after { display: none; }
 }
 
-/* Bagian atas dibedakan warnanya dari isi (Jax 15 Des 2026):
+/* Bagian atas dibedakan warnanya dari isi (pemilik 15 Des 2026):
    header lengket sebelumnya tembus pandang 90% + blur, jadi teks
    isi yang lewat di bawahnya terlihat menabrak menu saat scroll.
    Sekarang header solid biru-navy terang dengan garis bawah cyan
@@ -2329,7 +2180,7 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   }
 }
 
-/* Menu HP diperkecil + panah pemuncul semua menu (Jax 15 Des
+/* Menu HP diperkecil + panah pemuncul semua menu (pemilik 15 Des
    2026): keadaan tertutup hanya satu baris 5 menu pertama,
    di bawahnya bilah panah "Semua menu"; diketuk, kesembilan
    menu muncul grid 5x2 dan panahnya berputar jadi "Tutup menu".
@@ -2355,7 +2206,7 @@ button.sheet-code-main:hover { text-decoration: underline; text-underline-offset
   .tabs.menu-open .menu-chevron { transform: rotate(180deg); }
 }
 
-/* ---------- tema 4.8 "Traveler from the Film Reel" (Jax 23 Des 2026) ----------
+/* ---------- tema 4.8 "Traveler from the Film Reel" (pemilik 23 Des 2026) ----------
    Serasi versi kolaborasi HSR x Zenless Zone Zero, sama dengan ruang:
    latar teal pekat, merah premiere Astra Yao + emas piringan hitam,
    biru es Ellen Joe, teks ivory. Judul serif poster Playfair Display,
@@ -2473,7 +2324,7 @@ a { color: var(--secondary); }
   box-shadow: 0 14px 34px rgba(0,0,0,0.38);
 }
 .entry:hover, .result-item:hover { border-color: var(--ellen-ice); }
-.cat-card:hover { border-color: var(--vinyl-gold); }
+
 .section-title { text-transform: none; }
 .section-title::after {
   background: linear-gradient(90deg, var(--premiere-red), var(--vinyl-gold), transparent);
@@ -2516,7 +2367,7 @@ a { color: var(--secondary); }
 }
 .today .dot { background: var(--green); box-shadow: 0 0 10px rgba(127,216,176,0.8); border-radius: 50%; }
 .result-cat { color: var(--magenta-light); }
-.cat-count { color: var(--vinyl-gold); }
+
 .prog-track { background: rgba(247,239,220,0.14); border-radius: 999px; }
 .prog-fill {
   background: linear-gradient(90deg, var(--premiere-red), var(--vinyl-gold));
@@ -2554,7 +2405,7 @@ a { color: var(--secondary); }
   text-shadow: 0 2px 18px rgba(0,0,0,0.75);
 }
 .hero-banner .lede, .gacha-teaser { color: #e6ddc8; }
-.hero-banner .hero-codes { background: rgba(4,34,42,0.86); }
+
 .hero-banner .ghost { background: rgba(4,34,42,0.6); color: var(--ellen-ice); border-color: var(--ellen-ice); }
 .hero-banner-credit { color: #b9cdc4; }
 .gacha-stars, .lc-stars { color: var(--vinyl-gold); text-shadow: 0 1px 10px rgba(0,0,0,0.8); }
@@ -2567,10 +2418,7 @@ a { color: var(--secondary); }
 .gacha-art-fallback { background: linear-gradient(135deg, #07333d, var(--premiere-red) 52%, var(--vinyl-gold)); }
 .entry.gacha.is-done .gacha-art > img { filter: grayscale(55%); opacity: 0.78; }
 .gacha-count { color: #f3d18a; }
-.gacha-body .reward .r {
-  background: rgba(217,164,65,0.14); border: 1px solid rgba(217,164,65,0.6);
-  color: #f3d18a; border-radius: 999px; clip-path: none;
-}
+
 /* pita Rate Up merah premiere */
 .gacha-ribbon {
   color: var(--ivory); font-style: italic; text-transform: none;
@@ -2602,11 +2450,7 @@ button.portrait:hover { border-color: var(--ivory); transform: rotate(0deg) tran
   font-family: "Playfair Display", Georgia, serif; font-style: italic;
 }
 .hero-portraits .portrait { background: var(--ivory); }
-.cat-art { background: #0a3a45; }
-.cat-art .cat-name {
-  background: linear-gradient(0deg, rgba(4,34,42,0.95), rgba(4,34,42,0));
-  text-transform: none; color: var(--ivory);
-}
+
 .gacha-wide-art img, .plate img, figure.thumb img, .hero-img img {
   border-radius: 10px; clip-path: none;
   border: 1px solid rgba(217,164,65,0.5);
@@ -2628,7 +2472,6 @@ button.portrait:hover { border-color: var(--ivory); transform: rotate(0deg) tran
 .tl li.soon .dotp { background: var(--premiere-red); box-shadow: 0 0 10px rgba(226,58,58,0.8); }
 .tl li.next .dotp { background: var(--vinyl-gold); box-shadow: 0 0 10px rgba(217,164,65,0.8); }
 .tl-date { color: var(--ellen-ice); font-style: italic; }
-.u-when .d { color: var(--vinyl-gold); font-style: italic; }
 
 /* kode redeem: tiket emas; panel tetap utuh di bawah bar menu */
 .code-btn, .code {
@@ -2637,11 +2480,7 @@ button.portrait:hover { border-color: var(--ivory); transform: rotate(0deg) tran
   color: #f3d18a; border-radius: 10px; clip-path: none;
 }
 .code-btn:hover, .code:hover { background: rgba(217,164,65,0.26); }
-.code-btn.expired { color: #e6ddc8; text-decoration-color: var(--premiere-red); }
-.hero-codes {
-  border-radius: 14px; clip-path: none;
-  background: rgba(4,34,42,0.9); border: 1px solid rgba(217,164,65,0.55);
-}
+
 .sheet-overlay { background: rgba(2,24,30,0.74); }
 .redeem-sheet {
   background: linear-gradient(180deg, #0d4450, #07333d);
@@ -2659,8 +2498,7 @@ button.portrait:hover { border-color: var(--ivory); transform: rotate(0deg) tran
   background: linear-gradient(120deg, rgba(217,164,65,0.22), rgba(217,164,65,0.08));
   color: #f3d18a; border-radius: 12px; clip-path: none;
 }
-button.sheet-code:hover { background: rgba(217,164,65,0.28); box-shadow: none; }
-.sheet-code small { font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--muted); }
+
 .sheet-code-main { color: #f3d18a; }
 .sheet-code-reward {
   font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--vinyl-gold);
@@ -2675,8 +2513,7 @@ button.sheet-code:hover { background: rgba(217,164,65,0.28); box-shadow: none; }
 .sheet-code-row.expired .sheet-code-reward { color: #b9cdc4; }
 .sheet-archive-title { color: var(--ivory); }
 .sheet-sources a { color: var(--ellen-ice); }
-.paper-btn.primary { background: var(--premiere-red); color: var(--ivory); clip-path: none; }
-.paper-btn.ghost { border: 1px solid var(--ellen-ice); color: var(--ellen-ice); clip-path: none; }
+
 #toast {
   background: #07333d; border: 1px solid var(--vinyl-gold);
   border-radius: 999px; clip-path: none; color: var(--ivory);
@@ -2809,8 +2646,8 @@ button.sheet-code:hover { background: rgba(217,164,65,0.28); box-shadow: none; }
   .tabs a { gap: 5px; padding-left: 10px; padding-right: 10px; font-size: 12.5px; }
 }
 
-/* ---------- keterbacaan tema 4.8 (Jax 23 Des 2026) ----------
-   Jax: tema bagus, tapi membaca isinya melelahkan. Sama dengan ruang:
+/* ---------- keterbacaan tema 4.8 (pemilik 23 Des 2026) ----------
+   pemilik: tema bagus, tapi membaca isinya melelahkan. Sama dengan ruang:
    kontras ivory-di-teal dilembutkan, teks lebih besar dan renggang,
    judul kecil tegak Be Vietnam Pro (serif poster Playfair hanya judul
    besar), aksen dibatasi (emas utama; merah premiere hanya tab aktif,
@@ -2845,9 +2682,7 @@ p, li { line-height: 1.75; }
 .entry p, .gacha-teaser, .gacha-note, .focus-sub { font-size: 16.5px; line-height: 1.75; }
 .entry li { margin: 6px 0; }
 .entry .dates, .entry .when, .entry .small, .gacha-dates { font-size: 15px; line-height: 1.65; }
-.cat-card { padding: 20px; gap: 8px; }
-.cat-desc { font-size: 15.5px; line-height: 1.65; }
-.cat-count { font-size: 15px; }
+
 .result-item { padding: 16px 18px; }
 .result-snippet { font-size: 15px; line-height: 1.65; }
 .focus-item { padding: 16px 18px; }
@@ -2867,7 +2702,7 @@ h3, .cat-name, .lc-heading, .section-body h2, .section-body h3,
 }
 h3, .section-body h3 { font-size: 18px; font-weight: 700; line-height: 1.45; }
 .section-body h2 { font-size: 21px; font-weight: 700; line-height: 1.4; }
-.cat-name { font-size: 18px; font-weight: 700; line-height: 1.4; }
+
 .lc-heading { font-weight: 700; }
 .gacha-ribbon { font-weight: 700; }
 .portrait span { font-weight: 600; }
@@ -2919,8 +2754,7 @@ a { color: #e8c476; }
 .menu-icon { color: var(--vinyl-gold); filter: none; }
 .menu-spark { display: none; }
 .tabs a.active .menu-icon { color: var(--ivory); }
-.cat-card { border-color: var(--border); }
-.cat-card:hover { border-color: rgba(217,164,65,0.75); }
+
 .menu-pop:focus-visible { outline-color: var(--premiere-red); }
 
 /* dekorasi latar: diredupkan, berhenti melayang */
@@ -3014,7 +2848,7 @@ a { color: #e8c476; }
   .hero-banner .kicker, .hero-banner-sub { text-shadow: 0 1px 10px rgba(4,34,42,0.9), 0 0 3px rgba(4,34,42,0.9); }
 }
 
-/* ---------- penyampaian isi: jawaban dulu (Jax 23 Des 2026) ----------
+/* ---------- penyampaian isi: jawaban dulu (pemilik 23 Des 2026) ----------
    Lelahnya bukan warna, tapi isi tidak tersampaikan. Sama dengan
    ruang: fakta banner tepat di bawah judul hero, panel "Baca ini
    dulu" di Beranda, panel "Inti halaman" di tiap kategori,
@@ -3159,8 +2993,8 @@ a { color: #e8c476; }
   .hero-banner-content .hero-banner-credit { order: 7; }
 }
 
-/* ---------- tampilan profesional editorial (Jax 23 Des 2026) ----------
-   Jax: "Buat lebih profesional". Sama dengan ruang: lepas stiker/
+/* ---------- tampilan profesional editorial (pemilik 23 Des 2026) ----------
+   pemilik: "Buat lebih profesional". Sama dengan ruang: lepas stiker/
    rel/glif latar, bingkai film berlubang, polaroid ivory, pil tiket,
    gradien tombol, bayangan besar, dan animasi main-main menu.
    Gantinya sistem editorial tenang: header dan tab datar satu warna
@@ -3248,8 +3082,6 @@ body { background: var(--bg); }
   background: var(--vinyl-gold); border-color: var(--vinyl-gold);
   color: #241a08; box-shadow: none;
 }
-.paper-btn.primary { background: var(--vinyl-gold); color: #241a08; }
-.paper-btn.ghost { border: 1px solid var(--border); color: var(--fg); }
 
 /* menu tanpa animasi main-main */
 .menu-pop, .menu-pop .menu-icon { transition: background 0.15s ease, color 0.15s ease; animation: none; }
@@ -3317,15 +3149,10 @@ a { color: #d8ba7d; }
 .gacha-art-fallback { background: #0d3f4a; }
 .gacha-stars, .lc-stars { color: var(--vinyl-gold); text-shadow: none; }
 .gacha-count { color: #d8ba7d; }
-.gacha-body .reward .r {
-  background: rgba(201,164,92,0.1); border: 1px solid rgba(201,164,92,0.55);
-  color: #d8ba7d; border-radius: 4px;
-}
+
 .gacha-wide-art img, .plate img, figure.thumb img, .hero-img img {
   border-radius: 6px; border: 1px solid var(--border);
 }
-.cat-art { background: #0b3842; }
-.cat-art .cat-name { background: linear-gradient(0deg, rgba(7,42,50,0.94), rgba(7,42,50,0)); color: var(--fg); }
 
 /* pita & label status kecil rapi; merah seperlunya */
 .gacha-ribbon {
@@ -3383,7 +3210,7 @@ button.portrait:hover { border-color: var(--vinyl-gold); }
   color: #e6cd96; border-radius: 6px;
 }
 .code-btn:hover, .code:hover { background: rgba(201,164,92,0.15); }
-.code-btn.expired { color: var(--muted); text-decoration-color: var(--premiere-red); }
+
 .sheet-overlay { background: rgba(3,22,27,0.72); }
 .redeem-sheet {
   background: #0b3842; border: 1px solid var(--border);
@@ -3396,7 +3223,7 @@ button.portrait:hover { border-color: var(--vinyl-gold); }
   background: rgba(201,164,92,0.08);
   color: #e6cd96; border-radius: 6px;
 }
-button.sheet-code:hover { background: rgba(201,164,92,0.15); }
+
 .sheet-code-main { color: #e6cd96; }
 .sheet-code-reward { color: #d8ba7d; }
 .sheet-code-row.expired { border: 1px solid var(--border); background: #072a32; }
@@ -3486,4 +3313,50 @@ button.sheet-code:hover { background: rgba(201,164,92,0.15); }
     min-height: 38px;
     display: grid; place-items: center;
   }
+}
+/* Teks khusus pembaca layar: dipakai untuk <h1> halaman yang judul
+   visualnya sudah diwakili elemen lain (masthead blog, hasil cari). */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
+/* Kode redeem yang sudah kadaluarsa dinonaktifkan oleh src/lib/dynamic.js
+   (data-copy dilepas, tombol disabled) supaya arsip tidak bisa disalin. */
+.codes .code[disabled],
+.codes .code[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* ---------- keterbacaan di layar sempit (HP) ----------
+   Baris kode redeem memakai flex row + justify-content: space-between.
+   Di lebar ponsel, hadiah yang `white-space: nowrap` (221 px dari
+   315 px) memeras kode sampai tersisa 11 px, lalu
+   `overflow-wrap: anywhere` memecahnya per huruf: "STARRAILZZZERO"
+   jadi 14 baris setinggi 473 px. Ditumpuk vertikal, kode dapat lebar
+   penuh dan tetap satu baris (terukur: 1 baris, 95 px). Batas 599 px
+   karena di 600 px ke atas baris sudah muat tanpa diubah. */
+@media (max-width: 599px) {
+  .sheet-code-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .sheet-code-reward {
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+/* Label tab dinaikkan dari 11 px supaya terbaca tanpa memperbesar
+   tinggi baris menu; tombol "Semua menu" dinaikkan ke 44 px (ambang
+   sentuh) dari 34 px. */
+@media (max-width: 760px) {
+  .tabs a { font-size: 12.5px; }
+  .menu-toggle { min-height: 44px; padding: 8px 10px; }
 }

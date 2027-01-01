@@ -7,13 +7,13 @@ function pad(n) {
 }
 
 // Satu aturan label status untuk semua kartu, chip filter menu, dan
-// panel Fokus/tenggat (arahan Jax 13 Des 2026, menggantikan ambang
+// panel Fokus/tenggat (arahan pemilik 13 Des 2026, menggantikan ambang
 // ≤48 jam dari kritik kemarin): "Segera Berakhir" berlaku mulai
 // 7 hari sebelum berakhir, "Akan Datang" mulai 7 hari sebelum
 // mulai/ganti. Item yang berakhir >7 hari lagi tetap "Sedang
 // Berjalan"; item yang belum mulai tetap "Akan Datang" dan masuk
 // filter/panel begitu awalnya masuk jendela 7 hari ini.
-// Pengecualian Endgame (arahan Jax 14 Des 2026): mode endgame tidak
+// Pengecualian Endgame (arahan pemilik 14 Des 2026): mode endgame tidak
 // pernah hilang, periodenya saja yang berganti, jadi badge/filter
 // "Segera Berakhir" tidak dipakai di halaman Endgame (data-no-soon).
 export const WINDOW_MS = 7 * 24 * 3600 * 1000;
@@ -160,9 +160,26 @@ export function refreshDynamic(root) {
   });
 
   root.querySelectorAll('[data-expire]').forEach((box) => {
-    if (now >= Date.parse(box.getAttribute('data-expire'))) {
-      box.querySelectorAll('.code.live').forEach((c) => c.classList.remove('live'));
-    }
+    const expireAt = Date.parse(box.getAttribute('data-expire') || '');
+    const expired = !Number.isNaN(expireAt) && now >= expireAt;
+    box.classList.toggle('is-expired', expired);
+    // Kode yang sudah lewat tenggat bukan hanya dicoret: tombolnya juga
+    // tidak boleh menyalin apa pun lagi. `data-copy` dilepas supaya
+    // penanganan klik di App tidak menemukan sasarannya, tombolnya
+    // dinonaktifkan, dan statusnya diumumkan ke pembaca layar.
+    box.querySelectorAll('.code').forEach((el) => {
+      el.classList.toggle('live', !expired);
+      if (!expired) return;
+      el.removeAttribute('data-copy');
+      el.setAttribute('aria-disabled', 'true');
+      if (el.tagName === 'BUTTON') el.disabled = true;
+      if (!el.getAttribute('aria-label')) {
+        el.setAttribute(
+          'aria-label',
+          `Kode ${el.textContent.trim()} sudah kadaluarsa, tidak bisa disalin`,
+        );
+      }
+    });
   });
 
   refreshProgress(root, now);

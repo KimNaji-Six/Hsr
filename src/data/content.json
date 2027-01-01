@@ -7,7 +7,64 @@
       "7SLDDQTSZESF",
       "4A5DU8BBHXT3"
     ],
-    "codesExpire": "2026-12-14T00:00:00+08:00"
+    "codesExpire": "2026-12-14T00:00:00+08:00",
+    "codesUpdated": "2026-12-29T00:00:00+08:00",
+    "latestCodes": [
+      {
+        "code": "5A5VAMGNBAV3",
+        "reward": "50 Stellar Jade + 10.000 Credit",
+        "expire": null
+      },
+      {
+        "code": "STARRAILZZZERO",
+        "reward": "3 Traveler's Guide + 2 Fan Glowstick",
+        "expire": null
+      },
+      {
+        "code": "OMEGA",
+        "reward": "60 Stellar Jade + 1 Fuel",
+        "expire": null
+      },
+      {
+        "code": "CREATIONNYMPH",
+        "reward": "60 Stellar Jade + 1 Fuel",
+        "expire": null
+      },
+      {
+        "code": "FAREWELL",
+        "reward": "60 Stellar Jade + 1 Fuel",
+        "expire": null
+      },
+      {
+        "code": "IFYOUAREREADINGTHIS",
+        "reward": "60 Stellar Jade + 1 Fuel",
+        "expire": null
+      },
+      {
+        "code": "STARRAILGIFT",
+        "reward": "50 Stellar Jade + material",
+        "expire": null
+      }
+    ],
+    "expiredCodes": [
+      {
+        "code": "REDVELVETFR1",
+        "reward": "60 Stellar Jade",
+        "expire": "2026-12-17T23:59:00+08:00"
+      },
+      {
+        "code": "2026HYFXOXO",
+        "reward": "60 Stellar Jade",
+        "expire": "2026-12-17T23:59:00+08:00"
+      }
+    ],
+    "codeSources": [
+      ["PinoyGamer", "https://pinoygamer.ph/threads/honkai-star-rail-redeem-codes-for-december-2026-5-new-codes.36579/"],
+      ["GamingOnPhone", "https://gamingonphone.com/guides/honkai-star-rail-redeem-codes-and-how-to-use-them/"],
+      ["TimeSaver", "https://timesaver.gg/blog/honkai-star-rail-codes"],
+      ["ArenaDen", "https://arenaden.com/honkai-star-rail-codes/"],
+      ["GetProPlayer", "https://getproplayer.com/guides/honkai-star-rail-codes"]
+    ]
   },
   "chapters": [
     {

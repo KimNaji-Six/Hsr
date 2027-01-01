@@ -28,11 +28,18 @@ endgame ber-artwork lebar; penjelasan panjang di balik tombol
 (`parseBlocks`/`GachaEntry`) — format file isi tidak berubah.
 Desain memakai skill UI/UX Pro Max (pola Feature-Rich Showcase, gaya
 Minimalism & Swiss berperforma rendah, palet gaming gelap neon ungu +
-rose, tipografi Russo One + Chakra Petch). Konsep buku cerita
+rose, tipografi Be Vietnam Pro + Playfair Display — lihat `index.html`;
+beberapa blok CSS lama masih menyebut Russo One/Chakra Petch dan jatuh ke
+font sistem, lihat bagian "Sisa desain lama" di bawah). Konsep buku cerita
 sebelumnya dibuang atas perintah pemilik repo (12 Des 2026) karena
 berat di PC maupun HP.
 
-Situs: https://kimnaji-six.github.io/Hsr/
+Setiap rute memperbarui `<title>`, deskripsi, `canonical`, dan kartu
+pratinjau tautan (Open Graph/Twitter) lewat `src/lib/seo.js`. Nilai
+bawaan yang sama juga ditulis statis di `index.html` supaya perayap dan
+pembaca pratinjau yang tidak menjalankan JS tetap mendapat judul,
+deskripsi, dan gambar. `public/robots.txt` + `public/sitemap.xml`
+mendaftarkan situs ke mesin pencari.
 
 ## Menjalankan di komputer sendiri
 

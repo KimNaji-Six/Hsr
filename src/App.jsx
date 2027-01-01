@@ -7,6 +7,7 @@ import {
   fmtRemaining,
   WINDOW_MS,
 } from './lib/dynamic.js';
+import { applySeo, SITE_NAME, SITE_DESC } from './lib/seo.js';
 
 // Dashboard info HSR multi-halaman — desain skill UI/UX Pro Max
 // (Feature-Rich Showcase, Minimalism & Swiss, palet gaming gelap
@@ -78,7 +79,7 @@ const LEGACY_HASH = {
 };
 
 // ---------- penyampaian "jawaban dulu, detail sesudahnya" ----------
-// Jax 23 Des 2026: lelahnya bukan warna, tapi isi konten tidak
+// pemilik 23 Des 2026: lelahnya bukan warna, tapi isi konten tidak
 // tersampaikan — harus menggali sendiri mana intinya. Sama dengan
 // ruang: Beranda membuka dengan fakta banner + panel "Baca ini
 // dulu", tiap halaman kategori punya panel "Inti halaman", kartu
@@ -209,6 +210,14 @@ function fmtDay(ms) {
   });
 }
 
+// Tanggal yang disebut di halaman selalu memakai waktu server (UTC+8),
+// bukan zona waktu perangkat pembaca.
+function fmtServerDay(ms) {
+  return new Date(ms).toLocaleDateString('id-ID', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Shanghai',
+  });
+}
+
 // Panel inti: jawaban dulu di atas halaman, sebelum kartu-kartunya.
 function CorePanel({ title, items, className }) {
   if (!items?.length) return null;
@@ -261,31 +270,15 @@ const FILTERS = [
 // (tanpa unduhan gambar baru) + aksen neon dan stiker burst khas.
 const HOME_MENU = { icon: 'home', accent: '#00d5ff', burst: 'stelle' };
 const REDEEM_MENU = { icon: 'gem', accent: '#fcee0a', burst: 'topaz-numby' };
-// Code redeem terbaru di luar livestream (HoYoFair, arahan Jax
-// 14 Des 2026): hadiah ditampilkan di sebelah kanan kode di panel
-// redeem. Keduanya berakhir 17 Des 2026 23:59 UTC+8 (dicek 18 Des:
-// ArenaDen + GetProPlayer), jadi tampil tercoret dan tidak bisa
-// diketuk salin (aturan Jax 15 Des 2026).
-const LATEST_CODES = [
-  { code: '5A5VAMGNBAV3', reward: '50 Stellar Jade + 10.000 Credit' },
-  { code: 'STARRAILZZZERO', reward: "3 Traveler's Guide + 2 Fan Glowstick" },
-  { code: 'OMEGA', reward: '60 Stellar Jade + 1 Fuel' },
-  { code: 'CREATIONNYMPH', reward: '60 Stellar Jade + 1 Fuel' },
-  { code: 'FAREWELL', reward: '60 Stellar Jade + 1 Fuel' },
-  { code: 'IFYOUAREREADINGTHIS', reward: '60 Stellar Jade + 1 Fuel' },
-  { code: 'STARRAILGIFT', reward: '50 Stellar Jade + material' },
-];
-const EXPIRED_CODES = [
-  { code: 'REDVELVETFR1', reward: '60 Stellar Jade' },
-  { code: '2026HYFXOXO', reward: '60 Stellar Jade' },
-];
-const LATEST_CODE_SOURCES = [
-  ['PinoyGamer', 'https://pinoygamer.ph/threads/honkai-star-rail-redeem-codes-for-december-2026-5-new-codes.36579/'],
-  ['GamingOnPhone', 'https://gamingonphone.com/guides/honkai-star-rail-redeem-codes-and-how-to-use-them/'],
-  ['TimeSaver', 'https://timesaver.gg/blog/honkai-star-rail-codes'],
-  ['ArenaDen', 'https://arenaden.com/honkai-star-rail-codes/'],
-  ['GetProPlayer', 'https://getproplayer.com/guides/honkai-star-rail-codes'],
-];
+// Daftar kode redeem untuk panel samping kini ada di content.json
+// (meta.latestCodes / meta.expiredCodes / meta.codeSources), jadi
+// menambah atau menghapus kode tidak perlu menyentuh App.jsx lagi.
+// Kode dengan `expire` yang sudah lewat otomatis tampil tercoret dan
+// tidak bisa disalin, sama seperti arsip di halaman Livestream.
+const codeExpired = (item, now = Date.now()) => {
+  const ms = item?.expire ? Date.parse(item.expire) : NaN;
+  return !Number.isNaN(ms) && now >= ms;
+};
 // Stiker chibi resmi per menu (beragam, bukan Pom-Pom/Eous saja).
 const BURST_ART = Object.fromEntries(
   ['march7', 'aha', 'jing-yuan', 'huohuo', 'robin', 'eous', 'welt', 'stelle', 'topaz-numby']
@@ -687,7 +680,7 @@ const CHARACTERS = {
   'silver wolf': { name: 'Silver Wolf LV.999', star: '★★★★★', art: 'images/artwork-resmi-silver-wolf-lv.webp', pos: 'center 30%' },
   // wide: artwork duo landscape dua panel — potretnya kotak lebar
   // (lihat .portrait-wide), bukan kotak tegak 3/4 yang memotong
-  // kedua karakter kiri-kanan (keluhan Jax 13 Des 22:19).
+  // kedua karakter kiri-kanan (keluhan pemilik 13 Des 22:19).
   sparxie: { name: 'Yao Guang & Sparxie', star: '★★★★★', art: 'images/artwork-yao-guang-dan-sparxie.webp', pos: 'center 30%', wide: true },
 };
 function charOf(text) {
@@ -720,7 +713,12 @@ function srcSetFor(src) {
   if (!m || !HIRES.has(m[2])) return undefined;
   return `${src} 720w, ${m[1]}${m[2]}-lg.webp 1280w`;
 }
-const ART_SIZES = '(max-width: 760px) calc(100vw - 32px), 1048px';
+// `sizes` harus sama dengan lebar gambar yang benar-benar dirender.
+// Artwork hero mengisi 64% lebar kartu hero (maks. 664px terukur pada
+// viewport 1296px). Sebelumnya tertulis 1048px, sehingga browser
+// mengunduh varian -lg 1280w (±123 KB) untuk gambar selebar 664px;
+// dengan angka yang benar varian 720w (±65 KB) yang dipakai.
+const ART_SIZES = '(max-width: 760px) calc(100vw - 32px), min(64vw, 664px)';
 const TILE_SIZES = '(max-width: 760px) calc(100vw - 32px), 520px';
 // Hanya gambar karakter ini yang punya varian -sm (360px) untuk
 // potret; tile Event/Endgame di HIRES hanya punya -lg. Memakai
@@ -775,7 +773,7 @@ function LightConeRow({ items }) {
 // Entri baru 4.8 di content.json tidak semuanya membawa plate
 // artwork sendiri (Robin, Aventurine, Light Cone Fase 1, periode
 // endgame berikutnya, dll.), sehingga kartunya tampil gradien
-// kosong — keluhan Jax 23 Des 2026 "gambar banner kok pada gk
+// kosong — keluhan pemilik 23 Des 2026 "gambar banner kok pada gk
 // ada". Cadangan ini memakai artwork resmi yang sudah ada di
 // images-src supaya tidak ada kartu banner tanpa gambar.
 function fallbackArt(entry, mainChar) {
@@ -1103,7 +1101,7 @@ export default function App() {
           if (badge.hasAttribute('data-auto-status')) {
             status = statusOf(start, end);
             // Endgame tidak pernah hilang, periodenya saja berganti:
-            // tidak ada status "Segera Berakhir" di sana (arahan Jax
+            // tidak ada status "Segera Berakhir" di sana (arahan pemilik
             // 14 Des 2026), kartunya tetap Sedang Berjalan.
             if (id === 'endgame' && status === 'soon') status = 'live';
           } else {
@@ -1151,13 +1149,13 @@ export default function App() {
   const sectionBlocks = useMemo(() => {
     const map = {};
     // Seputar Info sengaja TIDAK masuk blok gacha: formatnya dokumen
-    // blog satu lembar kertas (arahan Jax 14 Des 2026), dirender
+    // blog satu lembar kertas (arahan pemilik 14 Des 2026), dirender
     // apa adanya lewat renderSection + kelas .blog-section.
     for (const id of ['patch', 'banner', 'endgame', 'event', 'livestream', 'next']) {
       if (!sections[id]) continue;
       const blocks = parseBlocks(sections[id]);
       if (id === 'endgame') {
-        // Arahan Jax 14 Des 2026: urutan Endgame yang paling baru
+        // Arahan pemilik 14 Des 2026: urutan Endgame yang paling baru
         // di depan. Diurutkan otomatis dari tanggal mulai periode
         // (data-start badge; kartu dua periode bersambung memakai
         // mulai periode terbarunya) menurun, jadi periode baru
@@ -1435,12 +1433,18 @@ export default function App() {
   }, [route, searching]);
 
   // Interval ringan: 1 detik hanya teks angka hitung mundur,
-  // 60 detik label status.
+  // 60 detik label status. State `codeClock` ikut diperbarui tiap
+  // menit supaya kode redeem di panel (dirender React, bukan DOM)
+  // berubah jadi "kadaluarsa" tanpa perlu muat ulang halaman.
+  const [, setCodeClock] = useState(0);
   useEffect(() => {
     const tick = setInterval(() => {
       if (!document.hidden) refreshCountdowns(mainRef.current);
     }, 1000);
-    const slow = setInterval(() => refreshDynamic(mainRef.current), 60000);
+    const slow = setInterval(() => {
+      refreshDynamic(mainRef.current);
+      setCodeClock((n) => n + 1);
+    }, 60000);
     return () => {
       clearInterval(tick);
       clearInterval(slow);
@@ -1538,7 +1542,7 @@ export default function App() {
 
   const onMainClick = (e) => {
     const copyBtn = e.target.closest('[data-copy]');
-    if (copyBtn) {
+    if (copyBtn && !copyBtn.disabled && copyBtn.getAttribute('aria-disabled') !== 'true') {
       copyCode(copyBtn.getAttribute('data-copy'), copyBtn);
       return;
     }
@@ -1577,6 +1581,31 @@ export default function App() {
   };
 
   const currentPage = PAGES.find((p) => p.route === route.page);
+
+  // Judul tab + deskripsi + kartu pratinjau tautan mengikuti halaman.
+  // Tanpa ini semua rute memakai judul yang sama sehingga bookmark,
+  // riwayat, hasil pencarian, dan pratinjau share tidak bisa dibedakan.
+  useEffect(() => {
+    if (searching) {
+      const q = query.trim();
+      applySeo({
+        title: `Cari “${q}” · HSR ${meta.version}`,
+        description: `Hasil pencarian “${q}” di info Honkai: Star Rail ${meta.version}: banner, event, endgame, kode redeem, dan tenggat.`,
+        path: '',
+      });
+      return;
+    }
+    if (!currentPage) {
+      applySeo({ title: SITE_NAME, description: SITE_DESC, path: '' });
+      return;
+    }
+    applySeo({
+      title: `${currentPage.label} · HSR ${meta.version}`,
+      description: currentPage.desc,
+      path: `#/${currentPage.route}`,
+    });
+  }, [searching, query, currentPage, meta.version]);
+
   const visibleCount =
     filter === 'all' || !currentPage
       ? null
@@ -1830,6 +1859,11 @@ export default function App() {
         <div key={searching ? 'search' : route.page || 'beranda'} className="page-enter">
         {searching ? (
           <section className="section search-results">
+            {/* Hasil pencarian menggantikan halaman yang punya <h1>,
+                jadi tampilan ini butuh satu <h1> agar struktur judul
+                tidak melompat dari tanpa-h1 ke <h2>. Teksnya cukup
+                untuk pembaca layar; judul visualnya tetap <h2>. */}
+            <h1 className="sr-only">Pencarian</h1>
             <h2 className="section-title">
               Hasil pencarian “{query.trim()}” ({results.length})
             </h2>
@@ -2037,7 +2071,13 @@ export default function App() {
                   : `Honkai: Star Rail · Versi ${meta.version}`}
               </p>
               {/* Seputar Info langsung membuka inti edisinya: judul
-                  halamannya tidak diulang di atas masthead blog. */}
+                  halamannya tidak diulang di atas masthead blog.
+                  Judul blog di content.json memakai <h2>, jadi satu
+                  <h1> khusus pembaca layar disediakan di sini supaya
+                  halaman tetap punya judul utama. */}
+              {route.page === 'seputar-info' && (
+                <h1 className="sr-only">{currentPage.label}</h1>
+              )}
               {route.page !== 'seputar-info' && (
                 <>
                   <h1 className="page-title">{currentPage.label}</h1>
@@ -2063,7 +2103,7 @@ export default function App() {
                     {FILTERS.filter(
                       // Mode endgame tidak pernah hilang, periodenya
                       // saja yang berganti — filter "Segera Berakhir"
-                      // dihapus di halaman Endgame saja (arahan Jax
+                      // dihapus di halaman Endgame saja (arahan pemilik
                       // 14 Des 2026); halaman lain tetap, karena
                       // banner/event memang berakhir.
                       (f) => route.page !== 'endgame' || f.id !== 'soon',
@@ -2072,6 +2112,7 @@ export default function App() {
                         key={f.id}
                         type="button"
                         className={filter === f.id ? 'chip active menu-pop' : 'chip menu-pop'}
+                        aria-pressed={filter === f.id}
                         style={{ '--menu-accent': ['#00d5ff', '#00ff9d', '#ff2e88', '#fcee0a', '#9fb4c8'][FILTERS.findIndex((x) => x.id === f.id)] }}
                         onClick={() => setFilter(f.id)}
                       >
@@ -2187,26 +2228,46 @@ export default function App() {
                 </button>
               </div>
               <p className="sheet-sub">
-                Kode aktif per 29 Des 2026 — ketuk kode untuk menyalin.
-                Hadiahnya di sebelah kanan kode:
+                Kode aktif per {fmtServerDay(Date.parse(meta.codesUpdated))} — ketuk
+                kode untuk menyalin. Hadiahnya di sebelah kanan kode:
               </p>
               <div className="sheet-codes">
-                {LATEST_CODES.map(({ code, reward }) => (
-                  <div key={code} className="sheet-code-row">
-                    <button type="button" className="sheet-code-main" onClick={(e) => copyCode(code, e.currentTarget)} aria-label={`Salin kode ${code}, hadiah ${reward}`}>
-                      {code}
-                    </button>
-                    <span className="sheet-code-reward">{reward}</span>
-                  </div>
-                ))}
+                {meta.latestCodes.map(({ code, reward, expire }) => {
+                  const dead = codeExpired({ expire });
+                  return (
+                    <div
+                      key={code}
+                      className={dead ? 'sheet-code-row expired' : 'sheet-code-row'}
+                    >
+                      {dead ? (
+                        <span
+                          className="sheet-code-main"
+                          aria-label={`Kode kadaluarsa ${code}, hadiah ${reward}`}
+                        >
+                          {code}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="sheet-code-main"
+                          onClick={(e) => copyCode(code, e.currentTarget)}
+                          aria-label={`Salin kode ${code}, hadiah ${reward}`}
+                        >
+                          {code}
+                        </button>
+                      )}
+                      <span className="sheet-code-reward">{reward}</span>
+                    </div>
+                  );
+                })}
               </div>
               <h3 className="sheet-archive-title">Arsip kode HoYoFair — sudah hangus</h3>
               <p className="sheet-sub">
-                Berakhir 17 Des 2026 23:59 UTC+8, tercoret dan tidak bisa
-                diketuk salin:
+                Berakhir {fmtServerDay(Date.parse(meta.expiredCodes[0]?.expire || meta.codesUpdated))}{' '}
+                pukul 23:59 UTC+8, tercoret dan tidak bisa diketuk salin:
               </p>
               <div className="sheet-codes">
-                {EXPIRED_CODES.map(({ code, reward }) => (
+                {meta.expiredCodes.map(({ code, reward }) => (
                   <div key={code} className="sheet-code-row expired">
                     <span className="sheet-code-main" aria-label={`Kode kadaluarsa ${code}, hadiah ${reward}`}>
                       {code}
@@ -2217,7 +2278,7 @@ export default function App() {
               </div>
               <p className="sheet-sources">
                 Sumber:{' '}
-                {LATEST_CODE_SOURCES.map(([label, href], i) => (
+                {meta.codeSources.map(([label, href], i) => (
                   <span key={href}>
                     {i > 0 && ' · '}
                     <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
@@ -2226,8 +2287,8 @@ export default function App() {
               </p>
               <h3 className="sheet-archive-title">Arsip kode livestream 4.8 — sudah hangus</h3>
               <p className="sheet-sub">
-                Berakhir 14 Des 00:00 UTC+8. Kode di bawah hanya arsip,
-                tidak bisa dipakai lagi:
+                Berakhir {fmtServerDay(Date.parse(meta.codesExpire))} 00:00 UTC+8.
+                Kode di bawah hanya arsip, tidak bisa dipakai lagi:
               </p>
               <div className="sheet-codes">
                 {meta.codes.map((code) => (
